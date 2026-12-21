@@ -24,7 +24,14 @@
   "email": "mailto:errahul690@gmail.com",
   "url": "https://in.linkedin.com/in/rahul-sharma-029684142",
   "sameAs": ["https://in.linkedin.com/in/rahul-sharma-029684142"],
-  "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "V.P.O. Kheranwali, Teh. Kalka",
+    "addressLocality": "Panchkula",
+    "addressRegion": "Haryana",
+    "postalCode": "133302",
+    "addressCountry": "IN"
+  },
   "knowsAbout": ["Product Management", "React", "Node.js", "MongoDB", "Flutter", "React Native", "AWS", "Nginx", "Google Apps Script", "Digital Marketing", "CRM Implementation"]
 }
 </script>
@@ -271,6 +278,9 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty}
 <link rel="stylesheet" href="assets/portfolio/themes.css">
 <link rel="stylesheet" href="assets/portfolio/orbit-deck.css">
 <link rel="stylesheet" href="assets/portfolio/journey.css">
+<link rel="stylesheet" href="assets/portfolio/mobile.css">
+<link rel="stylesheet" href="assets/portfolio/contact.css">
+<link rel="stylesheet" href="assets/portfolio/rhythm.css">
 <script defer src="assets/portfolio/experience.js"></script>
 
 <script>(function(){
@@ -356,26 +366,27 @@ window.addEventListener('DOMContentLoaded',function(){
   <div class="portrait-mover">
     <div class="portrait-card-wrap">
       <div class="portrait-card-aura" aria-hidden="true"></div>
-      <div class="portrait-card-bg" aria-hidden="true">
-        <div class="portrait-card-grid"></div>
-        <div class="portrait-halo"></div>
-        <div class="portrait-halo-ring"></div>
-        <div class="portrait-sheen"></div>
-        <div class="portrait-sweep"></div>
-      </div>
-      <img class="portrait-figure" src="assets/portfolio/rahul-sharma-color.jpg" width="640" height="640" alt="Rahul Sharma full-color portrait" loading="eager" decoding="sync">
-      <span class="portrait-chip chip-1" aria-hidden="true">React.js</span>
-      <span class="portrait-chip chip-2" aria-hidden="true">Node.js</span>
-      <span class="portrait-chip chip-3" aria-hidden="true">Flutter &middot; RN</span>
-      <span class="portrait-chip chip-4" aria-hidden="true">MongoDB</span>
-      <span class="portrait-chip chip-5" aria-hidden="true">AWS &middot; Nginx</span>
-      <span class="portrait-chip chip-6" aria-hidden="true">Apps Script</span>
-      <button type="button" class="portrait-close" aria-label="Close portrait preview">&times;</button>
-      <div class="portrait-info">
-        <strong>Rahul Sharma</strong>
-        <span class="portrait-role">Technical Product Manager &amp; Full-Stack Developer</span>
-        <span class="portrait-status"><i aria-hidden="true"></i>India &middot; Open to opportunities</span>
-        <a class="portrait-journey-link" href="#about">Explore my journey <span aria-hidden="true">&darr;</span></a>
+      <div class="portrait-card-bg">
+        <div class="portrait-sheen" aria-hidden="true"></div>
+        <div class="portrait-sweep" aria-hidden="true"></div>
+        <div class="portrait-photo-box">
+          <img class="portrait-figure" src="assets/portfolio/rahul-sharma-color.jpg" width="640" height="640" alt="Rahul Sharma full-color portrait" loading="eager" decoding="sync">
+          <button type="button" class="portrait-close" aria-label="Close portrait preview">&times;</button>
+        </div>
+        <div class="portrait-info">
+          <strong>Rahul Sharma</strong>
+          <span class="portrait-role">Sr. Developer &amp; Product Manager &middot; K91 Orbit Technologies</span>
+          <div class="portrait-skill-grid" aria-label="Core stack">
+            <span>React.js</span>
+            <span>Node.js</span>
+            <span>Flutter &middot; RN</span>
+            <span>MongoDB</span>
+            <span>AWS &middot; Nginx</span>
+            <span>Apps Script</span>
+          </div>
+          <span class="portrait-status"><i aria-hidden="true"></i>India &middot; Open to opportunities</span>
+          <a class="portrait-journey-link" href="#about">Explore my journey <span aria-hidden="true">&darr;</span></a>
+        </div>
       </div>
     </div>
   </div>
@@ -500,10 +511,10 @@ window.addEventListener('DOMContentLoaded',function(){
     </div>
 
     <dl class="cover-proof" aria-label="Portfolio highlights">
-      <div><dt>Projects in this portfolio</dt><dd>08</dd></div>
-      <div><dt>Industries represented</dt><dd>07</dd></div>
-      <div><dt>Countries with client work</dt><dd>02</dd></div>
-      <div><dt>Sales team members supported at Focalyt</dt><dd>~20</dd></div>
+      <div><dt>Portfolio projects</dt><dd>08</dd></div>
+      <div><dt>Industries delivered</dt><dd>07</dd></div>
+      <div><dt>Countries served</dt><dd>02</dd></div>
+      <div><dt>Team at Focalyt</dt><dd>~20</dd></div>
     </dl>
   </div>
 </section>
@@ -753,7 +764,7 @@ window.addEventListener('DOMContentLoaded',function(){
     <div class="mono section-kicker">02 / MY CAREER JOURNEY</div>
     <h2 id="career-heading" class="disp section-title" data-scroll-reveal="heading">From factory floor<br><span style="color:var(--mut)">to building products.</span></h2>
   </div>
-  <p>15+ years of real-world growth — promoted fast in manufacturing, self-taught in automation, digital marketing, AWS &amp; full-stack coding, and now leading software products at K91.</p>
+  <p>15+ years of real-world growth — promoted fast in manufacturing, self-taught in automation, digital marketing, AWS &amp; full-stack coding, and now leading software products at K91 Orbit Technologies.</p>
 </div>
 
 <!-- 4-Stage Visual Progression Arc -->
@@ -780,39 +791,50 @@ window.addEventListener('DOMContentLoaded',function(){
     <span class="cj-arc-year">JUN 2026 &ndash; NOW</span>
     <span class="cj-arc-dot" aria-hidden="true"></span>
     <strong>Sr. Dev &amp; Product Mgr</strong>
-    <small>K91 &middot; KiAlt, NEUFC, Defence County</small>
+    <small>K91 Orbit Technologies &middot; KiAlt, NEUFC, Defence County</small>
   </div>
 </div>
 
 <div class="cj-layout">
   <aside class="cj-profile rv" aria-label="Career summary">
-    <span class="cj-live-badge"><i aria-hidden="true"></i>Now at K91 &middot; Sr. Dev &amp; PM</span>
-    <h3 class="disp">Self-taught to Senior Developer &amp; Product Manager.</h3>
-    <p class="cj-profile-lead">Every leap came from ownership and solving real operational problems — from leading production lines in Baddi to shipping web, mobile &amp; ERP platforms while completing my BCA.</p>
-    <div class="cj-years">
-      <div>
-        <strong class="disp">15+</strong>
-        <span>years across manufacturing, digital growth &amp; software (2011&ndash;2026).</span>
-      </div>
-      <div class="cj-spark" aria-hidden="true">
-        <i style="--h:24%"></i>
-        <i style="--h:42%"></i>
-        <i style="--h:60%"></i>
-        <i style="--h:80%"></i>
-        <i style="--h:100%"></i>
+    <div class="cj-id">
+      <img class="cj-avatar" src="assets/portfolio/rahul-sharma-color.jpg" width="640" height="640" alt="Rahul Sharma" loading="lazy" decoding="async">
+      <div class="cj-id-meta">
+        <strong>Rahul Sharma</strong>
+        <span><i aria-hidden="true"></i>K91 Orbit &middot; Sr.&nbsp;Dev &amp; PM</span>
       </div>
     </div>
-    <div class="cj-metrics" aria-label="Career highlights">
-      <div class="cj-metric"><strong>3 mo</strong><span>First promotion at Luminous</span></div>
-      <div class="cj-metric"><strong>6 mo</strong><span>Production Engineer promo</span></div>
-      <div class="cj-metric"><strong>5 yrs</strong><span>Asst. PM in PCB Mfg</span></div>
-      <div class="cj-metric"><strong>4+ yrs</strong><span>Digital &amp; full-stack builds</span></div>
+    <h3 class="disp">Self-taught to Sr.&nbsp;Dev &amp; Product Manager.</h3>
+    <p class="cj-profile-lead">Every leap came from ownership and solving real problems — from leading production lines in Baddi to shipping web, mobile &amp; ERP platforms while pursuing my BCA.</p>
+    <div class="cj-stats-sheet" aria-label="Career highlights">
+      <div class="cj-years">
+        <div>
+          <strong class="disp">15+</strong>
+          <span>years &middot; Manufacturing &rarr; Software (2011&ndash;2026)</span>
+        </div>
+        <div class="cj-spark-wrap" aria-hidden="true">
+          <div class="cj-spark">
+            <i style="--h:24%"></i>
+            <i style="--h:42%"></i>
+            <i style="--h:60%"></i>
+            <i style="--h:80%"></i>
+            <i style="--h:100%"></i>
+          </div>
+          <small>2011 &rarr; 2026</small>
+        </div>
+      </div>
+      <div class="cj-metrics">
+        <div class="cj-metric"><strong>3 mo</strong><span>First promo at Luminous</span></div>
+        <div class="cj-metric"><strong>6 mo</strong><span>Eng. promo at MTech</span></div>
+        <div class="cj-metric"><strong>5 yrs</strong><span>Asst. PM in PCB Mfg</span></div>
+        <div class="cj-metric"><strong>4+ yrs</strong><span>Digital &amp; full-stack</span></div>
+      </div>
     </div>
     <div class="cj-edu" aria-label="Education">
       <div class="cj-edu-title">EDUCATION</div>
       <ul class="cj-edu-list">
         <li class="is-active"><span><strong>BCA</strong> <small>&middot; IEC</small></span><span class="cj-edu-year">2024 &ndash; Now</span></li>
-        <li><span><strong>+2 Non-Medical</strong> <small>&middot; BOSSE Open Board</small></span><span class="cj-edu-year">2024</span></li>
+        <li><span><strong>+2 Non-Medical</strong> <small>&middot; BOSSE</small></span><span class="cj-edu-year">2024</span></li>
         <li><span><strong>10th Standard</strong> <small>&middot; Foundation</small></span><span class="cj-edu-year">2008</span></li>
       </ul>
     </div>
@@ -839,11 +861,14 @@ window.addEventListener('DOMContentLoaded',function(){
         <span class="cj-node" aria-hidden="true"></span>
         <article class="cj-card">
           <div class="cj-card-top">
-            <span class="cj-meta"><b>K91</b> &middot; JUN 2026 &ndash; PRESENT</span>
-            <span class="cj-badge is-acc">CURRENT ROLE</span>
+            <div class="cj-meta">
+              <span class="cj-date">JUN 2026 &ndash; PRESENT</span>
+              <b class="cj-company">K91 Orbit Technologies Pvt. Ltd.</b>
+            </div>
+            <span class="cj-badge is-acc">CURRENT</span>
           </div>
           <h3 class="disp">Senior Developer &amp; Product Manager</h3>
-          <p>Leading product direction and full-stack delivery on client platforms — shipping the <strong>KiAlt</strong> fintech app, <strong>NEUFC Highlanders</strong> (club website, Flutter fan app &amp; 75-module admin panel), and the <strong>Defence County</strong> real estate ERP.</p>
+          <p>Leading product direction and full&#8209;stack delivery on client platforms — shipping the <strong>KiAlt</strong> fintech app, <strong>NEUFC Highlanders</strong> (club website, Flutter app &amp; 75&#8209;module admin), and the <strong>Defence County</strong> real estate ERP.</p>
           <ul class="cj-tags"><li>Product Management</li><li>KiAlt</li><li>NEUFC Highlanders</li><li>Defence County</li></ul>
         </article>
       </li>
@@ -852,12 +877,15 @@ window.addEventListener('DOMContentLoaded',function(){
         <span class="cj-node" aria-hidden="true"></span>
         <article class="cj-card">
           <div class="cj-card-top">
-            <span class="cj-meta"><b>FOCAL SKILL DEVELOPMENT PVT. LTD.</b> &middot; JUL 2022 &ndash; JUN 2026</span>
-            <span class="cj-badge is-acc">SELF-TAUGHT LEAP</span>
+            <div class="cj-meta">
+              <span class="cj-date">JUL 2022 &ndash; JUN 2026</span>
+              <b class="cj-company">Focal Skill Development Pvt. Ltd.</b>
+            </div>
+            <span class="cj-badge is-acc">SELF&#8209;TAUGHT</span>
           </div>
-          <h3 class="disp">Project Coordinator &rarr; Full-Stack Developer &amp; Digital Lead</h3>
-          <p>Joined as Project Coordinator and transformed the entire operation through self-learning: implemented <strong>Google Workspace</strong>, learned <strong>Google Sheets formulas &amp; Apps Script</strong> to digitise all manual work, replaced field sales completely with <strong>digital marketing</strong> (~20 sales team members supported), learned <strong>AWS</strong> &amp; coding on the job, and built the <strong>Focalyt</strong> portal, custom CRM &amp; <strong>Harit Umang</strong>.</p>
-          <ul class="cj-tags"><li>Google Workspace</li><li>Sheets &amp; Apps Script</li><li>Digital Marketing</li><li>Custom CRM &amp; Portal</li><li>AWS</li><li>Focalyt</li></ul>
+          <h3 class="disp">Project Coordinator &rarr; Full&#8209;Stack Dev &amp; Digital Lead</h3>
+          <p>Transformed operations through self&#8209;learning: implemented <strong>Google Workspace</strong>, built <strong>Sheets &amp; Apps Script</strong> automations, replaced field sales with <strong>digital marketing</strong> (~20 team supported), learned <strong>AWS</strong> &amp; coding, and built <strong>Focalyt</strong> (portal + custom CRM) &amp; <strong>Harit Umang</strong>.</p>
+          <ul class="cj-tags"><li>Google Workspace</li><li>Apps Script</li><li>Digital Marketing</li><li>Custom CRM</li><li>AWS</li><li>Focalyt</li></ul>
         </article>
       </li>
 
@@ -865,12 +893,15 @@ window.addEventListener('DOMContentLoaded',function(){
         <span class="cj-node" aria-hidden="true"></span>
         <article class="cj-card">
           <div class="cj-card-top">
-            <span class="cj-meta"><b>SIGNAM ELECTROWAVE</b> &middot; 2017 &ndash; JUN 2022</span>
-            <span class="cj-badge">PCB MANUFACTURING</span>
+            <div class="cj-meta">
+              <span class="cj-date">2017 &ndash; JUN 2022</span>
+              <b class="cj-company">Signam Electrowave</b>
+            </div>
+            <span class="cj-badge">PCB MFG</span>
           </div>
           <h3 class="disp">Assistant Production Manager</h3>
-          <p>Led daily PCB manufacturing operations, production planning, quality control, and cross-team coordination for five years — developing the systems thinking and execution discipline I bring to software teams today.</p>
-          <ul class="cj-tags"><li>PCB Manufacturing</li><li>Production Management</li><li>Quality &amp; Operations</li></ul>
+          <p>Led daily PCB manufacturing operations, production planning, quality control, and cross&#8209;team coordination for five years — building the process discipline I bring to software today.</p>
+          <ul class="cj-tags"><li>PCB Manufacturing</li><li>Production Management</li><li>Operations</li></ul>
         </article>
       </li>
 
@@ -878,8 +909,11 @@ window.addEventListener('DOMContentLoaded',function(){
         <span class="cj-node" aria-hidden="true"></span>
         <article class="cj-card">
           <div class="cj-card-top">
-            <span class="cj-meta"><b>MTECH INFORMATICS LIMITED</b> &middot; JUL 2015 &ndash; MAY 2017</span>
-            <span class="cj-badge is-amber">PROMOTED IN 6 MO</span>
+            <div class="cj-meta">
+              <span class="cj-date">JUL 2015 &ndash; MAY 2017</span>
+              <b class="cj-company">MTech Informatics Limited</b>
+            </div>
+            <span class="cj-badge is-amber">PROMO &middot; 6 MO</span>
           </div>
           <h3 class="disp">Line Supervisor &rarr; Production Engineer</h3>
           <p>Joined as Line Supervisor and earned promotion to <strong>Production Engineer within 6 months</strong>, owning line efficiency, troubleshooting, and operational performance.</p>
@@ -891,11 +925,14 @@ window.addEventListener('DOMContentLoaded',function(){
         <span class="cj-node" aria-hidden="true"></span>
         <article class="cj-card">
           <div class="cj-card-top">
-            <span class="cj-meta"><b>LUMINOUS (MOBILE &amp; ACCESSORIES), BADDI</b> &middot; 2011 &ndash; JUN 2015</span>
-            <span class="cj-badge is-amber">PROMOTED IN 3 MO</span>
+            <div class="cj-meta">
+              <span class="cj-date">2011 &ndash; JUN 2015</span>
+              <b class="cj-company">Luminous (Mobile &amp; Accessories), Baddi</b>
+            </div>
+            <span class="cj-badge is-amber">PROMO &middot; 3 MO</span>
           </div>
           <h3 class="disp">Manufacturing Floor &rarr; Supervisor</h3>
-          <p>Started my career on the floor in Baddi, got promoted to <strong>Supervisor within just 3 months</strong>, and led shop-floor teams for four years.</p>
+          <p>Started my career on the floor in Baddi, got promoted to <strong>Supervisor within just 3 months</strong>, and led shop&#8209;floor teams for four years.</p>
           <ul class="cj-tags"><li>Floor Supervision</li><li>Team Management</li><li>Baddi Plant</li></ul>
         </article>
       </li>
@@ -904,113 +941,259 @@ window.addEventListener('DOMContentLoaded',function(){
         <span class="cj-node" aria-hidden="true"></span>
         <article class="cj-card">
           <div class="cj-card-top">
-            <span class="cj-meta"><b>EDUCATION &amp; CONTINUOUS LEARNING</b> &middot; 2008 &ndash; PRESENT</span>
-            <span class="cj-badge is-acc">BCA IN PROGRESS</span>
+            <div class="cj-meta">
+              <span class="cj-date">2008 &ndash; PRESENT</span>
+              <b class="cj-company">Education &amp; Continuous Learning</b>
+            </div>
+            <span class="cj-badge is-acc">BCA ACTIVE</span>
           </div>
-          <h3 class="disp">10th (2008) &rarr; +2 Non-Medical (2024) &rarr; BCA at IEC</h3>
-          <p>Built my entire career from a 2008 10th-standard foundation through hands-on work and self-learning — completed <strong>+2 (Non-Medical)</strong> via <strong>BOSSE Open Board in 2024</strong>, and currently pursuing <strong>BCA at IEC (2024&ndash;Present)</strong> alongside full-time product engineering.</p>
-          <ul class="cj-tags"><li>BCA &middot; IEC (2024&ndash;Present)</li><li>+2 Non-Medical &middot; BOSSE (2024)</li><li>10th Standard (2008)</li></ul>
+          <h3 class="disp">10th (2008) &rarr; +2 Non&#8209;Medical (2024) &rarr; BCA at IEC</h3>
+          <p>Built my entire career from a 2008 10th&#8209;standard foundation through hands&#8209;on work and self&#8209;learning — completed <strong>+2 (Non&#8209;Medical)</strong> via <strong>BOSSE Open Board in 2024</strong>, and currently pursuing <strong>BCA at IEC (2024&ndash;Present)</strong> alongside full&#8209;time product engineering.</p>
+          <ul class="cj-tags"><li>BCA &middot; IEC (2024&ndash;Now)</li><li>+2 Non&#8209;Medical &middot; BOSSE</li><li>10th Standard (2008)</li></ul>
         </article>
       </li>
     </ol>
   </div>
 </div>
-<div class="career-how rv" style="margin-top: 40px; padding-top: 28px">
-  <h3 class="disp">How I take a product from idea to release.</h3>
-</div>
-<div style="margin-top: 28px; border-top: 1px solid var(--line)">
-<sc-for list="{{ services }}" as="s" hint-placeholder-count="3">
-<div class="srow rv" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 30px 0; border-bottom: 1px solid var(--line)">
-<span class="mono" style="font-size: 12px; color: var(--mut); width: 32px">{{ s.n }}</span>
-<div style="flex: 1 1 380px"><div class="disp" style="font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05">{{ s.t }}</div><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--mut)">{{ s.d }}</p></div>
-<span class="mono" style="flex: 0 1 380px; font-size: 11px; letter-spacing: 0.06em; color: var(--mut); text-align: right">{{ s.items }}</span>
-</div>
-</sc-for>
+<div class="proc-wrap rv">
+  <div class="proc-head">
+    <div>
+      <div class="proc-kicker">PROCESS &middot; IDEA TO RELEASE</div>
+      <h3 class="disp">How I take a product from idea to release.</h3>
+    </div>
+    <p class="proc-sub">A practical, end-to-end delivery flow — combining product thinking, clean design, and reliable engineering.</p>
+  </div>
+  <div class="proc-grid">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="3">
+      <article class="proc-card">
+        <div class="proc-card-top">
+          <span class="proc-step-pill">STEP {{ s.n }}</span>
+          <span class="proc-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ s.icon }}"></path></svg>
+          </span>
+        </div>
+        <h4>{{ s.t }}</h4>
+        <p>{{ s.d }}</p>
+        <ul class="proc-tags">
+          <sc-for list="{{ s.tags }}" as="tg" hint-placeholder-count="4">
+            <li>{{ tg }}</li>
+          </sc-for>
+        </ul>
+      </article>
+    </sc-for>
+  </div>
 </div>
 </div>
 </section>
 
 <!-- INTERNATIONAL -->
-<div id="international" class="international-chapter" style="max-width: 1280px; margin: 0 auto; padding: clamp(44px, 4.8vw, 64px) clamp(20px, 4vw, 32px) 32px">
-<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px">
-<div><div class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: var(--acc)">03 / INTERNATIONAL SPOTLIGHT</div>
-<h2 class="disp" data-scroll-reveal="heading" style="margin-top: 20px; font-size: clamp(44px, 6vw, 88px); line-height: 1">Built in India. <span style="color: var(--mut)">Shipped to Ireland.</span></h2></div>
-<p style="margin: 0; max-width: 360px; font-size: 16px; line-height: 1.65; color: var(--mut)">Two independent, end-to-end website builds for Irish clients, designed, developed and delivered remotely across time zones.</p>
-</div>
-<div class="rv" style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 16px">
-<div class="international-map" style="flex: 999 1 560px; min-width: 0; border-radius: 22px; background: var(--card); border: 1px solid var(--line); overflow: hidden">
-<svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Route from India to Ireland" style="display: block">
-<path d="M500 210 Q 330 -10 150 100" fill="none" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" style="stroke: var(--line2)"></path>
-<path class="arc" d="M500 210 Q 330 -10 150 100" pathLength="1" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke: var(--acc)"></path>
-<circle class="ping" cx="150" cy="100" r="8" style="fill: var(--acc)"></circle><circle cx="150" cy="100" r="7" style="fill: var(--acc)"></circle>
-<circle class="ping" cx="500" cy="210" r="8" style="fill: var(--tx); animation-delay: 1s"></circle><circle cx="500" cy="210" r="7" style="fill: var(--tx)"></circle>
-<g class="plane" style="offset-path: path('M500 210 Q 330 -10 150 100')"><circle r="9" stroke-width="2" style="fill: var(--card); stroke: var(--acc)"></circle><path d="M-4 -3 L5 0 L-4 3 Z" style="fill: var(--acc)"></path></g>
-<text x="150" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" style="fill: var(--tx)">IRELAND</text><text x="150" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" style="fill: var(--mut)">clients</text>
-<text x="500" y="250" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" style="fill: var(--tx)">INDIA</text><text x="500" y="270" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" style="fill: var(--mut)">design and development</text>
-</svg>
-</div>
-<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
-<div style="flex: 1; padding: 26px; border-radius: 22px; background: var(--acc); color: var(--onacc)"><div class="mono" style="font-size: 11px; letter-spacing: 0.14em">CLIENT TIME · IRELAND</div><div class="mono" data-clock="ie" style="margin-top: 12px; font-size: 64px; font-weight: 500; line-height: 1">{{ ieTime }}</div></div>
-<div style="flex: 1; padding: 26px; border-radius: 22px; background: var(--card); border: 1px solid var(--line)"><div class="mono" style="font-size: 11px; letter-spacing: 0.14em; color: var(--mut)">MY TIME · INDIA</div><div class="mono" data-clock="in" style="margin-top: 12px; font-size: 64px; font-weight: 500; line-height: 1">{{ inTime }}</div><div style="margin-top: 12px; font-size: 14px; color: var(--mut)"><span data-clock="diff">{{ diff }}</span> apart, delivered remotely</div></div>
-</div>
-</div>
-<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 16px">
-<a class="tilt rv" href="adams-green.html" onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="display: flex; flex-direction: column; gap: 22px; border-radius: 26px; background: #0B1B2B; padding: 32px; color: #EEF3F1; text-decoration: none">
-<div style="display: flex; justify-content: space-between; align-items: center"><span class="mono" style="font-size: 12px; color: #3DDC97">/01 · IRELAND</span><span class="mono" style="padding: 6px 12px; border-radius: 999px; border: 1px solid #2B4A5E; font-size: 11px">CUSTOM STATIC WEBSITE</span></div>
-<div style="border-radius: 16px; background: #13293D; border: 1px solid #22394F; padding: 22px; display: flex; gap: 18px; align-items: flex-end"><div style="flex: 1.2"><div style="font-size: 20px; font-weight: 700; line-height: 1.15">Making renewable energy <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #3DDC97">smarter</span></div><svg viewBox="0 0 200 60" width="100%" height="56" fill="none" aria-hidden="true" style="margin-top: 12px; display: block"><path class="line" d="M0 50 C25 46 35 25 60 28 S100 48 120 34 S165 8 200 10" stroke="#3DDC97" stroke-width="2.5" stroke-linecap="round"></path></svg></div><div style="flex: 1; display: flex; align-items: flex-end; gap: 6px; height: 90px"><span class="bar" style="flex: 1; height: 45%; border-radius: 4px; background: #2A5A63"></span><span class="bar" style="flex: 1; height: 70%; border-radius: 4px; background: #2A5A63; animation-delay: .2s"></span><span class="bar" style="flex: 1; height: 55%; border-radius: 4px; background: #2A5A63; animation-delay: .4s"></span><span class="bar" style="flex: 1; height: 95%; border-radius: 4px; background: #3DDC97; animation-delay: .6s"></span><span class="bar" style="flex: 1; height: 78%; border-radius: 4px; background: #2A5A63; animation-delay: .8s"></span></div></div>
-<div><div style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: clamp(40px, 4.4vw, 58px); letter-spacing: -0.045em; line-height: 1">Adams Green</div><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #B7C6D3">A fast, lightweight business website giving an Irish clean-energy software company a professional digital presence.</p></div>
-<div class="mono" style="margin-top: auto; padding-top: 16px; border-top: 1px solid #22394F; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #9FB4C4"><span>Static · Performance · Cross-device</span><span style="color: #3DDC97">Read case study →</span></div>
-</a>
-<a class="tilt rv" href="techera.html" onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="display: flex; flex-direction: column; gap: 22px; border-radius: 26px; background: #0C0C0E; padding: 32px; color: #F4F4F5; text-decoration: none">
-<div style="display: flex; justify-content: space-between; align-items: center"><span class="mono" style="font-size: 12px; color: #FF7A45">/02 · IRELAND</span><span class="mono" style="padding: 6px 12px; border-radius: 999px; border: 1px solid #33333B; font-size: 11px">BUSINESS WEBSITE</span></div>
-<div style="border-radius: 16px; overflow: hidden; border: 1px solid #26262E"><div class="gridbg" style="padding: 26px 22px; height: 92px; display: flex; align-items: center; background-color: #0C0C0E"><div style="font-family: 'Inter Tight', sans-serif; font-size: 48px; font-weight: 700; letter-spacing: -0.05em; line-height: 1">Tech<span style="color: #FF5A1F">Era</span></div></div><div style="background: #FF5A1F; color: #0C0C0E; padding: 9px 16px; font-size: 12px; font-weight: 700" class="mono">MODERN · RESPONSIVE · ACCESSIBLE · FAST</div></div>
-<div><div style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: clamp(40px, 4.4vw, 58px); letter-spacing: -0.045em; line-height: 1">TechEra</div><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #A1A1AA">A modern, accessible business website that turns an Irish client’s requirements into a strong, professional digital presence.</p></div>
-<div class="mono" style="margin-top: auto; padding-top: 16px; border-top: 1px solid #26262E; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #A1A1AA"><span>Architecture · Responsive · Brand-aligned</span><span style="color: #FF7A45">Read case study →</span></div>
-</a>
-</div>
+<section id="international" class="international-chapter" style="max-width: 1280px; margin: 0 auto; padding: clamp(44px, 4.8vw, 64px) clamp(16px, 4vw, 32px) 28px" aria-labelledby="intl-heading">
+<div class="intl-head rv">
+  <div>
+    <div class="mono section-kicker">03 / INTERNATIONAL SPOTLIGHT</div>
+    <h2 id="intl-heading" class="disp intl-heading">Built in India. <span>Shipped to Ireland.</span></h2>
+  </div>
+  <p class="intl-lead">Two independent website builds for Irish clients — designed, developed and delivered remotely across time zones.</p>
 </div>
 
-<!-- CTA -->
-<div id="contact" style="padding: 16px clamp(20px, 4vw, 32px) 48px">
-<div class="contact-curtain" style="position: relative; max-width: 1280px; margin: 0 auto; border-radius: 32px; overflow: hidden; background: var(--acc); color: var(--onacc)">
-<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px); background-size: 64px 64px; opacity: .07; -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000, transparent 75%); mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000, transparent 75%)"></div>
-<div aria-hidden="true" class="spin" style="position: absolute; right: -180px; bottom: -220px; width: 620px; height: 620px; border-radius: 50%; border: 1.5px dashed currentColor; opacity: .18"></div>
-<div aria-hidden="true" style="position: absolute; right: -60px; bottom: -100px; width: 380px; height: 380px; border-radius: 50%; border: 1px solid currentColor; opacity: .14"></div>
-<div class="contact-contents" style="position: relative; padding: clamp(36px, 5vw, 54px) clamp(24px, 4.5vw, 52px); display: flex; flex-wrap: wrap; gap: 36px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 520px; min-width: 0">
-<div class="mono" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12px; letter-spacing: 0.16em"><span>04 / WHAT’S NEXT?</span><span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid currentColor"><span class="blink" style="width: 7px; height: 7px; border-radius: 50%; background: currentColor"></span>OPEN TO NEW OPPORTUNITIES</span></div>
-<h2 class="disp" data-scroll-reveal="heading" style="margin: 30px 0 0; font-size: clamp(52px, 7vw, 112px); line-height: 0.94; color: var(--onacc)">Let’s build something that <span style="color: transparent; -webkit-text-stroke: 2px var(--onacc)">matters.</span></h2>
-<p style="margin: 28px 0 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: var(--onacc); opacity: .82">Have a product to plan, a platform to build or a website to ship, in India or abroad? Tell me about it.</p>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px">
-<a href="mailto:errahul690@gmail.com" class="ctab" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: var(--onacc); color: var(--acc); text-decoration: none; font-weight: 600; font-size: 15px">Start a conversation<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-<a href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer" class="ctab" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 999px; border: 1.5px solid var(--onacc); color: var(--onacc); text-decoration: none; font-weight: 600; font-size: 15px">Connect on LinkedIn<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-</div>
-<button type="button" class="contact-form-toggle" onClick="{{ toggleMessageForm }}" aria-expanded="{{ msgFormExpanded }}" aria-controls="quick-message-form">
-  <span>{{ msgToggleLabel }}</span>
-</button>
-<sc-if value="{{ msgFormOpen }}">
-  <form id="quick-message-form" class="quick-message" onSubmit="{{ sendQuickMessage }}">
-    <label>YOUR NAME<input type="text" name="name" placeholder="e.g. Alex Murphy" required></label>
-    <label>PROJECT / TOPIC<input type="text" name="subject" placeholder="Website build, app, automation, role…" required></label>
-    <label>MESSAGE<textarea name="body" placeholder="Tell me briefly what you are building and your timeline." required></textarea></label>
-    <div class="quick-message-actions">
-      <button type="submit" class="qm-send">Open in email app &rarr;</button>
-      <button type="button" class="qm-copy" onClick="{{ copyQuickMessage }}">Copy message</button>
+<div class="intl-route-card rv">
+  <div class="intl-map-pane">
+    <svg viewBox="0 0 640 230" width="100%" role="img" aria-label="Route from India to Ireland" style="display: block">
+      <path d="M510 162 Q 325 18 130 112" fill="none" stroke-width="2" stroke-dasharray="4 9" stroke-linecap="round" style="stroke: var(--line2)"></path>
+      <path class="arc" d="M510 162 Q 325 18 130 112" pathLength="1" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke: var(--acc)"></path>
+      <circle class="ping" cx="130" cy="112" r="8" style="fill: var(--acc)"></circle>
+      <circle cx="130" cy="112" r="6.5" style="fill: var(--acc)"></circle>
+      <circle class="ping" cx="510" cy="162" r="8" style="fill: var(--tx); animation-delay: 1s"></circle>
+      <circle cx="510" cy="162" r="6.5" style="fill: var(--tx)"></circle>
+      <g class="plane" style="offset-path: path('M510 162 Q 325 18 130 112')"><circle r="9" stroke-width="2" style="fill: var(--card); stroke: var(--acc)"></circle><path d="M-4 -3 L5 0 L-4 3 Z" style="fill: var(--acc)"></path></g>
+      <text x="130" y="146" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" style="fill: var(--tx)">IRELAND</text>
+      <text x="130" y="166" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" style="fill: var(--mut)">Client delivery</text>
+      <text x="510" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" style="fill: var(--tx)">INDIA</text>
+      <text x="510" y="216" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" style="fill: var(--mut)">Design &amp; build</text>
+    </svg>
+  </div>
+  <div class="intl-clock-pane">
+    <div class="intl-clocks">
+      <div class="intl-clock is-client">
+        <span class="intl-clock-label">CLIENT &middot; IE</span>
+        <strong class="mono" data-clock="ie">{{ ieTime }}</strong>
+        <small>Ireland &middot; GMT/IST</small>
+      </div>
+      <div class="intl-clock">
+        <span class="intl-clock-label">MY TIME &middot; IN</span>
+        <strong class="mono" data-clock="in">{{ inTime }}</strong>
+        <small>India &middot; IST</small>
+      </div>
     </div>
-    <span class="quick-message-status" aria-live="polite">{{ msgStatus }}</span>
-  </form>
-</sc-if>
+    <div class="intl-tz-pill"><i aria-hidden="true"></i><span data-clock="diff">{{ diff }}</span> apart &middot; Delivered remotely</div>
+  </div>
 </div>
-<div class="rv" style="flex: 1 1 380px; max-width: 460px; min-width: 0; background: var(--card); color: var(--tx); border-radius: 20px; padding: 26px 28px 10px; box-shadow: 0 30px 80px rgba(0,0,0,.22)"><div style="display: flex; align-items: center; gap: 14px; padding-bottom: 20px"><span class="mono" style="width: 48px; height: 48px; border-radius: 50%; background: var(--acc); color: var(--onacc); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">RS</span><span><span style="display: block; font-weight: 600; font-size: 17px">Rahul Sharma</span><span style="display: block; font-size: 13px; color: var(--mut)">Technical Product Manager &amp; Full-Stack Developer</span></span><span class="blink" aria-hidden="true" style="margin-left: auto; width: 9px; height: 9px; border-radius: 50%; background: #2BB673"></span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line)"><span class="mono" style="font-size: 11px; letter-spacing: 0.14em; color: var(--mut)">EMAIL</span><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; text-align: right"><a href="mailto:errahul690@gmail.com" style="color: inherit; text-decoration: none">errahul690@gmail.com</a><button onClick="{{ copyEmail }}" aria-label="{{ copyLabel }}" title="{{ copyLabel }}" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--tx); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button></span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line)"><span class="mono" style="font-size: 11px; letter-spacing: 0.14em; color: var(--mut)">LINKEDIN</span><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; text-align: right"><a href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px">Rahul Sharma <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line)"><span class="mono" style="font-size: 11px; letter-spacing: 0.14em; color: var(--mut)">LOCAL TIME</span><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; text-align: right"><span class="mono" data-clock="in">{{ inTime }}</span><span style="color: var(--mut); font-weight: 400">India · IST</span></span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line)"><span class="mono" style="font-size: 11px; letter-spacing: 0.14em; color: var(--mut)">CLIENTS IN</span><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; text-align: right">India · Ireland</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line)"><span class="mono" style="font-size: 11px; letter-spacing: 0.14em; color: var(--mut)">RÉSUMÉ</span><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; text-align: right"><a href="mailto:errahul690@gmail.com?subject=R%C3%A9sum%C3%A9%20request" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px">On request <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></span></div><div class="mono" style="padding: 14px 0 12px; text-align: center; font-size: 11px; letter-spacing: 0.12em; color: {{ copyTone }}">{{ copyNote }}</div></div>
+<div class="intl-grid">
+  <a class="intl-card is-adams rv" href="adams-green.html">
+    <div class="intl-media">
+      <img src="assets/portfolio/adams-1.jpg" alt="Adams Green website preview" loading="lazy" decoding="async">
+      <span class="intl-pill">IRELAND &middot; 01</span>
+    </div>
+    <div class="intl-body">
+      <div class="intl-meta"><span>CLEAN ENERGY</span><span class="intl-type">STATIC WEBSITE</span></div>
+      <h3 class="intl-title">Adams Green</h3>
+      <p class="intl-desc">A fast, lightweight business website giving an Irish clean-energy software company a crisp, trustworthy digital presence.</p>
+      <div class="intl-foot">
+        <div class="intl-tags"><span>Static</span><span>Performance</span><span>Responsive</span></div>
+        <span class="intl-cta">Read case study &rarr;</span>
+      </div>
+    </div>
+  </a>
+  <a class="intl-card is-techera rv" href="techera.html">
+    <div class="intl-media">
+      <img src="assets/portfolio/techera-case.jpg" alt="TechEra website preview" loading="lazy" decoding="async">
+      <span class="intl-pill">IRELAND &middot; 02</span>
+    </div>
+    <div class="intl-body">
+      <div class="intl-meta"><span>TECHNOLOGY</span><span class="intl-type">BUSINESS WEBSITE</span></div>
+      <h3 class="intl-title">TechEra</h3>
+      <p class="intl-desc">A modern, accessible business website turning an Irish client’s requirements into a polished, high-speed web experience.</p>
+      <div class="intl-foot">
+        <div class="intl-tags"><span>Architecture</span><span>Accessible</span><span>Fast</span></div>
+        <span class="intl-cta">Read case study &rarr;</span>
+      </div>
+    </div>
+  </a>
 </div>
-</div>
-</div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="contact-section" aria-labelledby="contact-heading">
+  <div class="contact-shell">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="contact-meta">
+          <span class="contact-kicker">04 / WHAT’S NEXT?</span>
+          <span class="contact-status-pill"><i aria-hidden="true"></i>OPEN TO OPPORTUNITIES</span>
+        </div>
+        <h2 id="contact-heading" class="contact-heading">Let’s build something <span>meaningful.</span></h2>
+        <p class="contact-lead">Have a product to plan, a web or mobile app to build, or an automation workflow to streamline — in India or abroad? Let’s talk.</p>
+        <div class="contact-actions">
+          <a href="mailto:errahul690@gmail.com" class="contact-btn-primary">Start a conversation<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+          <a href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer" class="contact-btn-secondary">LinkedIn<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+        </div>
+        <button type="button" class="contact-msg-link" onClick="{{ toggleMessageForm }}" aria-expanded="{{ msgFormExpanded }}" aria-controls="quick-message-form">
+          <span>{{ msgToggleLabel }}</span>
+        </button>
+        <sc-if value="{{ msgFormOpen }}">
+          <form id="quick-message-form" class="quick-message" onSubmit="{{ sendQuickMessage }}">
+            <label>YOUR NAME<input type="text" name="name" placeholder="e.g. Alex Murphy" required></label>
+            <label>PROJECT / TOPIC<input type="text" name="subject" placeholder="Website build, app, automation, role…" required></label>
+            <label>MESSAGE<textarea name="body" placeholder="Tell me briefly what you are building and your timeline." required></textarea></label>
+            <div class="quick-message-actions">
+              <button type="submit" class="qm-send">Open in email app &rarr;</button>
+              <button type="button" class="qm-copy" onClick="{{ copyQuickMessage }}">Copy message</button>
+            </div>
+            <span class="quick-message-status" aria-live="polite">{{ msgStatus }}</span>
+          </form>
+        </sc-if>
+      </div>
+
+      <aside class="contact-panel" aria-label="Contact details">
+        <div class="contact-id">
+          <img class="contact-avatar" src="assets/portfolio/rahul-sharma-color.jpg" width="640" height="640" alt="Rahul Sharma" loading="lazy" decoding="async">
+          <div class="contact-id-text">
+            <strong>Rahul Sharma</strong>
+            <span>K91 Orbit &middot; Sr.&nbsp;Dev &amp; PM</span>
+          </div>
+          <span class="contact-avail"><i aria-hidden="true"></i>Available</span>
+        </div>
+
+        <div class="cb-grid">
+          <div class="cb-tile cb-full is-teal">
+            <span class="cb-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span>
+            <div class="cb-info">
+              <small>EMAIL</small>
+              <a href="mailto:errahul690@gmail.com">errahul690@gmail.com</a>
+            </div>
+            <button type="button" class="cb-copy" onClick="{{ copyEmail }}" aria-label="{{ copyLabel }}" title="{{ copyLabel }}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+              <span>{{ copyBtnText }}</span>
+            </button>
+          </div>
+
+          <a class="cb-tile is-blue" href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer">
+            <span class="cb-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg></span>
+            <div class="cb-info">
+              <small>LINKEDIN</small>
+              <strong>Connect &nearr;</strong>
+            </div>
+          </a>
+
+          <div class="cb-tile is-amber">
+            <span class="cb-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+            <div class="cb-info">
+              <small>LOCAL TIME</small>
+              <strong class="mono" data-clock="in">{{ inTime }}</strong>
+            </div>
+          </div>
+
+          <div class="cb-tile is-sky">
+            <span class="cb-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span>
+            <div class="cb-info">
+              <small>CLIENTS</small>
+              <strong>India &middot; Ireland</strong>
+            </div>
+          </div>
+
+          <a class="cb-tile is-indigo" href="mailto:errahul690@gmail.com?subject=R%C3%A9sum%C3%A9%20request">
+            <span class="cb-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg></span>
+            <div class="cb-info">
+              <small>R&Eacute;SUM&Eacute;</small>
+              <strong>On request &nearr;</strong>
+            </div>
+          </a>
+
+          <div class="cb-tile cb-full is-slate">
+            <span class="cb-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span>
+            <div class="cb-info">
+              <small>ADDRESS &middot; INDIA (IST)</small>
+              <span class="cb-addr">V.P.O. Kheranwali, Teh. Kalka, Distt. Panchkula, Haryana &ndash; 133302</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
 
 </main>
 <!-- FOOTER -->
-<footer style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 32px) 80px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--line)"><span class="mono" style="font-size: 22px; font-weight: 700">rs<span class="blink" style="color: var(--acc)">_</span></span><span style="font-size: 14px; color: var(--mut)">Build thoughtfully. Ship reliably.</span><a href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer" class="mono" style="font-size: 12px; text-decoration: none">Find me on LinkedIn ↗</a></div>
-<div class="mono" style="margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--mut)"><span>© 2026 Rahul Sharma</span><a href="mailto:errahul690@gmail.com" style="text-decoration: none; color: var(--mut)">errahul690@gmail.com</a><a href="#top" style="text-decoration: none; color: var(--mut)">Back to top ↑</a></div>
+<footer class="site-footer">
+  <div class="ft-inner">
+    <div class="ft-main">
+      <div class="ft-brand">
+        <a href="#top" class="ft-logo" aria-label="Rahul Sharma — Home">
+          <span class="disp">RAHUL</span><span class="brand-dot" aria-hidden="true"></span>
+        </a>
+        <p>Sr. Developer &amp; Product Manager &middot; Panchkula, India</p>
+      </div>
+      <nav class="ft-nav" aria-label="Footer navigation">
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#about">Journey</a>
+        <a href="#international">International</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="ft-social">
+        <a href="mailto:errahul690@gmail.com" aria-label="Email Rahul Sharma" title="Email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+        </a>
+        <a href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-bar">
+      <span>&copy; 2026 Rahul Sharma</span>
+      <span class="ft-tagline">Build thoughtfully. Ship reliably.</span>
+    </div>
+  </div>
 </footer>
 
 <div class="palette-switcher" aria-label="Color theme switcher">
@@ -1498,6 +1681,7 @@ class Component extends DCLogic {
         );
       },
       copyLabel: s.copyState === 'ok' ? 'Email copied' : s.copyState === 'err' ? 'Copy failed — select email manually' : 'Copy email address',
+      copyBtnText: s.copyState === 'ok' ? 'Copied' : 'Copy',
       copyNote: s.copyState === 'ok' ? 'EMAIL COPIED TO CLIPBOARD' : s.copyState === 'err' ? 'COPY BLOCKED — TAP EMAIL TO COPY' : 'BASED IN INDIA · WORKING WORLDWIDE',
       copyTone: s.copyState === 'ok' ? '#2BB673' : s.copyState === 'err' ? '#ff7a6b' : 'var(--mut)',
       msgFormOpen: !!s.msgFormOpen,
@@ -1531,9 +1715,27 @@ class Component extends DCLogic {
       untilt: function (e) { e.currentTarget.style.transform = ''; },
       filters: ['All', 'Apps', 'Product', 'Websites', 'International'].map(name => ({ name, active: name === s.filter ? 'true' : 'false', pick: () => this.filterProjects(name) })),
       services: [
-        { n: '01', t: 'Product strategy', d: 'Define requirements, priorities and feature roadmaps to guide delivery.', items: 'PLANNING · REQUIREMENTS · UAT · RELEASES' },
-        { n: '02', t: 'Design that ships', d: 'Design clear interfaces, build usable experiences and validate them through user acceptance testing.', items: 'UI/UX · RESPONSIVE · INTERACTION · ARCHITECTURE' },
-        { n: '03', t: 'Engineering and release', d: 'Integrate APIs and data, deploy applications, support mobile app publishing and maintain production services.', items: 'WEB · ANDROID · IOS · DEPLOYMENT' }
+        {
+          n: '01',
+          t: 'Product strategy',
+          d: 'Define clear requirements, priorities and practical feature roadmaps to align teams before a single line of code is written.',
+          icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.2 7.8-2.4 5.4-5.4 2.4 2.4-5.4 5.4-2.4Z',
+          tags: ['Planning', 'Requirements', 'Roadmaps', 'UAT']
+        },
+        {
+          n: '02',
+          t: 'Design that ships',
+          d: 'Craft clean, responsive interfaces and smooth user flows — validated through hands-on prototyping and real user testing.',
+          icon: 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm0 5h18M9 10v11',
+          tags: ['UI/UX', 'Responsive', 'Interaction', 'Architecture']
+        },
+        {
+          n: '03',
+          t: 'Engineering & release',
+          d: 'Build APIs and apps, automate workflows, configure AWS/Nginx hosting, publish to app stores and maintain production.',
+          icon: 'M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09ZM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z',
+          tags: ['Web', 'Android & iOS', 'AWS & Nginx', 'Releases']
+        }
       ]
     };
   }

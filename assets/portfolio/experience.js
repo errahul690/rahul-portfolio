@@ -255,7 +255,7 @@
         // Inner wrap tilts independently — never touches outer mover!
         this.wrap.style.transform = `rotateX(${this.curRx.toFixed(2)}deg) rotateY(${this.curRy.toFixed(2)}deg)`;
         if (this.figure) {
-          this.figure.style.transform = `translate3d(calc(-50% + ${this.curPx.toFixed(1)}px), ${this.curPy.toFixed(1)}px, 0)`;
+          this.figure.style.transform = `scale(1.05) translate3d(${(this.curPx * 0.45).toFixed(1)}px, ${(this.curPy * 0.45).toFixed(1)}px, 0)`;
         }
         this.rafId = requestAnimationFrame(this.tick);
       };
@@ -329,7 +329,7 @@
       this.curRx = this.curRy = this.targetRx = this.targetRy = 0;
       this.curPx = this.curPy = this.targetPx = this.targetPy = 0;
       this.wrap.style.transform = 'rotateX(0deg) rotateY(0deg)';
-      if (this.figure) this.figure.style.transform = 'translate3d(-50%, 0, 0)';
+      if (this.figure) this.figure.style.transform = '';
       this.updateOrigin(this.trigger);
       this.rect = null;
 
@@ -359,7 +359,7 @@
       this.pinned = false;
       this.updateOrigin(this.trigger);
       this.wrap.style.transform = 'rotateX(0deg) rotateY(0deg)';
-      if (this.figure) this.figure.style.transform = 'translate3d(-50%, 0, 0)';
+      if (this.figure) this.figure.style.transform = '';
       document.body.classList.remove('portrait-open');
       this.backdrop.classList.remove('is-open');
       this.popup.classList.remove('is-open');

@@ -1,0 +1,353 @@
+/* ============================================================
+   SECTION-BY-SECTION VISUAL RHYTHM (WHITE-TEAL DEFAULT)
+   Every band gets its own subtle airy surface tint & accent
+   harmony — zero monotony, zero heavy dark slabs!
+   ============================================================ */
+
+/* ---------- LIGHT MODE RHYTHM ---------- */
+
+/* 1. Hero — Pure Crisp White with delicate top-right teal/sky light */
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .portfolio-cover {
+  background:
+    radial-gradient(680px 420px at 84% 18%, rgba(13, 148, 136, 0.08), transparent 68%),
+    radial-gradient(520px 360px at 10% 82%, rgba(2, 132, 199, 0.06), transparent 65%),
+    #ffffff !important;
+  border-bottom: 1px solid #e2ecea;
+}
+
+/* 2. Skills — Cool Soft Ice Sky band (distinct from pure white hero!) */
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills.capabilities {
+  max-width: none !important;
+  background:
+    radial-gradient(620px 360px at 90% 8%, rgba(59, 130, 246, 0.09), transparent 65%),
+    #f2f6fc !important;
+  border-bottom: 1px solid #dde6f2;
+  padding-inline: max(clamp(16px, 4vw, 32px), calc((100% - 1280px) / 2)) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .section-kicker {
+  color: #2563eb !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .skill-card,
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .marketing-feature {
+  border-color: #dbe4f0 !important;
+  box-shadow: 0 12px 30px rgba(30, 64, 175, 0.045);
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .skill-card:hover,
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .marketing-feature:hover {
+  border-color: #93b4ec !important;
+  box-shadow: 0 18px 42px rgba(37, 99, 235, 0.09);
+}
+
+/* 3. Selected Work Reel — Warm Soft Gallery Stone (makes vibrant posters pop!) */
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #work.reel {
+  --reel-bg: #f6f4ef !important;
+  background:
+    radial-gradient(680px 380px at 14% 0%, rgba(234, 88, 12, 0.06), transparent 66%),
+    #f6f4ef !important;
+  border-top: 1px solid #e7e2d7 !important;
+  border-bottom: 1px solid #e7e2d7 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #work .reel-heading h2 i {
+  color: #ea580c !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #work .reel-filters button {
+  border-color: #dcd5c8 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #work .reel-filters button[aria-pressed="true"],
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #work .reel-filters button:hover {
+  background: #18181b !important;
+  border-color: #18181b !important;
+  color: #ffffff !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #work .reel-nav {
+  border-color: #e4dfd4 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #work .filmstrip-selector {
+  background: linear-gradient(156deg, #fff4eb, #faf7f2 82%) !important;
+  border-color: #ea580c !important;
+  box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.14), 0 8px 20px rgba(234, 88, 12, 0.1) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #work .filmstrip-count {
+  color: #c2410c !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #work .reel-scroll-meter::after {
+  background: linear-gradient(90deg, #ea580c, #f59e0b) !important;
+}
+
+/* 4. Career Journey — Soft Botanical Sage-Mint tint */
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #about.career-chapter {
+  background:
+    radial-gradient(640px 380px at 88% 12%, rgba(13, 148, 136, 0.09), transparent 64%),
+    #edf6f3 !important;
+  border-top: 1px solid #d4e6e0 !important;
+  border-bottom: 1px solid #d4e6e0 !important;
+}
+
+/* Distinct accent color per Process Step Card (01 Indigo · 02 Teal · 03 Amber) */
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .proc-card:nth-child(1) {
+  --p-step-acc: #4f46e5;
+  background: linear-gradient(160deg, #f5f3ff 0%, #ffffff 55%) !important;
+  border-color: #e0dcf8 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .proc-card:nth-child(2) {
+  --p-step-acc: #0d9488;
+  background: linear-gradient(160deg, #f0fdfa 0%, #ffffff 55%) !important;
+  border-color: #cde8e2 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .proc-card:nth-child(3) {
+  --p-step-acc: #d97706;
+  background: linear-gradient(160deg, #fffbeb 0%, #ffffff 55%) !important;
+  border-color: #f3e2be !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .proc-card .proc-step-pill {
+  color: var(--p-step-acc, #0d9488) !important;
+  border-color: color-mix(in srgb, var(--p-step-acc, #0d9488) 28%, transparent) !important;
+  background: color-mix(in srgb, var(--p-step-acc, #0d9488) 9%, #ffffff) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .proc-card .proc-icon {
+  color: var(--p-step-acc, #0d9488) !important;
+  background: #ffffff !important;
+  border-color: color-mix(in srgb, var(--p-step-acc, #0d9488) 24%, transparent) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .proc-card:hover .proc-icon {
+  background: var(--p-step-acc, #0d9488) !important;
+  color: #ffffff !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .proc-card::before {
+  background: var(--p-step-acc, #0d9488) !important;
+}
+
+/* 5. International Spotlight — Soft Sky-Azure band so white cards pop! */
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #international.international-chapter {
+  max-width: none !important;
+  background:
+    radial-gradient(700px 420px at 14% 16%, rgba(14, 165, 233, 0.14), transparent 64%),
+    radial-gradient(620px 380px at 90% 82%, rgba(16, 185, 129, 0.1), transparent 64%),
+    #edf5fc !important;
+  border-top: 1px solid #d5e6f4;
+  border-bottom: 1px solid #d5e6f4;
+  padding-inline: max(clamp(16px, 4vw, 32px), calc((100% - 1280px) / 2)) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #international .section-kicker {
+  color: #0284c7 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #international .intl-heading span {
+  background: linear-gradient(110deg, #0284c7 0%, #0d9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-route-card {
+  border-color: #cfe2f2 !important;
+  box-shadow: 0 20px 48px rgba(2, 132, 199, 0.08), 0 4px 14px rgba(15, 23, 42, 0.04) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-map-pane {
+  background:
+    radial-gradient(circle at 22% 38%, rgba(2, 132, 199, 0.12), transparent 55%),
+    radial-gradient(circle at 80% 72%, rgba(13, 148, 136, 0.1), transparent 55%),
+    radial-gradient(rgba(2, 132, 199, 0.16) 1px, transparent 1px),
+    linear-gradient(160deg, #f4faff 0%, #f5fbf9 100%) !important;
+  background-size: auto, auto, 22px 22px, auto !important;
+  border-color: #d6e6f3 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-map-pane svg .arc {
+  stroke: #0284c7 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-clock-pane {
+  background: #f8fbfe !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-clock.is-client {
+  border-color: #bae6fd !important;
+  background: linear-gradient(150deg, #e0f2fe 0%, #f0f9ff 65%, #ffffff 100%) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-clock.is-client .intl-clock-label {
+  color: #0369a1 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-clock.is-client strong {
+  color: #0c4a6e !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-clock:not(.is-client) {
+  border-color: #b7ebd9 !important;
+  background: linear-gradient(150deg, #e6faf2 0%, #f2fcf8 65%, #ffffff 100%) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-clock:not(.is-client) .intl-clock-label {
+  color: #0f766e !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-clock:not(.is-client) strong {
+  color: #134e4a !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-tz-pill {
+  color: #0369a1 !important;
+  border-color: #bae6fd !important;
+  background: linear-gradient(90deg, #e0f2fe 0%, #e6faf2 100%) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .intl-tz-pill i {
+  background: #0284c7 !important;
+}
+
+/* 6. Contact Finale — Soft Teal-to-Blue Aurora Card */
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #contact.contact-section {
+  background: #f4f6f9 !important;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 40px !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .contact-shell {
+  background:
+    radial-gradient(560px 380px at 0% 0%, rgba(13, 148, 136, 0.11), transparent 64%),
+    radial-gradient(540px 380px at 100% 100%, rgba(37, 99, 235, 0.1), transparent 64%),
+    #ffffff !important;
+  border-color: #d6e2ea !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .contact-shell::before {
+  background: linear-gradient(90deg, #0d9488 0%, #0284c7 52%, #2563eb 100%) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .contact-heading span {
+  background: linear-gradient(110deg, #0d9488 0%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* ---------- DARK MODE SUBTLE RHYTHM ---------- */
+.th.dark[data-palette="white-teal"] #skills.capabilities {
+  max-width: none !important;
+  background: #0a121f !important;
+  border-bottom: 1px solid #1b2840;
+  padding-inline: max(clamp(16px, 4vw, 32px), calc((100% - 1280px) / 2)) !important;
+}
+.th.dark[data-palette="white-teal"] #work.reel {
+  background: #12110e !important;
+  border-top: 1px solid #29261e;
+  border-bottom: 1px solid #29261e;
+}
+.th.dark[data-palette="white-teal"] #work .reel-heading h2 i {
+  color: #fb923c !important;
+}
+.th.dark[data-palette="white-teal"] #about.career-chapter {
+  background: #091412 !important;
+}
+.th.dark[data-palette="white-teal"] #international.international-chapter {
+  max-width: none !important;
+  background: #0b1019 !important;
+  padding-inline: max(clamp(16px, 4vw, 32px), calc((100% - 1280px) / 2)) !important;
+}
+.th.dark[data-palette="white-teal"] #contact.contact-section {
+  background: #080d14 !important;
+  border-top: 1px solid #1a2433;
+  padding-top: 40px !important;
+}
+.th.dark[data-palette="white-teal"] .contact-shell::before {
+  background: linear-gradient(90deg, #2dd4bf 0%, #38bdf8 52%, #60a5fa 100%) !important;
+}
+.th.dark[data-palette="white-teal"] .contact-heading span {
+  background: linear-gradient(110deg, #2dd4bf 0%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* ============================================================
+   ORBIT DECK CRAFT UPGRADE — STRIPE/VERCEL STYLE
+   Color-coded domain pills + crisp dark terminal inside light card
+   ============================================================ */
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .orbit-deck {
+  --od-domain: #0d9488;
+  background:
+    radial-gradient(340px 260px at 50% 44%, color-mix(in srgb, var(--od-domain) 11%, transparent), transparent 68%),
+    linear-gradient(160deg, #ffffff 0%, #f6faf9 100%) !important;
+  border-color: #dbe5e3 !important;
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.03) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .orbit-deck[data-active="automation"] { --od-domain: #059669; }
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .orbit-deck[data-active="web"] { --od-domain: #2563eb; }
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .orbit-deck[data-active="mobile"] { --od-domain: #7c3aed; }
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .orbit-deck[data-active="cloud"] { --od-domain: #d97706; }
+
+/* Color-code each satellite domain */
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-sat.sat-automation { --sat-c: #059669; --sat-bg: #ecfdf5; }
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-sat.sat-web { --sat-c: #2563eb; --sat-bg: #eff6ff; }
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-sat.sat-mobile { --sat-c: #7c3aed; --sat-bg: #f5f3ff; }
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-sat.sat-cloud { --sat-c: #d97706; --sat-bg: #fffbeb; }
+
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-sat .od-sat-ico {
+  background: var(--sat-bg, #e6f7f4) !important;
+  color: var(--sat-c, #0d9488) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-sat[aria-pressed="true"],
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-sat:hover {
+  border-color: var(--sat-c, #0d9488) !important;
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--sat-c, #0d9488) 18%, transparent), 0 0 0 1px var(--sat-c, #0d9488) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-sat[aria-pressed="true"] .od-sat-ico {
+  background: var(--sat-c, #0d9488) !important;
+  color: #ffffff !important;
+}
+
+/* Reactive core matches active domain */
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-core-peach {
+  background: color-mix(in srgb, var(--od-domain) 20%, #ffffff) !important;
+  transition: background-color .35s ease;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-core-orange {
+  background: var(--od-domain) !important;
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--od-domain) 34%, transparent) !important;
+  transition: background-color .35s ease, box-shadow .35s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-core-navy {
+  color: var(--od-domain) !important;
+  border-color: color-mix(in srgb, var(--od-domain) 24%, transparent) !important;
+  transition: color .35s ease, border-color .35s ease, transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-sweep {
+  background: conic-gradient(from 0deg, color-mix(in srgb, var(--od-domain) 24%, transparent) 0deg, transparent 58deg, transparent 360deg) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-beam {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--od-domain) 34%, transparent), transparent) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-ring.inner::after {
+  background: var(--od-domain) !important;
+  box-shadow: 0 0 10px var(--od-domain) !important;
+}
+
+/* Sleek high-contrast dark mini-terminal inside light orbit deck (Stripe/Vercel look!) */
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-console {
+  background: #0f172a !important;
+  border-color: #1e293b !important;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-console-top {
+  color: #94a3b8 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-status-tag {
+  color: #34d399 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-status-tag i {
+  background: #34d399 !important;
+  box-shadow: 0 0 8px #34d399;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-cmd {
+  color: #f8fafc !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-cmd b {
+  color: color-mix(in srgb, var(--od-domain) 75%, #ffffff) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-cmd em {
+  color: #93c5fd !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-spark i {
+  background: color-mix(in srgb, var(--od-domain) 80%, #ffffff) !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-console-foot {
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+  color: #94a3b8 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-console-foot a {
+  color: #5eead4 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) .od-console-foot a:hover {
+  color: #ffffff !important;
+}
+
+@media (max-width: 560px) {
+  .od-toolkit { display: none !important; }
+}

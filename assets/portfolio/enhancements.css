@@ -697,8 +697,8 @@ body.portrait-open .cover-aurora i {
 /* INNER layer: ONLY smooth rAF mouse tilt (never fights FLIP!) */
 .portrait-card-wrap {
   position: relative;
-  width: min(370px, calc(100vw - 44px));
-  padding-top: 68px;
+  width: min(338px, calc(100vw - 32px));
+  padding-top: 0;
   pointer-events: none;
   will-change: transform;
   transform: rotateX(0deg) rotateY(0deg);
@@ -710,11 +710,8 @@ body.portrait-open .cover-aurora i {
 /* GPU-only rotating conic rim */
 .portrait-card-aura {
   position: absolute;
-  top: 66px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  border-radius: 32px;
+  inset: -2px;
+  border-radius: 28px;
   overflow: hidden;
   pointer-events: none;
 }
@@ -738,22 +735,31 @@ body.portrait-open .cover-aurora i {
   to { transform: rotate(360deg); }
 }
 
-/* Card body — obsidian emerald glass */
+/* Collectible card body — clean photo on top, identity + stack grid below */
 .portrait-card-bg {
   position: relative;
-  height: 410px;
-  border-radius: 30px;
+  height: auto;
+  padding: 10px 10px 12px;
+  border-radius: 26px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 85% 65% at 50% 18%, rgba(78, 242, 184, 0.28), rgba(16, 74, 82, 0.36) 46%, rgba(9, 13, 20, 0.98) 84%),
-    #0b111a;
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  display: grid;
+  gap: 10px;
+  background: #0d161b;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 .portrait-popup.is-light .portrait-card-bg {
-  background:
-    radial-gradient(ellipse 85% 65% at 50% 18%, rgba(5, 130, 94, 0.22), rgba(206, 238, 230, 0.72) 48%, rgba(248, 250, 249, 0.98) 86%),
-    #f6f8f7;
-  box-shadow: 0 26px 56px rgba(10, 28, 24, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: #ffffff;
+  box-shadow: 0 26px 60px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.portrait-photo-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e2e8f0;
+  z-index: 2;
 }
 
 .portrait-card-grid {
@@ -824,48 +830,58 @@ body.portrait-open .cover-aurora i {
   to { transform: translate3d(135%, 0, 0); }
 }
 
-/* Crisp full-color framed portrait popping above card top edge */
+/* Clean edge-to-edge full-color portrait — ZERO overlapping chips! */
 .portrait-figure {
-  position: absolute;
-  left: 50%;
-  bottom: 146px;
-  width: 256px;
-  height: 296px;
-  max-height: 296px;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 14%;
-  border-radius: 26px;
-  border: 3px solid #ffffff;
-  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.12);
-  transform: translate3d(-50%, 0, 0);
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
-  z-index: 3;
-}
-.portrait-popup.is-dark .portrait-figure {
-  border-color: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48);
 }
 
 .portrait-info {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  z-index: 4;
-  padding: 13px 16px;
-  border-radius: 20px;
-  background: rgba(9, 14, 22, 0.94);
-  border: 1px solid rgba(78, 242, 184, 0.24);
-  color: #f2f5f9;
+  position: relative;
+  z-index: 3;
+  padding: 14px 14px 15px;
+  border-radius: 18px;
+  background: rgba(11, 24, 22, 0.94);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  color: #f0fdfa;
   text-align: center;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
 }
 .portrait-popup.is-light .portrait-info {
+  background: #f6faf9;
+  border-color: #dce5e3;
+  color: #142220;
+}
+.portrait-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  margin: 6px 0 4px;
+}
+.portrait-skill-grid span {
+  padding: 6px 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e6fff5;
+  font: 600 10.5px/1 'JetBrains Mono', ui-monospace, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.portrait-popup.is-light .portrait-skill-grid span {
   background: #ffffff;
-  border-color: rgba(5, 130, 94, 0.22);
-  color: #0c1218;
+  border-color: #d4e2df;
+  color: #0f766e;
 }
 .portrait-info strong {
   display: block;
@@ -950,48 +966,40 @@ body.portrait-open .cover-aurora i {
 
 .portrait-close {
   position: absolute;
-  top: 22px;
-  right: 4px;
+  top: 10px;
+  right: 10px;
   z-index: 6;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(78, 242, 184, 0.45);
-  background: #0c141d;
-  color: #e6fff5;
-  font-size: 21px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(15, 23, 42, 0.62);
+  color: #ffffff;
+  font-size: 20px;
   line-height: 1;
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
   transition: transform .22s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 .portrait-close:hover {
   transform: rotate(90deg) scale(1.06);
-  background: #4ef2b8;
-  border-color: #4ef2b8;
-  color: #05130f;
+  background: #0d9488;
+  border-color: #ffffff;
+  color: #ffffff;
 }
 .portrait-popup.is-light .portrait-close {
-  background: #ffffff;
-  border-color: rgba(5, 130, 94, 0.32);
-  color: #0c1218;
-  box-shadow: 0 8px 18px rgba(10, 28, 24, 0.14);
+  background: rgba(15, 23, 42, 0.62);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
 }
 
 @media (max-width: 480px) {
-  .portrait-card-wrap { width: min(310px, calc(100vw - 36px)); padding-top: 56px; }
-  .portrait-card-bg { height: 376px; }
-  .portrait-figure { width: 218px; height: 254px; max-height: 254px; bottom: 142px; border-radius: 22px; }
-  .portrait-close { top: 10px; right: 2px; width: 34px; height: 34px; }
-  .portrait-chip { padding: 6px 9px; font-size: 10px; }
-  .portrait-chip.chip-1 { top: 96px; left: -10px; }
-  .portrait-chip.chip-2 { top: 162px; left: -14px; }
-  .portrait-chip.chip-3 { top: 228px; left: -10px; }
-  .portrait-chip.chip-4 { top: 96px; right: -10px; }
-  .portrait-chip.chip-5 { top: 162px; right: -14px; }
-  .portrait-chip.chip-6 { top: 228px; right: -10px; }
+  .portrait-card-wrap { width: min(326px, calc(100vw - 28px)); }
+  .portrait-photo-box { aspect-ratio: 4 / 3.7; }
+  .portrait-skill-grid span { font-size: 10px; padding: 6px 3px; }
 }
 
 .motion-off .portrait-card-aura::before,
