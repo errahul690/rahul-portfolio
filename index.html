@@ -38,7 +38,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth}
 html:has(.motion-off){scroll-behavior:auto}
@@ -281,6 +281,7 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty}
 <link rel="stylesheet" href="assets/portfolio/mobile.css">
 <link rel="stylesheet" href="assets/portfolio/contact.css">
 <link rel="stylesheet" href="assets/portfolio/rhythm.css">
+<link rel="stylesheet" href="assets/portfolio/typography.css">
 <script defer src="assets/portfolio/experience.js"></script>
 
 <script>(function(){
@@ -523,34 +524,34 @@ window.addEventListener('DOMContentLoaded',function(){
 <div class="section-intro rv">
   <div>
     <div class="mono section-kicker">01 / TECHNICAL SKILLS</div>
-    <h2 id="skills-heading" class="disp section-title" data-scroll-reveal="heading">From spreadsheets<br> <span style="color:var(--mut)">to production apps.</span></h2>
+    <h2 id="skills-heading" class="disp section-title" data-scroll-reveal="heading">From Spreadsheets<br><span style="color:var(--mut)">to Production Apps.</span></h2>
   </div>
   <div style="max-width:390px">
-    <p style="margin:0;font-size:16px;line-height:1.65;color:var(--mut)">I work across business automation, mobile development, web applications and cloud hosting, with experience managing products from requirements through release.</p>
+    <p style="margin:0;font-size:15.5px;line-height:1.65;color:var(--mut)">I work across business automation, mobile development, web applications, and cloud hosting — managing products from requirements through release.</p>
     <button type="button" class="skill-motion" onClick="{{ toggleMotion }}"><span aria-hidden="true">{{ motionIcon }}</span> {{ motionLabel }}</button>
   </div>
 </div>
 <div class="skills-grid">
   <article id="automation" class="skill-card rv">
     <div>
-      <h3 class="disp">Google Sheets &amp; scripting</h3>
-      <p>Automate data collection, calculations, dashboards, admission reporting and staff workflows using formulas and Google Apps Script.</p>
+      <h3 class="disp">Google Sheets &amp; Scripting</h3>
+      <p>Automate data collection, calculations, dashboards, admission reporting, and staff workflows using formulas and Google Apps Script.</p>
     </div>
     <div class="tech-panel visual-sheets" role="img" aria-label="Illustration of Google Forms feeding lead data into Google Sheets and Apps Script automating dashboard reports">
-      <div class="tech-head mono"><span>Google Sheets / Apps Script</span><span><i class="signal-dot"></i> Automation workflow</span></div>
+      <div class="tech-head"><span>Google Sheets / Apps Script</span><span><i class="signal-dot"></i> Automation Flow</span></div>
       <div class="sheet-demo" aria-hidden="true">
         <div class="sheet-window">
-          <div class="sheet-title">Lead dashboard</div>
+          <div class="sheet-title">Lead Dashboard</div>
           <div class="sheet-row"><span>Lead</span><span>Status</span></div>
-          <div class="sheet-row scan-row" style="--phase:0s"><span>Form entry</span><span>New</span></div>
-          <div class="sheet-row scan-row" style="--phase:1s"><span>Follow-up</span><span>Qualified</span></div>
+          <div class="sheet-row scan-row" style="--phase:0s"><span>Form Entry</span><span>New</span></div>
+          <div class="sheet-row scan-row" style="--phase:1s"><span>Follow-Up</span><span>Qualified</span></div>
           <div class="sheet-row scan-row" style="--phase:2s"><span>Admission</span><span>Enrolled</span></div>
         </div>
-        <div class="script-window mono">
-          <span>Apps Script trigger</span>
+        <div class="script-window">
+          <span>Apps Script Trigger</span>
           <code>onFormSubmit(e)</code>
           <div class="mini-bars"><span style="--h:44%;--phase:0s"></span><span style="--h:65%;--phase:.4s"></span><span style="--h:52%;--phase:.8s"></span><span style="--h:90%;--phase:1.2s"></span></div>
-          <span>Report dashboard</span>
+          <span>Report Dashboard</span>
         </div>
       </div>
       <div class="tech-flow" aria-hidden="true">
@@ -559,15 +560,15 @@ window.addEventListener('DOMContentLoaded',function(){
         <span class="tech-node" style="--phase:1.6s"><strong>Apps Script</strong><small>Automate</small></span>
       </div>
     </div>
-    <ul class="skill-tags" aria-label="Automation tools"><li>Google Sheets</li><li>Google Apps Script</li><li>Google Forms</li><li>IF formulas</li><li>Dashboards</li></ul>
+    <ul class="skill-tags" aria-label="Automation tools"><li>Google Sheets</li><li>Google Apps Script</li><li>Google Forms</li><li>IF Formulas</li><li>Dashboards</li></ul>
   </article>
   <article id="mobile" class="skill-card rv">
     <div>
-      <h3 class="disp">Mobile app development</h3>
-      <p>Build cross-platform mobile experiences, connect applications to backend APIs and work through testing and Android and iOS release processes.</p>
+      <h3 class="disp">Mobile App Development</h3>
+      <p>Build cross-platform mobile experiences, connect applications to backend APIs, and handle testing through Android and iOS releases.</p>
     </div>
     <div class="tech-panel visual-mobile" role="img" aria-label="Illustrative previews of Flutter and React Native mobile app interfaces for Android and iOS">
-      <div class="tech-head mono"><span>Cross-platform development</span><span><i class="signal-dot"></i> App UI</span></div>
+      <div class="tech-head"><span>Cross-Platform Development</span><span><i class="signal-dot"></i> App UI</span></div>
       <div class="phone-pair" aria-hidden="true">
         <div class="phone-demo">
           <div class="phone-frame">
@@ -576,7 +577,7 @@ window.addEventListener('DOMContentLoaded',function(){
             <div class="phone-list"><span></span><span style="--phase:.6s"></span><span style="--phase:1.2s"></span></div>
             <div class="phone-nav"></div>
           </div>
-          <strong>Flutter</strong><small class="mono">Dart</small>
+          <strong>Flutter</strong><small>Dart</small>
         </div>
         <div class="phone-demo">
           <div class="phone-frame" style="--phase:-1.8s">
@@ -585,66 +586,66 @@ window.addEventListener('DOMContentLoaded',function(){
             <div class="phone-list"><span style="--phase:.8s"></span><span style="--phase:1.4s"></span><span style="--phase:2s"></span></div>
             <div class="phone-nav"></div>
           </div>
-          <strong>React Native</strong><small class="mono">JavaScript</small>
+          <strong>React Native</strong><small>JavaScript</small>
         </div>
       </div>
-      <div class="tech-caption mono">Android &amp; iOS &middot; API-connected interfaces</div>
+      <div class="tech-caption">Android &amp; iOS &middot; API-Connected Interfaces</div>
     </div>
-    <ul class="skill-tags" aria-label="Mobile development tools"><li>Flutter</li><li>Dart</li><li>React Native</li><li>REST API integration</li><li>App releases</li></ul>
+    <ul class="skill-tags" aria-label="Mobile development tools"><li>Flutter</li><li>Dart</li><li>React Native</li><li>REST API Integration</li><li>App Releases</li></ul>
   </article>
   <article id="web-development" class="skill-card rv">
     <div>
-      <h3 class="disp">Full-stack web development</h3>
-      <p>Build responsive websites, business applications, admin dashboards and APIs that connect users, workflows and application data.</p>
+      <h3 class="disp">Full&#8209;Stack Web Development</h3>
+      <p>Build responsive websites, business applications, admin dashboards, and APIs that connect users, workflows, and application data.</p>
     </div>
     <div class="tech-panel visual-web" role="img" aria-label="Illustration of a web request moving from React through a Node.js Express API to a MongoDB database">
-      <div class="tech-head mono"><span>Application architecture</span><span><i class="signal-dot"></i> Request flow</span></div>
+      <div class="tech-head"><span>Application Architecture</span><span><i class="signal-dot"></i> Request Flow</span></div>
       <div class="mini-browser" aria-hidden="true">
-        <div class="browser-top"><i></i><i></i><i></i><span class="mono">Web application</span></div>
+        <div class="browser-top"><i></i><i></i><i></i><span>Web Application</span></div>
         <div class="tech-flow">
           <span class="tech-node"><strong>React</strong><small>Interface</small></span><span class="tech-link"></span>
           <span class="tech-node" style="--phase:.8s"><strong>Node.js</strong><small>Express API</small></span><span class="tech-link" style="--phase:.8s"></span>
           <span class="tech-node" style="--phase:1.6s"><strong>MongoDB</strong><small>Database</small></span>
         </div>
-        <div class="tech-request mono"><b>GET</b><span>/api/… &rarr; query &rarr; response</span></div>
+        <div class="tech-request"><b>GET</b><span>/api/… &rarr; query &rarr; response</span></div>
       </div>
-      <div class="tech-caption mono">Frontend &middot; REST APIs &middot; persistence</div>
+      <div class="tech-caption">Frontend &middot; REST APIs &middot; Persistence</div>
     </div>
     <ul class="skill-tags" aria-label="Web development tools"><li>React</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>HTML &amp; CSS</li><li>Git</li></ul>
   </article>
   <article id="cloud" class="skill-card rv">
     <div>
-      <h3 class="disp">AWS &amp; server setup</h3>
-      <p>Set up AWS virtual servers, configure hosting and deploy web applications. Manage server processes, reverse proxies, domains and SSL certificates.</p>
+      <h3 class="disp">AWS &amp; Server Setup</h3>
+      <p>Set up AWS virtual servers, configure hosting, and deploy web applications. Manage server processes, reverse proxies, domains, and SSL certificates.</p>
     </div>
     <div class="tech-panel visual-cloud" role="img" aria-label="AWS virtual server deployment illustration, with domain and SSL traffic routed through Nginx to the application managed with PM2">
-      <div class="tech-head mono"><span>AWS virtual server / Linux</span><span><i class="signal-dot"></i> Deployment workflow</span></div>
-      <div class="server-terminal mono" aria-hidden="true">
+      <div class="tech-head"><span>AWS Virtual Server / Linux</span><span><i class="signal-dot"></i> Deployment Flow</span></div>
+      <div class="server-terminal" aria-hidden="true">
         <code><b>$</b> ssh user@server</code>
-        <code style="--phase:.8s"><b>$</b> nginx -t <small>check configuration</small></code>
-        <code style="--phase:1.7s"><b>$</b> pm2 status <small>application processes</small></code>
+        <code style="--phase:.8s"><b>$</b> nginx -t <small># Check config</small></code>
+        <code style="--phase:1.7s"><b>$</b> pm2 status <small># Active processes</small></code>
         <code><b>$</b> <span class="terminal-cursor">_</span></code>
       </div>
       <div class="tech-flow" aria-hidden="true">
         <span class="tech-node"><strong>DNS / SSL</strong><small>HTTPS</small></span><span class="tech-link"></span>
         <span class="tech-node" style="--phase:.8s"><strong>Nginx</strong><small>Proxy</small></span><span class="tech-link" style="--phase:.8s"></span>
-        <span class="tech-node" style="--phase:1.6s"><strong>PM2</strong><small>App server</small></span>
+        <span class="tech-node" style="--phase:1.6s"><strong>PM2</strong><small>App Server</small></span>
       </div>
     </div>
-    <ul class="skill-tags" aria-label="Cloud and hosting tools"><li>AWS</li><li>Virtual servers</li><li>Linux</li><li>Nginx</li><li>PM2</li><li>DNS &amp; SSL</li><li>Deployment</li></ul>
+    <ul class="skill-tags" aria-label="Cloud and hosting tools"><li>AWS</li><li>Virtual Servers</li><li>Linux</li><li>Nginx</li><li>PM2</li><li>DNS &amp; SSL</li><li>Deployment</li></ul>
   </article>
 </div>
 <article id="marketing" class="marketing-feature rv">
   <div>
-    <h3 class="disp">Digital marketing &amp; growth</h3>
+    <h3 class="disp">Digital Marketing &amp; Growth</h3>
     <p>Self-taught digital marketing and implemented an end-to-end acquisition model at Focalyt, replacing field sales with digital campaigns and CRM-connected admission funnels.</p>
-    <ul class="skill-tags"><li>Digital campaigns</li><li>Lead generation</li><li>Retargeting</li><li>Admission funnels</li><li>Campaign analytics</li><li>Cost optimisation</li></ul>
+    <ul class="skill-tags"><li>Digital Campaigns</li><li>Lead Generation</li><li>Retargeting</li><li>Admission Funnels</li><li>Campaign Analytics</li><li>Cost Optimization</li></ul>
   </div>
   <div class="tech-panel visual-marketing" role="img" aria-label="Digital marketing funnel at Focalyt: campaigns generate CRM leads that become admissions, increasing admissions and reducing acquisition costs">
-    <div class="tech-head mono"><span>Digital acquisition funnel</span><span><i class="signal-dot"></i> Focalyt transformation</span></div>
+    <div class="tech-head"><span>Digital Acquisition Funnel</span><span><i class="signal-dot"></i> Focalyt Transformation</span></div>
     <div class="tech-flow" aria-hidden="true">
       <span class="tech-node"><strong>Campaigns</strong><small>Acquire</small></span><span class="tech-link"></span>
-      <span class="tech-node" style="--phase:.8s"><strong>CRM</strong><small>Follow-up</small></span><span class="tech-link" style="--phase:.8s"></span>
+      <span class="tech-node" style="--phase:.8s"><strong>CRM</strong><small>Follow-Up</small></span><span class="tech-link" style="--phase:.8s"></span>
       <span class="tech-node" style="--phase:1.6s"><strong>Admissions</strong><small>Convert</small></span>
     </div>
     <div class="flow-results" aria-hidden="true">
@@ -655,14 +656,14 @@ window.addEventListener('DOMContentLoaded',function(){
 </article>
 <div class="skill-support">
   <article class="rv">
-    <h3 class="disp">CRM &amp; business digitisation</h3>
-    <p>Implement CRM workflows, build admission funnels and lead reporting, integrate communication channels and help teams adopt digital systems.</p>
-    <ul class="skill-tags"><li>Custom CRM (Focalyt)</li><li>Admission analytics</li><li>MSG91 SMS</li><li>WhatsApp Business</li><li>Team training</li></ul>
+    <h3 class="disp">CRM &amp; Business Digitization</h3>
+    <p>Implement custom CRM workflows, build admission funnels and lead reporting, integrate communication channels, and help teams adopt digital systems.</p>
+    <ul class="skill-tags"><li>Custom CRM (Focalyt)</li><li>Admission Analytics</li><li>MSG91 SMS</li><li>WhatsApp Business</li><li>Team Training</li></ul>
   </article>
   <article class="rv">
-    <h3 class="disp">Technical product management</h3>
-    <p>Translate business requirements into practical features, coordinate design and development, run UAT and support releases.</p>
-    <ul class="skill-tags"><li>Requirements</li><li>Product roadmaps</li><li>UI/UX</li><li>UAT</li><li>Release management</li></ul>
+    <h3 class="disp">Technical Product Management</h3>
+    <p>Translate business requirements into practical features, coordinate design and development, run UAT, and lead production releases.</p>
+    <ul class="skill-tags"><li>Requirements</li><li>Product Roadmaps</li><li>UI/UX</li><li>UAT</li><li>Release Management</li></ul>
   </article>
 </div>
 </section>
@@ -762,9 +763,9 @@ window.addEventListener('DOMContentLoaded',function(){
 <div class="section-intro rv">
   <div>
     <div class="mono section-kicker">02 / MY CAREER JOURNEY</div>
-    <h2 id="career-heading" class="disp section-title" data-scroll-reveal="heading">From factory floor<br><span style="color:var(--mut)">to building products.</span></h2>
+    <h2 id="career-heading" class="disp section-title" data-scroll-reveal="heading">From Factory Floor<br><span style="color:var(--mut)">to Building Products.</span></h2>
   </div>
-  <p>15+ years of real-world growth — promoted fast in manufacturing, self-taught in automation, digital marketing, AWS &amp; full-stack coding, and now leading software products at K91 Orbit Technologies.</p>
+  <p>15+ years of real-world growth — promoted fast in manufacturing, self&#8209;taught in automation, digital marketing, AWS, and full&#8209;stack coding, now leading software products at K91 Orbit Technologies.</p>
 </div>
 
 <!-- 4-Stage Visual Progression Arc -->
@@ -959,7 +960,7 @@ window.addEventListener('DOMContentLoaded',function(){
   <div class="proc-head">
     <div>
       <div class="proc-kicker">PROCESS &middot; IDEA TO RELEASE</div>
-      <h3 class="disp">How I take a product from idea to release.</h3>
+      <h3 class="disp">How I Take a Product From Idea to Release.</h3>
     </div>
     <p class="proc-sub">A practical, end-to-end delivery flow — combining product thinking, clean design, and reliable engineering.</p>
   </div>
@@ -1071,7 +1072,7 @@ window.addEventListener('DOMContentLoaded',function(){
           <span class="contact-kicker">04 / WHAT’S NEXT?</span>
           <span class="contact-status-pill"><i aria-hidden="true"></i>OPEN TO OPPORTUNITIES</span>
         </div>
-        <h2 id="contact-heading" class="contact-heading">Let’s build something <span>meaningful.</span></h2>
+        <h2 id="contact-heading" class="contact-heading">Let’s Build Something <span>Meaningful.</span></h2>
         <p class="contact-lead">Have a product to plan, a web or mobile app to build, or an automation workflow to streamline — in India or abroad? Let’s talk.</p>
         <div class="contact-actions">
           <a href="mailto:errahul690@gmail.com" class="contact-btn-primary">Start a conversation<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
@@ -1717,22 +1718,22 @@ class Component extends DCLogic {
       services: [
         {
           n: '01',
-          t: 'Product strategy',
-          d: 'Define clear requirements, priorities and practical feature roadmaps to align teams before a single line of code is written.',
+          t: 'Product Strategy',
+          d: 'Define clear requirements, priorities, and practical feature roadmaps to align teams before a single line of code is written.',
           icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.2 7.8-2.4 5.4-5.4 2.4 2.4-5.4 5.4-2.4Z',
           tags: ['Planning', 'Requirements', 'Roadmaps', 'UAT']
         },
         {
           n: '02',
-          t: 'Design that ships',
+          t: 'Design That Ships',
           d: 'Craft clean, responsive interfaces and smooth user flows — validated through hands-on prototyping and real user testing.',
           icon: 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm0 5h18M9 10v11',
           tags: ['UI/UX', 'Responsive', 'Interaction', 'Architecture']
         },
         {
           n: '03',
-          t: 'Engineering & release',
-          d: 'Build APIs and apps, automate workflows, configure AWS/Nginx hosting, publish to app stores and maintain production.',
+          t: 'Engineering & Release',
+          d: 'Build APIs and apps, automate workflows, configure AWS/Nginx hosting, publish to app stores, and maintain production.',
           icon: 'M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09ZM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z',
           tags: ['Web', 'Android & iOS', 'AWS & Nginx', 'Releases']
         }

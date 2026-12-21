@@ -27,6 +27,35 @@
 .th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .section-kicker {
   color: #2563eb !important;
 }
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .section-title span {
+  background: linear-gradient(110deg, #2563eb 0%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .section-intro p {
+  color: #475569 !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .skill-motion {
+  border-color: #cbd8ec !important;
+  color: #334155 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 6px 12px !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .skill-motion:hover {
+  border-color: #2563eb !important;
+  color: #2563eb !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #about .section-title span {
+  background: linear-gradient(110deg, #0d9488 0%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #about .section-intro p {
+  color: #3f524e !important;
+}
 .th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .skill-card,
 .th:not(.dark):is(:not([data-palette]), [data-palette="white-teal"]) #skills .marketing-feature {
   border-color: #dbe4f0 !important;

@@ -1,0 +1,214 @@
+/* ============================================================
+   MASTER TYPOGRAPHY & LEGIBILITY LAYER
+   Headings: Plus Jakarta Sans (modern, crisp, geometric)
+   UI & Body: Inter (razor-sharp legibility at every size)
+   Code only: JetBrains Mono (terminal commands & API snippets)
+   ============================================================ */
+
+/* Unified Font Tokens */
+:root, .th, .th.dark {
+  --fdisp: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --fbody: 'Inter', system-ui, -apple-system, sans-serif;
+  --fmono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+body, .th {
+  font-family: var(--fbody) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Crisp Geometric Display Headings (zero squished tracking!) */
+.disp,
+h1, h2, h3, h4,
+.cover-title,
+.section-title,
+.reel-heading h2,
+.reel-title,
+.contact-heading,
+.intl-heading,
+.intl-title,
+.cj-profile h3,
+.cj-card h3,
+.proc-card h4,
+.skill-card h3,
+.marketing-feature h3,
+.skill-support h3,
+.ft-logo,
+.contact-id-text strong,
+.cb-info strong,
+.cb-info a,
+.od-sat,
+.cj-arc-step strong {
+  font-family: var(--fdisp) !important;
+}
+
+.cover-title { letter-spacing: -0.038em !important; }
+.section-title { letter-spacing: -0.035em !important; }
+.reel-heading h2 { letter-spacing: -0.035em !important; }
+.contact-heading { letter-spacing: -0.038em !important; }
+.intl-heading { letter-spacing: -0.035em !important; }
+.cj-card h3, .proc-card h4, .skill-card h3 { letter-spacing: -0.025em !important; }
+
+/* Upgrade ALL normal UI labels from clunky Mono -> crisp Inter */
+.site-nav,
+.section-kicker,
+.cover-kicker,
+.cj-arc-year,
+.cj-edu-title,
+.cj-edu-year,
+.cj-id-meta span,
+.cj-date,
+.cj-badge,
+.cj-count,
+.cj-spark-wrap small,
+.proc-kicker,
+.proc-step-pill,
+.intl-meta,
+.intl-type,
+.intl-pill,
+.intl-clock-label,
+.intl-tz-pill,
+.intl-cta,
+.contact-kicker,
+.contact-status-pill,
+.contact-avail,
+.cb-info small,
+.cb-copy,
+.od-brand,
+.od-run-btn,
+.od-console-top,
+.od-status-tag,
+.tech-head,
+.tech-caption,
+.browser-top,
+.portrait-skill-grid span,
+.palette-toggle,
+.ft-tagline,
+.reel-kind,
+.reel-scroll-guide,
+.filmstrip-stamp,
+.filmstrip-count,
+.reel-counter {
+  font-family: var(--fbody) !important;
+}
+
+/* Tabular numerals for crisp non-jumping clocks & stats */
+[data-clock],
+.cover-proof dd,
+.cj-years strong,
+.cj-metric strong,
+.cj-date,
+.cj-arc-year,
+.cj-edu-year,
+.filmstrip-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp readable sizing — no blurry 9px/10px micro-text! */
+.section-kicker,
+.cover-kicker,
+.proc-kicker,
+.contact-kicker {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+}
+.site-nav a {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+}
+.cj-date,
+.cj-arc-year,
+.cj-edu-title,
+.cj-edu-year,
+.cj-count,
+.cj-badge,
+.proc-step-pill,
+.contact-status-pill,
+.contact-avail,
+.cb-info small,
+.cb-copy,
+.intl-clock-label,
+.intl-tz-pill,
+.intl-meta,
+.intl-pill,
+.od-brand,
+.od-console-top,
+.od-status-tag,
+.tech-head,
+.tech-caption,
+.portrait-skill-grid span,
+.ft-tagline {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+}
+.tech-node small,
+.phone-demo small,
+.od-sat-meta small {
+  font-family: var(--fbody) !important;
+  font-size: 11px !important;
+}
+.filmstrip-count {
+  font-size: 11px !important;
+}
+.palette-toggle {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Keep JetBrains Mono STRICTLY for actual code & terminal lines */
+code,
+.od-cmd,
+.server-terminal code,
+.script-window code,
+.tech-request {
+  font-family: var(--fmono) !important;
+}
+
+/* Mobile crispness adjustments */
+@media (max-width: 640px) {
+  .portfolio-header .site-nav a {
+    font-size: 11px !important;
+    letter-spacing: 0.03em !important;
+  }
+  .section-kicker,
+  .cover-kicker,
+  .proc-kicker,
+  .contact-kicker {
+    font-size: 11px !important;
+    letter-spacing: 0.09em !important;
+  }
+  .cj-spark-wrap small {
+    font-size: 10px !important;
+  }
+  .cb-info small,
+  .intl-clock-label,
+  .intl-pill,
+  .cj-badge {
+    font-size: 10.5px !important;
+    letter-spacing: 0.04em !important;
+  }
+  .tech-node strong {
+    font-size: 11.5px !important;
+  }
+  .tech-node small {
+    font-size: 10.5px !important;
+  }
+  .portrait-skill-grid span {
+    font-size: 10.5px !important;
+    letter-spacing: 0.02em !important;
+  }
+  .palette-toggle {
+    font-size: 11.5px !important;
+  }
+}
+@media (max-width: 375px) {
+  .portfolio-header .site-nav a {
+    font-size: 10.5px !important;
+    padding: 0 4px !important;
+  }
+}
