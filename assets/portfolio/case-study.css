@@ -1,0 +1,292 @@
+/* Shared enhancements, typography consistency, screenshot gallery, lightbox & progress bar for all case studies */
+
+/* Keep crisp Inter Tight headings in both light and dark mode (matching index.html) */
+.th.dark h1,
+.th.dark h2 {
+  font-family: 'Inter Tight', system-ui, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.042em !important;
+}
+
+/* Top reading progress bar */
+.cs-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 90;
+  pointer-events: none;
+  background: transparent;
+}
+.cs-progress::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--cs-progress, 0));
+  background: linear-gradient(90deg, var(--cs-accent, #4ef2b8), #38bdf8, #a5f3fc);
+  box-shadow: 0 0 12px var(--cs-accent, #7C8CFF);
+}
+
+/* Real UI Screenshot Showcase */
+.cs-gallery {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(36px, 4.2vw, 54px) 24px;
+}
+.cs-gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.cs-gallery-kicker {
+  font: 700 12px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cs-accent, var(--t3, #7C8CFF));
+}
+.cs-gallery-title {
+  margin: 10px 0 0;
+  font: 700 clamp(30px, 4vw, 48px)/1.06 'Inter Tight', system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+.cs-gallery-note {
+  margin: 0;
+  font: 14px/1.6 Inter, system-ui, sans-serif;
+  opacity: .72;
+  max-width: 340px;
+}
+.cs-shots {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.cs-shots.is-pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+.cs-shot {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(127, 127, 160, 0.28);
+  background: rgba(15, 18, 28, 0.72);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+  transition: transform .42s cubic-bezier(.2, .85, .25, 1), border-color .3s ease, box-shadow .42s ease;
+}
+.cs-shot:hover {
+  transform: translateY(-6px);
+  border-color: var(--cs-accent, #7C8CFF);
+  box-shadow: 0 32px 74px rgba(0, 0, 0, 0.34);
+}
+.cs-shot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #dbe4f3;
+  font: 500 11px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+}
+.cs-shot-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cs-shot-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cs-accent, #7C8CFF);
+  opacity: .85;
+}
+.cs-shot-dots i:nth-child(2) { opacity: .5; }
+.cs-shot-dots i:nth-child(3) { opacity: .28; }
+.cs-shot-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+}
+.cs-shot-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: cover;
+  object-position: top;
+  transition: transform .55s cubic-bezier(.2, .85, .25, 1);
+}
+.cs-shots.is-pair .cs-shot-btn img {
+  max-height: 580px;
+  object-fit: contain;
+  background: radial-gradient(ellipse at 50% 20%, rgba(255, 255, 255, 0.08), transparent 72%), #0f121d;
+  padding: 18px 0;
+}
+.cs-shot:hover .cs-shot-btn img { transform: scale(1.028); }
+.cs-shot-badge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(12, 14, 22, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font: 600 11px/1 Inter, system-ui, sans-serif;
+  backdrop-filter: blur(8px);
+  transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+.cs-shot-btn:hover .cs-shot-badge,
+.cs-shot-btn:focus-visible .cs-shot-badge {
+  background: var(--cs-accent, #7C8CFF);
+  color: #0b0d14;
+  transform: translateY(-2px);
+}
+.cs-shot-caption {
+  padding: 12px 16px;
+  font: 13px/1.45 Inter, system-ui, sans-serif;
+  color: #cfd7e6;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Lightbox dialog */
+.cs-lightbox {
+  box-sizing: border-box;
+  width: min(1080px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100% - 28px);
+  padding: 0;
+  border: 1px solid var(--cs-accent, #7C8CFF);
+  border-radius: 16px;
+  background: #10121c;
+  color: #f4f6fb;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, .7);
+  overflow: hidden;
+}
+.cs-lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: cs-lb-in .28s cubic-bezier(.2, .85, .25, 1) both;
+}
+.cs-lightbox::backdrop {
+  background: rgba(6, 7, 14, .82);
+  backdrop-filter: blur(8px);
+}
+@keyframes cs-lb-in {
+  from { opacity: 0; transform: scale(.96) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.cs-lb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+.cs-lb-head strong {
+  font: 600 14px/1.2 Inter, system-ui, sans-serif;
+  color: var(--cs-accent, #7C8CFF);
+}
+.cs-lb-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: transparent;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+.cs-lb-close:hover { background: var(--cs-accent, #7C8CFF); color: #0c0e14; }
+.cs-lb-body {
+  overflow: auto;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  max-height: calc(88vh - 64px);
+}
+.cs-lb-body img {
+  max-width: 100%;
+  max-height: calc(84vh - 80px);
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+/* Case Study Footer Contact Strip */
+.cs-footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 24px 72px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid rgba(127, 127, 160, 0.22);
+  font: 13px/1.5 'JetBrains Mono', ui-monospace, monospace;
+  opacity: .85;
+}
+.cs-footer a {
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.cs-footer a:hover { opacity: .8; transform: translateY(-1px); }
+
+/* Animated Next Project card hover */
+a[href$=".html"] span[style*="border-radius: 50%"] {
+  transition: transform .35s cubic-bezier(.2, .85, .25, 1), background-color .3s ease;
+}
+a[href$=".html"]:hover span[style*="border-radius: 50%"] {
+  transform: translateX(6px) scale(1.06);
+}
+
+/* Back-to-top button on case studies (left side so theme toggle stays right) */
+.cs-top-btn {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 60;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(127, 127, 160, 0.35);
+  background: var(--tbtn, #1c1c22);
+  color: var(--tbtx, #fff);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s ease, border-color .2s ease;
+}
+.cs-top-btn.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.cs-top-btn:hover { border-color: var(--cs-accent, #7C8CFF); transform: translateY(-2px); }
+
+/* Scroll reveal fallback for browsers without animation-timeline */
+.cs-reveal {
+  transition: opacity .65s cubic-bezier(.2, .8, .2, 1), transform .65s cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-shot, .cs-shot-btn img, .cs-top-btn, .cs-lightbox[open] {
+    transition: none !important;
+    animation: none !important;
+  }
+}
