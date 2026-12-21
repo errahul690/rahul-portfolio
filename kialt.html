@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KiAlt Case Study | Rahul Sharma</title>
+<meta name="description" content="Product management and full-stack development for KiAlt, a digital back office for mutual fund distributors with MFU integrations.">
+<meta name="theme-color" content="#0d0e16">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23172554'/%3E%3Ctext x='29' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='25' fill='%23ffffff'%3ERS%3C/text%3E%3Ccircle cx='50' cy='40' r='5' fill='%23f97316'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KiAlt Case Study | Rahul Sharma">
+<meta property="og:description" content="Product management and full-stack development for KiAlt, a digital back office for mutual fund distributors with MFU integrations.">
+<meta property="og:image" content="assets/portfolio/kialt-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KiAlt Case Study | Rahul Sharma">
+<meta name="twitter:description" content="Product management and full-stack development for KiAlt, a digital back office for mutual fund distributors with MFU integrations.">
+<meta name="twitter:image" content="assets/portfolio/kialt-1.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:#F5F7FC}
+a{color:#2F5BEA}a:hover{color:#16307F}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+@keyframes ring{from{stroke-dasharray:0 400}}
+@keyframes tick{from{transform:translateY(100%)}}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+.ring{animation:ring 1.6s cubic-bezier(.2,.7,.2,1) backwards}
+.card{transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(10,26,58,.12)}
+@supports (animation-timeline: view()){.rv{animation:up linear backwards;animation-timeline:view();animation-range:entry 0% cover 22%}}
+h1,h2,h3{font-family:'Inter Tight',system-ui,sans-serif;text-wrap:balance;letter-spacing:-0.045em}
+[style*="letter-spacing: 0.1em"],[style*="letter-spacing: 0.12em"],[style*="letter-spacing: 0.08em"]{font-family:'JetBrains Mono',ui-monospace,monospace}
+p{text-wrap:pretty}
+.th{--t1:#EEF3FF;--t2:#0A1A3A;--t3:#0E8A75;--t4:#D3DDF5;--t5:#DCE6FF;--t6:#0A1A3A;--t7:#3E4B6B;--t8:#56658A;--t9:#0E8A75;--t10:#A36A00;--t11:#FFFFFF;--t12:#D3DDF5;--t13:#F7F9FF;--t14:#2F5BEA;--t15:#FFFFFF;--tbtn:#FFFFFF;--tbtx:#0A1A3A;--tbd:rgba(0,0,0,.12)}
+.th.dark{--t1:#0A1A3A;--t2:#FFFFFF;--t3:#7FE3D0;--t4:#2A3B63;--t5:#15295A;--t6:#C9D6FF;--t7:#C2CCE6;--t8:#7F8FB8;--t9:#19C3A6;--t10:#F5B83D;--t11:#11234D;--t12:#22386B;--t13:#061230;--t14:#C9D6FF;--t15:#0E1F45;--tbtn:#1C1C22;--tbtx:#FFFFFF;--tbd:rgba(255,255,255,.2)}
+.th,.th *{transition:background-color .45s ease,border-color .45s ease,color .45s ease}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: portfolio-exit .46s cubic-bezier(.22,1,.36,1) both; }
+::view-transition-new(root) { animation: portfolio-enter .62s cubic-bezier(.22,1,.36,1) both; }
+@keyframes portfolio-exit { to { opacity: .55; transform: scale(.98) translateY(-20px); } }
+@keyframes portfolio-enter { from { opacity: 0; transform: translateY(45px) scale(1.015); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; } }
+</style>
+
+<script>(function(){
+var H=/\{\{\s*([^}]+?)\s*\}\}/g, ONE=/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+function look(p,sc){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(p==='null')return null;if(/^-?\d+(\.\d+)?$/.test(p))return +p;if(/^(['"]).*\1$/.test(p))return p.slice(1,-1);var k=p.split('.'),v;for(var i=sc.length-1;i>=0;i--){if(sc[i]&&k[0] in sc[i]){v=sc[i][k[0]];break;}}for(var j=1;j<k.length&&v!=null;j++)v=v[k[j]];return v;}
+function str(s,sc){return s.replace(H,function(_,p){var v=look(p,sc);return v==null||v===false?'':String(v);});}
+function build(src,sc,out){
+  for(var n=src.firstChild;n;n=n.nextSibling){
+    if(n.nodeType===3){out.push(document.createTextNode(str(n.nodeValue,sc)));continue;}
+    if(n.nodeType!==1)continue;
+    var tag=n.localName;
+    if(tag==='sc-for'){var lst=look(ONE.exec(n.getAttribute('list'))[1],sc)||[],as=n.getAttribute('as')||'item';for(var i=0;i<lst.length;i++){var o={};o[as]=lst[i];build(n,sc.concat([o]),out);}continue;}
+    if(tag==='sc-if'){if(look(ONE.exec(n.getAttribute('value'))[1],sc))build(n,sc,out);continue;}
+    var el=n.cloneNode(false),ev={},ref=null;
+    for(var a=n.attributes.length-1;a>=0;a--){var at=n.attributes[a],nm=at.name,val=at.value;
+      if(nm.indexOf('hint-')===0){el.removeAttribute(nm);continue;}
+      if(val.indexOf('{{')<0)continue;
+      var m=ONE.exec(val),v=m?look(m[1],sc):null;
+      if(/^on[a-z]/i.test(nm)&&m){el.removeAttribute(nm);if(typeof v==='function')ev[nm.slice(2).toLowerCase()]=v;continue;}
+      if(nm==='ref'&&m){el.removeAttribute(nm);ref=v;continue;}
+      if(m&&(v==null||v===false)){el.removeAttribute(nm);continue;}
+      el.setAttribute(nm,m?String(v):str(val,sc));}
+    el.__ev=ev;el.__ref=ref;var kids=[];build(n,sc,kids);for(var k=0;k<kids.length;k++)el.appendChild(kids[k]);out.push(el);
+  }
+}
+function bind(el){var ev=el.__ev||{};el.__cur=ev;for(var t in ev){if(!el.__on)el.__on={};if(!el.__on[t]){el.__on[t]=1;(function(t){el.addEventListener(t,function(e){var f=el.__cur&&el.__cur[t];if(f)f(e);});})(t);}}}
+var refs=[];
+function patch(par,nodes){
+  var old=Array.prototype.slice.call(par.childNodes);
+  for(var i=0;i<nodes.length;i++){var a=old[i],b=nodes[i];
+    if(a&&a.nodeType===b.nodeType&&(a.nodeType===3||a.nodeName===b.nodeName)){
+      if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;continue;}
+      for(var x=a.attributes.length-1;x>=0;x--){var nm=a.attributes[x].name;if(!b.hasAttribute(nm))a.removeAttribute(nm);}
+      for(var y=0;y<b.attributes.length;y++){var at=b.attributes[y];if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);}
+      a.__ev=b.__ev;bind(a);if(b.__ref)refs.push([b.__ref,a]);patch(a,Array.prototype.slice.call(b.childNodes));
+    } else {
+      if(b.nodeType===1)walk(b);
+      if(a)par.replaceChild(b,a);else par.appendChild(b);
+    }}
+  for(var j=old.length-1;j>=nodes.length;j--)if(old[j])par.removeChild(old[j]);
+}
+function walk(el){bind(el);if(el.__ref)refs.push([el.__ref,el]);for(var c=el.firstElementChild;c;c=c.nextElementSibling)walk(c);}
+window.DCLogic=function(props){this.props=props||{};this.state={};};
+DCLogic.prototype.setState=function(p){var s=typeof p==='function'?p(this.state):p;for(var k in s)this.state[k]=s[k];var self=this;if(!this.__q){this.__q=1;requestAnimationFrame(function(){self.__q=0;self.__render();});}};
+DCLogic.prototype.forceUpdate=function(){this.__render();};
+window.addEventListener('DOMContentLoaded',function(){
+  var tpl=document.getElementById('dc-tpl').content,root=document.getElementById('dc-root');
+  var C=window.CaseComponent;
+  if(!C)return;
+  var inst=new C({});
+  inst.__render=function(){var vals=inst.renderVals?inst.renderVals():{},out=[];refs=[];build(tpl,[vals],out);patch(root,out);refs.forEach(function(r){try{r[0](r[1]);}catch(e){}});};
+  inst.__render();
+  if(inst.componentDidMount)inst.componentDidMount();
+});
+})();
+</script>
+<link rel="stylesheet" href="assets/portfolio/case-study.css">
+<style>:root{--cs-accent:#6da6ff;}</style>
+<script defer src="assets/portfolio/case-study.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="th {{ themeCls }}" style="background: #F5F7FC; color: #0A1A3A; font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow: hidden">
+
+<!-- HERO -->
+<div style="background: var(--t1); color: var(--t2)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; color: var(--t3); text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>ALL WORK · CASE STUDY 02</a>
+<a href="https://www.kialt.com/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--t4); border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--t2)">kialt.com
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 60px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0">
+<div class="in" style="display: inline-flex; gap: 8px; flex-wrap: wrap">
+<span style="padding: 7px 13px; border-radius: 999px; background: var(--t5); font-size: 12px; font-weight: 600; color: var(--t6)">FinTech</span>
+<span style="padding: 7px 13px; border-radius: 999px; background: var(--t5); font-size: 12px; font-weight: 600; color: var(--t6)">WealthTech</span>
+<span style="padding: 7px 13px; border-radius: 999px; background: var(--t5); font-size: 12px; font-weight: 600; color: var(--t6)">Android · iOS · Web</span>
+</div>
+<h1 class="in" style="margin: 26px 0 0; font-weight: 700; font-size: clamp(64px, 10vw, 136px); line-height: 0.9; letter-spacing: -0.05em; animation-delay: .1s">KiAlt</h1>
+<p class="in" style="margin: 26px 0 0; font-size: 19px; line-height: 1.6; color: var(--t7); max-width: 580px; animation-delay: .2s">A financial intelligence and digital back-office platform for Mutual Fund Distributors, financial advisors and wealth professionals.</p>
+<div class="in" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 40px; max-width: 520px; animation-delay: .3s">
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t8)">ROLE</div><div style="margin-top: 6px; font-size: 15px; font-weight: 700">Product Manager &amp; Full-Stack Developer</div></div>
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t8)">COMPANY</div><div style="margin-top: 6px; font-size: 15px; font-weight: 700">K91 Orbit Technologies</div></div>
+</div>
+</div>
+<div class="in" style="flex: 1 1 340px; animation-delay: .2s">
+<div style="padding: 26px; border-radius: 26px; background: #FFFFFF; color: #0A1A3A; box-shadow: 0 40px 80px rgba(0,0,0,.35)">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="font-size: 14px; font-weight: 700">Family portfolio</div><div style="font-size: 11px; font-weight: 600; color: #6A7796">Illustrative</div></div>
+<div style="margin-top: 18px; display: flex; align-items: center; gap: 22px">
+<svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">
+<circle cx="70" cy="70" r="54" fill="none" stroke="#EEF1F8" stroke-width="18"></circle>
+<circle class="ring" cx="70" cy="70" r="54" fill="none" stroke="#2F5BEA" stroke-width="18" stroke-dasharray="153 400" transform="rotate(-90 70 70)"></circle>
+<circle class="ring" cx="70" cy="70" r="54" fill="none" stroke-width="18" stroke-dasharray="95 400" stroke-dashoffset="-153" transform="rotate(-90 70 70)" style="stroke: var(--t9); animation-delay: .2s"></circle>
+<circle class="ring" cx="70" cy="70" r="54" fill="none" stroke-width="18" stroke-dasharray="57 400" stroke-dashoffset="-248" transform="rotate(-90 70 70)" style="stroke: var(--t10); animation-delay: .4s"></circle>
+<circle class="ring" cx="70" cy="70" r="54" fill="none" stroke="#9AA7C7" stroke-width="18" stroke-dasharray="34 400" stroke-dashoffset="-305" transform="rotate(-90 70 70)" style="animation-delay: .6s"></circle>
+</svg>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; font-weight: 600">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2F5BEA"></span>Equity funds</div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #19C3A6"></span>Debt funds</div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #F5B83D"></span>Hybrid</div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #9AA7C7"></span>Other assets</div>
+</div>
+</div>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 12px; border-radius: 12px; background: #F5F7FC; font-size: 12px; font-weight: 700">Investors</div>
+<div style="padding: 12px; border-radius: 12px; background: #F5F7FC; font-size: 12px; font-weight: 700">Transactions</div>
+<div style="padding: 12px; border-radius: 12px; background: #F5F7FC; font-size: 12px; font-weight: 700">Reports</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MODULES (interactive) -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+<div class="rv"><div style="font-size: 13px; letter-spacing: 0.1em; color: #2F5BEA; font-weight: 700">01 — THE PLATFORM</div>
+<h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em; max-width: 760px">A whole advisory business, in one back office</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #4E5B7A; max-width: 680px">Investor management, portfolios, transactions, research, risk profiling and operations, unified so distributors spend less time on paperwork and more on clients.</p></div>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<sc-for list="{{ modules }}" as="m" hint-placeholder-count="8">
+<button onClick="{{ m.pick }}" aria-pressed="{{ m.active }}" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 0 20px; border-radius: 18px; border: 1px solid {{ m.bd }}; background: {{ m.bg }}; color: {{ m.fg }}; font-family: inherit; font-size: 15px; font-weight: 700; text-align: left; cursor: pointer; transition: all .25s ease">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{ m.icon }}"></path></svg>{{ m.name }}</button>
+</sc-for>
+</div>
+<div style="margin-top: 16px; padding: 36px 40px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E2E7F2; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="font-size: 56px; font-weight: 700; color: #DCE3F5; line-height: 1">{{ cur.num }}</div>
+<div style="flex: 999 1 420px; min-width: 0"><div style="font-size: 24px; font-weight: 700">{{ cur.name }}</div><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #4E5B7A">{{ cur.desc }}</p></div>
+</div>
+</div>
+
+<!-- MFU DEEP DIVE -->
+<div style="background: var(--t1); color: var(--t2)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div><div style="font-size: 13px; letter-spacing: 0.1em; color: var(--t3); font-weight: 700">02 — DEEP DIVE · MFU API INTEGRATION</div>
+<h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em; max-width: 720px">Connecting KiAlt to Mutual Fund Utilities, front to back</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: var(--t7); max-width: 660px">As full-stack developer I owned the integration: frontend screens, backend services and the layer that talks securely to MFU for investment and transaction workflows.</p></div>
+<button onClick="{{ send }}" style="min-height: 52px; padding: 0 26px; border-radius: 14px; border: none; background: #19C3A6; color: #0A1A3A; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{ sendLabel }}</button>
+</div>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{ stages }}" as="g" hint-placeholder-count="6">
+<button onClick="{{ g.pick }}" aria-pressed="{{ g.active }}" style="text-align: left; min-height: 120px; padding: 18px; border-radius: 18px; border: 1px solid {{ g.bd }}; background: {{ g.bg }}; color: var(--t2); font-family: inherit; cursor: pointer; transition: all .3s ease; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 700; color: {{ g.nc }}">{{ g.n }}</span><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ g.dot }}; transition: background .3s ease"></span></div>
+<div style="font-size: 15px; font-weight: 700; line-height: 1.3">{{ g.name }}</div>
+</button>
+</sc-for>
+</div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 999 1 420px; min-width: 0; padding: 30px; border-radius: 22px; background: var(--t11); border: 1px solid var(--t12)">
+<div style="font-size: 12px; font-weight: 700; color: var(--t3)">{{ curStage.layer }}</div>
+<div style="margin-top: 10px; font-size: 22px; font-weight: 700">{{ curStage.name }}</div>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: var(--t7)">{{ curStage.desc }}</p>
+</div>
+<div style="flex: 1 1 320px; padding: 26px; border-radius: 22px; background: var(--t13); border: 1px solid var(--t12); font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.9">
+<div style="color: var(--t8)">// field mapping (illustrative)</div>
+<sc-for list="{{ mapping }}" as="f" hint-placeholder-count="4">
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><span style="color: var(--t14)">{{ f.a }}</span><span style="color: var(--t9)">→</span><span style="color: var(--t10)">{{ f.b }}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CONTRIBUTIONS with role toggle -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div><div style="font-size: 13px; letter-spacing: 0.1em; color: #2F5BEA; font-weight: 700">03 — MY CONTRIBUTIONS</div>
+<h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em">Two hats on one product</h2></div>
+<div role="group" aria-label="Choose role" style="display: flex; padding: 5px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2E7F2">
+<button onClick="{{ showPm }}" aria-pressed="{{ isPm }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: {{ pmBg }}; color: {{ pmFg }}">Product Manager</button>
+<button onClick="{{ showDev }}" aria-pressed="{{ isDev }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: {{ devBg }}; color: {{ devFg }}">Full-Stack Developer</button>
+</div>
+</div>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<sc-for list="{{ contribs }}" as="c" hint-placeholder-count="8">
+<div class="card" style="padding: 26px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E2E7F2">
+<div style="font-size: 13px; font-weight: 700; color: #2F5BEA">{{ c.n }}</div>
+<div style="margin-top: 22px; font-size: 16px; font-weight: 700; line-height: 1.45">{{ c.t }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- OBJECTIVE -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px">
+<div class="rv" style="padding: clamp(36px, 5vw, 64px); border-radius: 34px; background: #2F5BEA; color: #FFFFFF">
+<div style="font-size: 13px; letter-spacing: 0.1em; font-weight: 700; color: #DCE4FF">BUSINESS OBJECTIVE</div>
+<div style="margin-top: 22px; font-size: clamp(28px, 4vw, 50px); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; max-width: 960px">Simplify advisory operations, cut manual back-office work, and give financial professionals one platform to grow their business.</div>
+</div>
+</div>
+
+<!-- REAL SCREENSHOT SHOWCASE -->
+<section class="cs-gallery" aria-labelledby="cs-gallery-heading">
+  <div class="cs-gallery-head rv">
+    <div>
+      <div class="cs-gallery-kicker">VISUAL PREVIEW</div>
+      <h2 class="cs-gallery-title" id="cs-gallery-heading">Product snapshots</h2>
+    </div>
+    <p class="cs-gallery-note">Tap any preview to inspect it full-screen.</p>
+  </div>
+  <div class="cs-shots">
+    <figure class="cs-shot rv" style="margin:0">
+      <div class="cs-shot-bar"><span class="cs-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>kialt.com</span></div>
+      <button type="button" class="cs-shot-btn" data-full-src="assets/portfolio/kialt-1.jpg" data-full-alt="KiAlt website and financial dashboard" aria-label="Enlarge KiAlt website and financial dashboard">
+        <img src="assets/portfolio/kialt-1.jpg" alt="KiAlt website and financial dashboard" loading="lazy" decoding="async">
+        <span class="cs-shot-badge" aria-hidden="true">+ Enlarge</span>
+      </button>
+      <figcaption class="cs-shot-caption">Clean web presence and wealth-management back-office workflows built around mutual fund distribution.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- NEXT PROJECT -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 12px">
+<a href="highlanders.html" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(32px, 5vw, 56px); border-radius: 32px; background: #0D0F14; border-left: 8px solid #E01F1B; color: #FFFFFF; text-decoration: none">
+<span><span style="display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; opacity: .8">NEXT PROJECT</span><span style="display: block; margin-top: 12px; font-size: clamp(40px, 6vw, 80px); font-weight: 700; letter-spacing: -0.04em; line-height: 1">NEUFC Highlanders</span><span style="display: block; margin-top: 12px; font-size: 15px; opacity: .8">Sports · Website, Flutter app &amp; 75-module admin</span></span>
+<span style="width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+<a href="index.html" style="align-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 14px; font-weight: 600; text-decoration: none">Back to all work</a>
+</div>
+<footer class="cs-footer">
+  <span>© 2026 Rahul Sharma</span>
+  <span style="display:inline-flex;flex-wrap:wrap;gap:18px;align-items:center">
+    <a href="mailto:errahul690@gmail.com">errahul690@gmail.com</a>
+    <a href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="index.html#work">All projects</a>
+  </span>
+</footer>
+<button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--tbd, rgba(127,127,127,.35)); background: var(--tbtn, #FFFFFF); color: var(--tbtx, #111114); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.18)">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path></svg></sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg></sc-if>
+</button>
+</div>
+</template>
+<script>
+(function(DCLogic){
+class Component extends DCLogic {
+  constructor(props) { super(props); var dk = false; try { dk = window.localStorage.getItem('rs-theme-v2') === 'dark'; } catch (e) {}
+    this.state = { dark: dk, mod: 0, stage: 0, run: -1, dev: false }; this.timers = []; }
+  componentWillUnmount() { this.timers.forEach(function (t) { clearTimeout(t); }); }
+  renderVals() {
+    var self = this, s = this.state;
+    var M = [
+      { name: 'Digital back office', icon: 'M3 5h18v14H3zM3 10h18M8 15h3', desc: 'A centralized back office for distributors, replacing scattered manual operations.' },
+      { name: 'Multi-asset portfolios', icon: 'M12 3a9 9 0 1 0 9 9h-9V3Z', desc: 'Portfolio management across asset types, with clear financial data visualization.' },
+      { name: 'Family portfolios', icon: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M21 20c0-2.6-1.6-4.8-4-5.6', desc: 'Track individual investors and whole families as one connected view.' },
+      { name: 'MF transactions', icon: 'M4 8h13l-3-3M20 16H7l3 3', desc: 'Mutual fund transaction workflows, connected to MFU for execution.' },
+      { name: 'Research & risk profiling', icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm10 17-5-5', desc: 'Financial research tools and risk profiling to support sound advice.' },
+      { name: 'Leads & engagement', icon: 'M4 5h16v11H8l-4 4V5Z', desc: 'Lead management and client engagement for growing the advisory book.' },
+      { name: 'Reports & analytics', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2', desc: 'Financial reporting and business analytics for distributors.' },
+      { name: 'Mobile + web', icon: 'M3 5h12v10H3zM6 19h6M17 8h4v11h-4z', desc: 'One integrated experience across Android, iOS and the web, with role-based access.' }
+    ];
+    var modules = M.map(function (m, i) { var on = i === s.mod; return { name: m.name, icon: m.icon, active: on ? 'true' : 'false', bg: on ? 'var(--t1)' : '#FFFFFF', fg: on ? 'var(--t2)' : '#0A1A3A', bd: on ? 'var(--t1)' : '#E2E7F2', pick: function () { self.setState({ mod: i }); } }; });
+    var G = [
+      { name: 'Frontend form', layer: 'FRONTEND', desc: 'Interfaces for MFU-related workflows capture the investment or transaction request.' },
+      { name: 'Validation', layer: 'FRONTEND + BACKEND', desc: 'Inputs are validated before anything leaves the app, so bad data never reaches MFU.' },
+      { name: 'Field mapping', layer: 'INTEGRATION LAYER', desc: 'Data is transformed and mapped from KiAlt’s fields to the format MFU expects.' },
+      { name: 'Backend service', layer: 'BACKEND', desc: 'Services build and process the API request and manage secure communication.' },
+      { name: 'MFU API', layer: 'THIRD PARTY', desc: 'The request reaches Mutual Fund Utilities for the investment or transaction.' },
+      { name: 'Response handling', layer: 'BACKEND → FRONTEND', desc: 'Responses are parsed, mapped back and shown to the user, tested through integration testing and UAT.' }
+    ];
+    var stages = G.map(function (g, i) {
+      var on = i === s.stage, done = s.run >= i;
+      return { name: g.name, n: '0' + (i + 1), active: on ? 'true' : 'false', bg: on ? 'var(--t5)' : 'var(--t15)', bd: on ? '#19C3A6' : 'var(--t12)', nc: done ? 'var(--t9)' : 'var(--t8)', dot: done ? '#19C3A6' : 'var(--t4)', pick: function () { self.setState({ stage: i }); } };
+    });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pm = ['Product planning and requirement analysis', 'Financial workflows and business modules', 'Investor and distributor management', 'Portfolio management and data visualization', 'UI/UX planning and mobile improvements', 'Authentication and role-based access', 'Testing, coordination and release management', 'Android and iOS app publishing'];
+    var dv = ['Frontend interfaces for MFU workflows', 'Backend services and API integration layers', 'Third-party MFU API integration', 'API request processing and response handling', 'Data validation, transformation and field mapping', 'Secure frontend–backend–MFU communication', 'Integration testing, debugging and UAT', 'Business requirements turned into technical solutions'];
+    return {
+      themeCls: this.state.dark ? 'dark' : '', isDark: !!this.state.dark, isLight: !this.state.dark, themeLabel: this.state.dark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: (function (self) { return function () { var nd = !self.state.dark; try { window.localStorage.setItem('rs-theme-v2', nd ? 'dark' : 'light'); } catch (e) {} self.setState({ dark: nd }); }; })(this),
+      modules: modules, cur: { name: M[s.mod].name, desc: M[s.mod].desc, num: '0' + (s.mod + 1) },
+      stages: stages, curStage: G[s.stage],
+      sendLabel: s.run >= 5 ? 'Run again' : (s.run >= 0 ? 'Sending…' : 'Send a test request'),
+      send: function () {
+        self.timers.forEach(function (t) { clearTimeout(t); }); self.timers = [];
+        if (reduce) { self.setState({ run: 5, stage: 5 }); return; }
+        self.setState({ run: 0, stage: 0 });
+        [1, 2, 3, 4, 5].forEach(function (k) { self.timers.push(setTimeout(function () { self.setState({ run: k, stage: k }); }, k * 650)); });
+      },
+      mapping: [{ a: 'investor.name', b: 'INVESTOR_NAME' }, { a: 'scheme.code', b: 'SCHEME_CODE' }, { a: 'txn.amount', b: 'AMOUNT' }, { a: 'folio.number', b: 'FOLIO_NO' }],
+      isPm: s.dev ? 'false' : 'true', isDev: s.dev ? 'true' : 'false',
+      pmBg: s.dev ? 'transparent' : 'var(--t1)', pmFg: s.dev ? '#4E5B7A' : 'var(--t2)',
+      devBg: s.dev ? 'var(--t1)' : 'transparent', devFg: s.dev ? 'var(--t2)' : '#4E5B7A',
+      showPm: function () { self.setState({ dev: false }); }, showDev: function () { self.setState({ dev: true }); },
+      contribs: (s.dev ? dv : pm).map(function (t, i) { return { n: '0' + (i + 1), t: t }; })
+    };
+  }
+}
+window.CaseComponent = Component;
+})(window.DCLogic);
+</script>
+</body>
+</html>

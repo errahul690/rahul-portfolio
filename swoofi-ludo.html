@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swoofi Ludo Case Study | Rahul Sharma</title>
+<meta name="description" content="Product management and game development for Swoofi Ludo, a multiplayer Ludo experience with themed arenas and a live interactive board.">
+<meta name="theme-color" content="#0d0e16">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23172554'/%3E%3Ctext x='29' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='25' fill='%23ffffff'%3ERS%3C/text%3E%3Ccircle cx='50' cy='40' r='5' fill='%23f97316'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Swoofi Ludo Case Study | Rahul Sharma">
+<meta property="og:description" content="Product management and game development for Swoofi Ludo, a multiplayer Ludo experience with themed arenas and a live interactive board.">
+<meta property="og:image" content="assets/portfolio/swoofi-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Swoofi Ludo Case Study | Rahul Sharma">
+<meta name="twitter:description" content="Product management and game development for Swoofi Ludo, a multiplayer Ludo experience with themed arenas and a live interactive board.">
+<meta name="twitter:image" content="assets/portfolio/swoofi-1.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAFF}
+a{color:#6C4FD9}a:hover{color:#3E2A8C}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+@keyframes pop{from{transform:scale(.3)}}
+@keyframes float{50%{transform:translateY(-12px) rotate(-6deg)}}
+@keyframes shake{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+.pop{animation:pop .28s cubic-bezier(.3,1.6,.5,1) backwards}
+.float{animation:float 5s ease-in-out infinite}
+.shake{animation:shake .18s linear infinite}
+.card{transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(108,79,217,.16)}
+@supports (animation-timeline: view()){.rv{animation:up linear backwards;animation-timeline:view();animation-range:entry 0% cover 22%}}
+h1,h2,h3{font-family:'Inter Tight',system-ui,sans-serif;text-wrap:balance;letter-spacing:-0.045em}
+.th.dark h1,.th.dark h2{font-family:'Instrument Serif',Georgia,serif !important;font-weight:400 !important;letter-spacing:-0.01em !important}
+[style*="letter-spacing: 0.1em"],[style*="letter-spacing: 0.12em"],[style*="letter-spacing: 0.08em"]{font-family:'JetBrains Mono',ui-monospace,monospace}
+p{text-wrap:pretty}
+.th{--t1:#F1EDFE;--t2:#1C1433;--t3:#5A3FC4;--t4:#E2DAFB;--t5:#5B5373;--t6:#6E6687;--t7:#6C4FD9;--t8:#EFEAFF;--tbtn:#FFFFFF;--tbtx:#1C1433;--tbd:rgba(0,0,0,.12)}
+.th.dark{--t1:#6C4FD9;--t2:#FFFFFF;--t3:#DCD3FF;--t4:#5A3FC4;--t5:#E7E1FF;--t6:#C9BDFF;--t7:#1C1433;--t8:#C9BDFF;--tbtn:#1C1C22;--tbtx:#FFFFFF;--tbd:rgba(255,255,255,.2)}
+.th,.th *{transition:background-color .45s ease,border-color .45s ease,color .45s ease}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+/* Keep navigation between the portfolio and its case studies visually continuous. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) {
+  animation: portfolio-exit .46s cubic-bezier(.22,1,.36,1) both;
+}
+::view-transition-new(root) {
+  animation: portfolio-enter .62s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes portfolio-exit {
+  to { opacity: .55; transform: scale(.98) translateY(-20px); }
+}
+@keyframes portfolio-enter {
+  from { opacity: 0; transform: translateY(45px) scale(1.015); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+</style>
+
+<script>(function(){
+var H=/\{\{\s*([^}]+?)\s*\}\}/g, ONE=/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+function look(p,sc){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(p==='null')return null;if(/^-?\d+(\.\d+)?$/.test(p))return +p;if(/^(['"]).*\1$/.test(p))return p.slice(1,-1);var k=p.split('.'),v;for(var i=sc.length-1;i>=0;i--){if(sc[i]&&k[0] in sc[i]){v=sc[i][k[0]];break;}}for(var j=1;j<k.length&&v!=null;j++)v=v[k[j]];return v;}
+function str(s,sc){return s.replace(H,function(_,p){var v=look(p,sc);return v==null||v===false?'':String(v);});}
+function build(src,sc,out){
+  for(var n=src.firstChild;n;n=n.nextSibling){
+    if(n.nodeType===3){out.push(document.createTextNode(str(n.nodeValue,sc)));continue;}
+    if(n.nodeType!==1)continue;
+    var tag=n.localName;
+    if(tag==='sc-for'){var lst=look(ONE.exec(n.getAttribute('list'))[1],sc)||[],as=n.getAttribute('as')||'item';for(var i=0;i<lst.length;i++){var o={};o[as]=lst[i];build(n,sc.concat([o]),out);}continue;}
+    if(tag==='sc-if'){if(look(ONE.exec(n.getAttribute('value'))[1],sc))build(n,sc,out);continue;}
+    var el=n.cloneNode(false),ev={},ref=null;
+    for(var a=n.attributes.length-1;a>=0;a--){var at=n.attributes[a],nm=at.name,val=at.value;
+      if(nm.indexOf('hint-')===0){el.removeAttribute(nm);continue;}
+      if(val.indexOf('{{')<0)continue;
+      var m=ONE.exec(val),v=m?look(m[1],sc):null;
+      if(/^on[a-z]/i.test(nm)&&m){el.removeAttribute(nm);if(typeof v==='function')ev[nm.slice(2).toLowerCase()]=v;continue;}
+      if(nm==='ref'&&m){el.removeAttribute(nm);ref=v;continue;}
+      if(m&&(v==null||v===false)){el.removeAttribute(nm);continue;}
+      el.setAttribute(nm,m?String(v):str(val,sc));}
+    el.__ev=ev;el.__ref=ref;var kids=[];build(n,sc,kids);for(var k=0;k<kids.length;k++)el.appendChild(kids[k]);out.push(el);
+  }
+}
+function bind(el){var ev=el.__ev||{};el.__cur=ev;for(var t in ev){if(!el.__on)el.__on={};if(!el.__on[t]){el.__on[t]=1;(function(t){el.addEventListener(t,function(e){var f=el.__cur&&el.__cur[t];if(f)f(e);});})(t);}}}
+var refs=[];
+function patch(par,nodes){
+  var old=Array.prototype.slice.call(par.childNodes);
+  for(var i=0;i<nodes.length;i++){var a=old[i],b=nodes[i];
+    if(a&&a.nodeType===b.nodeType&&(a.nodeType===3||a.nodeName===b.nodeName)){
+      if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;continue;}
+      for(var x=a.attributes.length-1;x>=0;x--){var nm=a.attributes[x].name;if(!b.hasAttribute(nm))a.removeAttribute(nm);}
+      for(var y=0;y<b.attributes.length;y++){var at=b.attributes[y];if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);}
+      a.__ev=b.__ev;bind(a);if(b.__ref)refs.push([b.__ref,a]);patch(a,Array.prototype.slice.call(b.childNodes));
+    } else {
+      if(b.nodeType===1)walk(b);
+      if(a)par.replaceChild(b,a);else par.appendChild(b);
+    }}
+  for(var j=old.length-1;j>=nodes.length;j--)if(old[j])par.removeChild(old[j]);
+}
+function walk(el){bind(el);if(el.__ref)refs.push([el.__ref,el]);for(var c=el.firstElementChild;c;c=c.nextElementSibling)walk(c);}
+window.DCLogic=function(props){this.props=props||{};this.state={};};
+DCLogic.prototype.setState=function(p){var s=typeof p==='function'?p(this.state):p;for(var k in s)this.state[k]=s[k];var self=this;if(!this.__q){this.__q=1;requestAnimationFrame(function(){self.__q=0;self.__render();});}};
+DCLogic.prototype.forceUpdate=function(){this.__render();};
+window.addEventListener('DOMContentLoaded',function(){
+  var tpl=document.getElementById('dc-tpl').content,root=document.getElementById('dc-root');
+  var C=window.CaseComponent;
+  if(!C)return;
+  var inst=new C({});
+  inst.__render=function(){var vals=inst.renderVals?inst.renderVals():{},out=[];refs=[];build(tpl,[vals],out);patch(root,out);refs.forEach(function(r){try{r[0](r[1]);}catch(e){}});};
+  inst.__render();
+  if(inst.componentDidMount)inst.componentDidMount();
+});
+})();
+</script>
+<link rel="stylesheet" href="assets/portfolio/case-study.css">
+<style>:root{--cs-accent:#c197ff;}</style>
+<script defer src="assets/portfolio/case-study.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="th {{ themeCls }}" style="background: #FBFAFF; color: #1C1433; font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow: hidden">
+
+<!-- HERO -->
+<div style="background: var(--t1); color: var(--t2); position: relative">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; color: var(--t3); text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>ALL WORK · CASE STUDY 04</a>
+<div style="font-size: 13px; color: var(--t3)">Tail Logic Technologies · Swoofi</div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 60px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0">
+<div class="in" style="display: inline-flex; gap: 8px; flex-wrap: wrap">
+<span style="padding: 7px 13px; border-radius: 999px; background: var(--t4); font-size: 12px; font-weight: 600">Mobile Gaming</span>
+<span style="padding: 7px 13px; border-radius: 999px; background: var(--t4); font-size: 12px; font-weight: 600">Gamification</span>
+<span style="padding: 7px 13px; border-radius: 999px; background: var(--t4); font-size: 12px; font-weight: 600">Interactive Entertainment</span>
+</div>
+<h1 class="in" style="margin: 26px 0 0; font-weight: 700; font-size: clamp(56px, 9vw, 120px); line-height: 0.92; letter-spacing: -0.045em; animation-delay: .1s">Swoofi<br>Ludo</h1>
+<p class="in" style="margin: 26px 0 0; font-size: 19px; line-height: 1.6; color: var(--t5); max-width: 560px; animation-delay: .2s">A custom, pet-themed Ludo game built inside the Swoofi community app to make people come back, play and stay longer.</p>
+<div class="in" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 40px; max-width: 480px; animation-delay: .3s">
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t6)">ROLE</div><div style="margin-top: 6px; font-size: 15px; font-weight: 600">Product Manager &amp; Game Developer</div></div>
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t6)">PLATFORM</div><div style="margin-top: 6px; font-size: 15px; font-weight: 600">Mobile-first, in-app</div></div>
+</div>
+</div>
+<div class="in" style="flex: 1 1 300px; display: flex; justify-content: center; gap: 20px; animation-delay: .2s">
+<div class="float" style="width: 150px; height: 150px; border-radius: 34px; background: #FFFFFF; box-shadow: 0 30px 60px rgba(28,20,51,.3); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 22px; box-sizing: border-box; gap: 8px">
+<span style="border-radius: 50%; background: #6C4FD9"></span><span></span><span style="border-radius: 50%; background: #6C4FD9"></span>
+<span></span><span style="border-radius: 50%; background: #F26522"></span><span></span>
+<span style="border-radius: 50%; background: #6C4FD9"></span><span></span><span style="border-radius: 50%; background: #6C4FD9"></span>
+</div>
+<div class="float" style="align-self: flex-end; width: 92px; height: 92px; border-radius: 50%; background: #F26522; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 40px rgba(28,20,51,.3); animation-delay: -2.5s">
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13c-2.8 0-5 2.6-5 4.6 0 1.4 1.1 2.4 2.5 2.4 1 0 1.6-.6 2.5-.6s1.5.6 2.5.6c1.4 0 2.5-1 2.5-2.4 0-2-2.2-4.6-5-4.6ZM8 9.5a1.8 2.2 0 1 0 0-.01M16 9.5a1.8 2.2 0 1 0 0-.01M4.5 13a1.6 2 0 1 0 0-.01M19.5 13a1.6 2 0 1 0 0-.01"></path></svg></div>
+</div>
+</div>
+</div>
+
+<!-- PLAY -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+<div class="rv"><div style="font-size: 13px; letter-spacing: 0.1em; color: #6C4FD9; font-weight: 700">01 — TRY THE MECHANICS</div>
+<h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em; max-width: 720px">Roll the dice and watch the token move</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #5B5373; max-width: 640px">A small recreation of the dice logic and token movement I built: the token follows the real 52-square Ludo track, one square at a time.</p></div>
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 420px; display: flex; justify-content: center">
+<div role="img" aria-label="{{ boardLabel }}" style="width: 480px; max-width: 100%; padding: 10px; border-radius: 22px; background: #EDE8FA; box-sizing: border-box; display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="225">
+<div style="aspect-ratio: 1; border-radius: 3px; background: {{ c.bg }}; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ c.dot }}" hint-placeholder-val="{{ false }}"><div style="width: 70%; height: 70%; border-radius: 50%; background: {{ c.dc }}; box-shadow: inset 0 -2px 0 rgba(0,0,0,.15)"></div></sc-if>
+<sc-if value="{{ c.me }}" hint-placeholder-val="{{ false }}"><div class="pop" style="width: 92%; height: 92%; border-radius: 50%; background: #6C4FD9; border: 2px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(108,79,217,.5)"><svg width="70%" height="70%" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 13c-2.8 0-5 2.6-5 4.6 0 1.4 1.1 2.4 2.5 2.4 1 0 1.6-.6 2.5-.6s1.5.6 2.5.6c1.4 0 2.5-1 2.5-2.4 0-2-2.2-4.6-5-4.6Z"></path><ellipse cx="8" cy="9" rx="1.9" ry="2.3"></ellipse><ellipse cx="16" cy="9" rx="1.9" ry="2.3"></ellipse><ellipse cx="4.6" cy="13" rx="1.6" ry="2"></ellipse><ellipse cx="19.4" cy="13" rx="1.6" ry="2"></ellipse></svg></div></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<div class="{{ diceClass }}" aria-live="polite" aria-label="{{ diceLabel }}" style="width: 128px; height: 128px; border-radius: 30px; background: #FFFFFF; border: 1px solid #E2DBF7; box-shadow: 0 18px 40px rgba(108,79,217,.18); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 20px; box-sizing: border-box">
+<sc-for list="{{ pips }}" as="p" hint-placeholder-count="9"><span style="border-radius: 50%; background: {{ p.c }}"></span></sc-for>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button onClick="{{ roll }}" style="min-height: 52px; padding: 0 28px; border-radius: 999px; border: none; background: #F26522; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Roll dice</button>
+<button onClick="{{ toggleBot }}" aria-pressed="{{ botOn }}" style="min-height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid #CFC4F5; background: {{ botBg }}; color: {{ botFg }}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{ botLabel }}</button>
+<button onClick="{{ reset }}" style="min-height: 52px; padding: 0 20px; border-radius: 999px; border: 1px solid #E2DBF7; background: #FFFFFF; color: #5B5373; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Reset</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 420px">
+<div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2DBF7"><div style="font-size: 12px; color: #6E6687; font-weight: 600">LAST ROLL</div><div style="margin-top: 4px; font-size: 26px; font-weight: 700">{{ last }}</div></div>
+<div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2DBF7"><div style="font-size: 12px; color: #6E6687; font-weight: 600">SQUARE</div><div style="margin-top: 4px; font-size: 26px; font-weight: 700">{{ square }}/52</div></div>
+<div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2DBF7"><div style="font-size: 12px; color: #6E6687; font-weight: 600">ROLLS</div><div style="margin-top: 4px; font-size: 26px; font-weight: 700">{{ rolls }}</div></div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #6E6687; line-height: 1.5">The auto-play switch mimics the bot and automatic-move features: it rolls and moves on its own until you stop it.</p>
+</div>
+</div>
+</div>
+
+<!-- CONTRIBUTIONS -->
+<div style="background: #F2EEFD; border-top: 1px solid #E2DBF7; border-bottom: 1px solid #E2DBF7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+<div class="rv"><div style="font-size: 13px; letter-spacing: 0.1em; color: #6C4FD9; font-weight: 700">02 — WHAT I BUILT</div>
+<h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em">A full game, product to engine</h2></div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{ contribs }}" as="c" hint-placeholder-count="8">
+<div class="card rv" style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E2DBF7">
+<div style="width: 48px; height: 48px; border-radius: 14px; background: #EDE8FA; color: #6C4FD9; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.icon }}"></path></svg></div>
+<div style="margin-top: 22px; font-size: 18px; font-weight: 700; line-height: 1.3">{{ c.t }}</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #5B5373">{{ c.d }}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<!-- OBJECTIVE + HIGHLIGHTS -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 60px; display: flex; flex-wrap: wrap; gap: 24px">
+<div class="rv" style="flex: 1 1 380px; padding: 44px; border-radius: 30px; background: var(--t7); color: #FFFFFF; box-sizing: border-box">
+<div style="font-size: 13px; letter-spacing: 0.1em; color: var(--t8); font-weight: 700">03 — OBJECTIVE</div>
+<div style="margin-top: 20px; font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em">Boost engagement, encourage repeat visits and add entertainment to the Swoofi community.</div>
+</div>
+<div class="rv" style="flex: 999 1 480px; min-width: 0; padding: 44px; border-radius: 30px; background: #FFFFFF; border: 1px solid #E2DBF7; box-sizing: border-box">
+<div style="font-size: 13px; letter-spacing: 0.1em; color: #6C4FD9; font-weight: 700">KEY HIGHLIGHTS</div>
+<div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ highlights }}" as="h" hint-placeholder-count="6">
+<span style="padding: 12px 18px; border-radius: 999px; background: #F2EEFD; color: #3E2A8C; font-size: 15px; font-weight: 600">{{ h }}</span>
+</sc-for>
+</div>
+</div>
+</div>
+
+
+<!-- REAL SCREENSHOT SHOWCASE -->
+<section class="cs-gallery" aria-labelledby="cs-gallery-heading">
+  <div class="cs-gallery-head rv">
+    <div>
+      <div class="cs-gallery-kicker">VISUAL PREVIEW</div>
+      <h2 class="cs-gallery-title" id="cs-gallery-heading">Product snapshots</h2>
+    </div>
+    <p class="cs-gallery-note">Tap any preview to inspect it full-screen.</p>
+  </div>
+  <div class="cs-shots is-pair">
+    <figure class="cs-shot rv" style="margin:0">
+      <div class="cs-shot-bar"><span class="cs-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Game arenas</span></div>
+      <button type="button" class="cs-shot-btn" data-full-src="assets/portfolio/swoofi-1.jpg" data-full-alt="Swoofi Ludo arenas" aria-label="Enlarge Swoofi Ludo arenas">
+        <img src="assets/portfolio/swoofi-1.jpg" alt="Swoofi Ludo arenas" loading="lazy" decoding="async">
+        <span class="cs-shot-badge" aria-hidden="true">+ Enlarge</span>
+      </button>
+      <figcaption class="cs-shot-caption">Arena selection flow designed to move players from lobby to live table effortlessly.</figcaption>
+    </figure>
+    <figure class="cs-shot rv" style="margin:0">
+      <div class="cs-shot-bar"><span class="cs-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Live game board</span></div>
+      <button type="button" class="cs-shot-btn" data-full-src="assets/portfolio/swoofi-2.jpg" data-full-alt="Swoofi Ludo live game board" aria-label="Enlarge Swoofi Ludo live game board">
+        <img src="assets/portfolio/swoofi-2.jpg" alt="Swoofi Ludo live game board" loading="lazy" decoding="async">
+        <span class="cs-shot-badge" aria-hidden="true">+ Enlarge</span>
+      </button>
+      <figcaption class="cs-shot-caption">Interactive multiplayer board with crisp visual feedback and responsive controls.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- NEXT PROJECT -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 12px">
+<a href="harit-umang.html" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(32px, 5vw, 56px); border-radius: 32px; background: #0E3B22; color: #F3F6F0; text-decoration: none">
+<span><span style="display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; opacity: .8">NEXT PROJECT</span><span style="display: block; margin-top: 12px; font-size: clamp(40px, 6vw, 80px); font-weight: 700; letter-spacing: -0.04em; line-height: 1">Harit Umang</span><span style="display: block; margin-top: 12px; font-size: 15px; opacity: .8">CSR · Sustainability · Panasonic</span></span>
+<span style="width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid #F3F6F0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+<a href="index.html" style="align-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 14px; font-weight: 600; text-decoration: none">Back to all work</a>
+</div>
+<footer class="cs-footer">
+  <span>© 2026 Rahul Sharma</span>
+  <span style="display:inline-flex;flex-wrap:wrap;gap:18px;align-items:center">
+    <a href="mailto:errahul690@gmail.com">errahul690@gmail.com</a>
+    <a href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="index.html#work">All projects</a>
+  </span>
+</footer>
+<button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--tbd, rgba(127,127,127,.35)); background: var(--tbtn, #FFFFFF); color: var(--tbtx, #111114); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.18)">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path></svg></sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg></sc-if>
+</button>
+</div>
+</template>
+<script>
+(function(DCLogic){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var dk = true; try { dk = window.localStorage.getItem('rs-theme') !== 'light'; } catch (e) {}
+    this.state = { dark: dk,  face: 6, pos: 0, last: '–', rolls: 0, rolling: false, bot: false };
+    this.timers = [];
+    var p = [], c, r;
+    for (c = 1; c <= 5; c++) p.push([6, c]);
+    for (r = 5; r >= 0; r--) p.push([r, 6]);
+    p.push([0, 7]);
+    for (r = 0; r <= 5; r++) p.push([r, 8]);
+    for (c = 9; c <= 14; c++) p.push([6, c]);
+    p.push([7, 14]);
+    for (c = 14; c >= 9; c--) p.push([8, c]);
+    for (r = 9; r <= 14; r++) p.push([r, 8]);
+    p.push([14, 7]);
+    for (r = 14; r >= 9; r--) p.push([r, 6]);
+    for (c = 5; c >= 0; c--) p.push([8, c]);
+    p.push([7, 0]); p.push([6, 0]);
+    this.path = p;
+  }
+  componentWillUnmount() { this.clear(); if (this.botTimer) clearInterval(this.botTimer); }
+  clear() { this.timers.forEach(function (t) { clearTimeout(t); }); this.timers = []; }
+  reduced() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  doRoll() {
+    if (this.state.rolling) return;
+    var self = this, final = 1 + Math.floor(Math.random() * 6);
+    if (this.reduced()) {
+      this.setState({ face: final, last: final, rolls: this.state.rolls + 1, pos: (this.state.pos + final) % 52 });
+      return;
+    }
+    this.setState({ rolling: true });
+    var i;
+    for (i = 0; i < 8; i++) {
+      this.timers.push(setTimeout(function () { self.setState({ face: 1 + Math.floor(Math.random() * 6) }); }, i * 70));
+    }
+    this.timers.push(setTimeout(function () {
+      self.setState({ face: final, last: final, rolls: self.state.rolls + 1 });
+      var k;
+      for (k = 1; k <= final; k++) {
+        self.timers.push(setTimeout(function () { self.setState({ pos: (self.state.pos + 1) % 52 }); }, k * 170));
+      }
+      self.timers.push(setTimeout(function () { self.setState({ rolling: false }); }, final * 170 + 60));
+    }, 600));
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var F = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[s.face];
+    var pips = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return { c: F.indexOf(i) >= 0 ? (i === 4 ? '#F26522' : '#6C4FD9') : 'transparent' }; });
+    var RED = '#FF6B6B', GRN = '#3BB273', YEL = '#F6C343', BLU = '#4D9DFE';
+    var me = this.path[s.pos], cells = [], r, c;
+    var homeDots = { '2,2': RED, '2,3': RED, '3,2': RED, '3,3': RED, '2,11': GRN, '2,12': GRN, '3,11': GRN, '3,12': GRN, '11,11': YEL, '11,12': YEL, '12,11': YEL, '12,12': YEL, '11,2': BLU, '11,3': BLU, '12,2': BLU, '12,3': BLU };
+    for (r = 0; r < 15; r++) for (c = 0; c < 15; c++) {
+      var bg = '#FFFFFF';
+      var inner = function (r0, c0) { return r >= r0 + 1 && r <= r0 + 4 && c >= c0 + 1 && c <= c0 + 4; };
+      if (r < 6 && c < 6) bg = inner(0, 0) ? '#FFF1F1' : RED;
+      else if (r < 6 && c > 8) bg = inner(0, 9) ? '#EAF7EF' : GRN;
+      else if (r > 8 && c > 8) bg = inner(9, 9) ? '#FEF7E2' : YEL;
+      else if (r > 8 && c < 6) bg = inner(9, 0) ? '#EAF3FF' : BLU;
+      else if (r >= 6 && r <= 8 && c >= 6 && c <= 8) bg = '#2A1A5E';
+      else if (r === 7 && c >= 1 && c <= 5) bg = RED;
+      else if (c === 7 && r >= 1 && r <= 5) bg = GRN;
+      else if (r === 7 && c >= 9 && c <= 13) bg = YEL;
+      else if (c === 7 && r >= 9 && r <= 13) bg = BLU;
+      if (r === 6 && c === 1) bg = RED; if (r === 1 && c === 8) bg = GRN; if (r === 8 && c === 13) bg = YEL; if (r === 13 && c === 6) bg = BLU;
+      var key = r + ',' + c;
+      cells.push({ bg: bg, dot: !!homeDots[key], dc: homeDots[key] || 'transparent', me: me[0] === r && me[1] === c });
+    }
+    return {
+      themeCls: this.state.dark ? 'dark' : '', isDark: !!this.state.dark, isLight: !this.state.dark, themeLabel: this.state.dark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: (function (self) { return function () { var nd = !self.state.dark; try { window.localStorage.setItem('rs-theme', nd ? 'dark' : 'light'); } catch (e) {} self.setState({ dark: nd }); }; })(this),
+      cells: cells, pips: pips, last: s.last, square: s.pos + 1, rolls: s.rolls,
+      diceClass: s.rolling ? 'shake' : '', diceLabel: 'Dice shows ' + s.face,
+      boardLabel: 'Ludo board, paw token on square ' + (s.pos + 1) + ' of 52',
+      roll: function () { self.doRoll(); },
+      reset: function () { self.clear(); self.setState({ pos: 0, last: '–', rolls: 0, rolling: false, face: 6 }); },
+      botOn: s.bot ? 'true' : 'false', botLabel: s.bot ? 'Stop auto-play' : 'Auto-play bot',
+      botBg: s.bot ? '#6C4FD9' : '#FFFFFF', botFg: s.bot ? '#FFFFFF' : '#3E2A8C',
+      toggleBot: function () {
+        if (self.state.bot) { clearInterval(self.botTimer); self.setState({ bot: false }); }
+        else { self.setState({ bot: true }); self.doRoll(); self.botTimer = setInterval(function () { self.doRoll(); }, 2200); }
+      },
+      contribs: [
+        { t: 'Core gameplay mechanics', d: 'Designed and developed the core Ludo gameplay.', icon: 'M4 4h16v16H4zM4 12h16M12 4v16' },
+        { t: 'Rules, dice and movement', d: 'Custom rules, dice logic and token movement algorithms.', icon: 'M5 5h14v14H5zM9 9h.01M15 15h.01M12 12h.01' },
+        { t: 'Interactive game board', d: 'A visually engaging board designed for small screens.', icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
+        { t: 'Intelligent bots', d: 'Bot behaviour and automated gameplay for solo play.', icon: 'M7 8h10v10H7zM12 4v4M9.5 12h.01M14.5 12h.01M10 15h4M4 12v3M20 12v3' },
+        { t: 'Turns, timers, auto-move', d: 'Turn management, timers and automatic moves keep games flowing.', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 2' },
+        { t: 'Pet-themed characters', d: 'Custom pet characters and game elements for the Swoofi brand.', icon: 'M12 13c-2.8 0-5 2.6-5 4.6 0 1.4 1.1 2.4 2.5 2.4 1 0 1.6-.6 2.5-.6s1.5.6 2.5.6c1.4 0 2.5-1 2.5-2.4 0-2-2.2-4.6-5-4.6ZM8 9.5h.01M16 9.5h.01' },
+        { t: 'Motion and effects', d: 'Animations, transitions and visual effects that make play feel alive.', icon: 'M4 17c4 0 4-10 8-10s4 10 8 10' },
+        { t: 'Product management', d: 'Requirements, feature planning, game testing and gameplay tuning.', icon: 'M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01' }
+      ],
+      highlights: ['Custom game engine', 'Intelligent bot gameplay', 'Dice and token animations', 'Pet-themed experience', 'Mobile-first interface', 'Product-driven gamification']
+    };
+  }
+}
+window.CaseComponent = Component;
+})(window.DCLogic);
+</script>
+</body>
+</html>

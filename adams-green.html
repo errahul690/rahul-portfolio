@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adams Green Case Study | Rahul Sharma</title>
+<meta name="description" content="Design and development of a fast static website for Adams Green, an Irish clean-energy software company, delivered remotely from India.">
+<meta name="theme-color" content="#0d0e16">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23172554'/%3E%3Ctext x='29' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='25' fill='%23ffffff'%3ERS%3C/text%3E%3Ccircle cx='50' cy='40' r='5' fill='%23f97316'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Adams Green Case Study | Rahul Sharma">
+<meta property="og:description" content="Design and development of a fast static website for Adams Green, an Irish clean-energy software company, delivered remotely from India.">
+<meta property="og:image" content="assets/portfolio/adams-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adams Green Case Study | Rahul Sharma">
+<meta name="twitter:description" content="Design and development of a fast static website for Adams Green, an Irish clean-energy software company, delivered remotely from India.">
+<meta name="twitter:image" content="assets/portfolio/adams-1.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B7A55}a:hover{color:#06402D}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+@keyframes draw{from{stroke-dashoffset:1200}}
+@keyframes bar{from{transform:scaleY(.15)}}
+@keyframes blink{50%{opacity:.25}}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+.line{stroke-dasharray:1200;animation:draw 3s ease-out backwards}
+.bar{transform-origin:bottom;animation:bar 1.4s cubic-bezier(.2,.7,.2,1) backwards}
+.dot{animation:blink 1.6s ease-in-out infinite}
+.card{transition:transform .35s ease,border-color .35s ease}
+.card:hover{transform:translateY(-6px);border-color:#0B7A55 !important}
+@supports (animation-timeline: view()){.rv{animation:up linear backwards;animation-timeline:view();animation-range:entry 0% cover 22%}}
+@keyframes rdraw{from{stroke-dashoffset:520}}
+@keyframes travel{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+.rarc{stroke-dasharray:520;animation:rdraw 2.4s cubic-bezier(.4,0,.2,1) infinite alternate}.plane{offset-rotate:auto;animation:travel 3.6s cubic-bezier(.45,0,.25,1) infinite}.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+h1,h2,h3{font-family:'Inter Tight',system-ui,sans-serif;text-wrap:balance;letter-spacing:-0.045em}
+.th.dark h1,.th.dark h2{font-family:'Instrument Serif',Georgia,serif !important;font-weight:400 !important;letter-spacing:-0.01em !important}
+[style*="letter-spacing: 0.1em"],[style*="letter-spacing: 0.12em"],[style*="letter-spacing: 0.08em"]{font-family:'JetBrains Mono',ui-monospace,monospace}
+p{text-wrap:pretty}
+.th{--t1:#E9F6F0;--t2:#0B1B2B;--t3:#0B7A55;--t4:#D5E6DE;--t5:#FFFFFF;--t6:#0B6B4A;--t7:#0B7A55;--t8:#3A4E60;--t9:#536A7E;--t10:#D5E6DE;--t11:#4A6072;--t12:#0B1B2B;--t13:#BFE3D2;--tbtn:#FFFFFF;--tbtx:#0B1B2B;--tbd:rgba(0,0,0,.12)}
+.th.dark{--t1:#0B1B2B;--t2:#EEF3F1;--t3:#7FE0B8;--t4:#284056;--t5:#13293D;--t6:#BFE9D7;--t7:#3DDC97;--t8:#B7C6D3;--t9:#7F96AA;--t10:#22394F;--t11:#9FB4C4;--t12:#FFFFFF;--t13:#2A5A63;--tbtn:#1C1C22;--tbtx:#FFFFFF;--tbd:rgba(255,255,255,.2)}
+.th,.th *{transition:background-color .45s ease,border-color .45s ease,color .45s ease}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+/* Keep navigation between the portfolio and its case studies visually continuous. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) {
+  animation: portfolio-exit .46s cubic-bezier(.22,1,.36,1) both;
+}
+::view-transition-new(root) {
+  animation: portfolio-enter .62s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes portfolio-exit {
+  to { opacity: .55; transform: scale(.98) translateY(-20px); }
+}
+@keyframes portfolio-enter {
+  from { opacity: 0; transform: translateY(45px) scale(1.015); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+</style>
+
+<script>(function(){
+var H=/\{\{\s*([^}]+?)\s*\}\}/g, ONE=/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+function look(p,sc){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(p==='null')return null;if(/^-?\d+(\.\d+)?$/.test(p))return +p;if(/^(['"]).*\1$/.test(p))return p.slice(1,-1);var k=p.split('.'),v;for(var i=sc.length-1;i>=0;i--){if(sc[i]&&k[0] in sc[i]){v=sc[i][k[0]];break;}}for(var j=1;j<k.length&&v!=null;j++)v=v[k[j]];return v;}
+function str(s,sc){return s.replace(H,function(_,p){var v=look(p,sc);return v==null||v===false?'':String(v);});}
+function build(src,sc,out){
+  for(var n=src.firstChild;n;n=n.nextSibling){
+    if(n.nodeType===3){out.push(document.createTextNode(str(n.nodeValue,sc)));continue;}
+    if(n.nodeType!==1)continue;
+    var tag=n.localName;
+    if(tag==='sc-for'){var lst=look(ONE.exec(n.getAttribute('list'))[1],sc)||[],as=n.getAttribute('as')||'item';for(var i=0;i<lst.length;i++){var o={};o[as]=lst[i];build(n,sc.concat([o]),out);}continue;}
+    if(tag==='sc-if'){if(look(ONE.exec(n.getAttribute('value'))[1],sc))build(n,sc,out);continue;}
+    var el=n.cloneNode(false),ev={},ref=null;
+    for(var a=n.attributes.length-1;a>=0;a--){var at=n.attributes[a],nm=at.name,val=at.value;
+      if(nm.indexOf('hint-')===0){el.removeAttribute(nm);continue;}
+      if(val.indexOf('{{')<0)continue;
+      var m=ONE.exec(val),v=m?look(m[1],sc):null;
+      if(/^on[a-z]/i.test(nm)&&m){el.removeAttribute(nm);if(typeof v==='function')ev[nm.slice(2).toLowerCase()]=v;continue;}
+      if(nm==='ref'&&m){el.removeAttribute(nm);ref=v;continue;}
+      if(m&&(v==null||v===false)){el.removeAttribute(nm);continue;}
+      el.setAttribute(nm,m?String(v):str(val,sc));}
+    el.__ev=ev;el.__ref=ref;var kids=[];build(n,sc,kids);for(var k=0;k<kids.length;k++)el.appendChild(kids[k]);out.push(el);
+  }
+}
+function bind(el){var ev=el.__ev||{};el.__cur=ev;for(var t in ev){if(!el.__on)el.__on={};if(!el.__on[t]){el.__on[t]=1;(function(t){el.addEventListener(t,function(e){var f=el.__cur&&el.__cur[t];if(f)f(e);});})(t);}}}
+var refs=[];
+function patch(par,nodes){
+  var old=Array.prototype.slice.call(par.childNodes);
+  for(var i=0;i<nodes.length;i++){var a=old[i],b=nodes[i];
+    if(a&&a.nodeType===b.nodeType&&(a.nodeType===3||a.nodeName===b.nodeName)){
+      if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;continue;}
+      for(var x=a.attributes.length-1;x>=0;x--){var nm=a.attributes[x].name;if(!b.hasAttribute(nm))a.removeAttribute(nm);}
+      for(var y=0;y<b.attributes.length;y++){var at=b.attributes[y];if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);}
+      a.__ev=b.__ev;bind(a);if(b.__ref)refs.push([b.__ref,a]);patch(a,Array.prototype.slice.call(b.childNodes));
+    } else {
+      if(b.nodeType===1)walk(b);
+      if(a)par.replaceChild(b,a);else par.appendChild(b);
+    }}
+  for(var j=old.length-1;j>=nodes.length;j--)if(old[j])par.removeChild(old[j]);
+}
+function walk(el){bind(el);if(el.__ref)refs.push([el.__ref,el]);for(var c=el.firstElementChild;c;c=c.nextElementSibling)walk(c);}
+window.DCLogic=function(props){this.props=props||{};this.state={};};
+DCLogic.prototype.setState=function(p){var s=typeof p==='function'?p(this.state):p;for(var k in s)this.state[k]=s[k];var self=this;if(!this.__q){this.__q=1;requestAnimationFrame(function(){self.__q=0;self.__render();});}};
+DCLogic.prototype.forceUpdate=function(){this.__render();};
+window.addEventListener('DOMContentLoaded',function(){
+  var tpl=document.getElementById('dc-tpl').content,root=document.getElementById('dc-root');
+  var C=window.CaseComponent;
+  if(!C)return;
+  var inst=new C({});
+  inst.__render=function(){var vals=inst.renderVals?inst.renderVals():{},out=[];refs=[];build(tpl,[vals],out);patch(root,out);refs.forEach(function(r){try{r[0](r[1]);}catch(e){}});};
+  inst.__render();
+  if(inst.componentDidMount)inst.componentDidMount();
+});
+})();
+</script>
+<link rel="stylesheet" href="assets/portfolio/case-study.css">
+<style>:root{--cs-accent:#3DDC97;}</style>
+<script defer src="assets/portfolio/case-study.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="th {{ themeCls }}" style="background: #FFFFFF; color: #0B1B2B; font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow: hidden">
+
+<!-- HERO -->
+<div style="background: var(--t1); color: var(--t2)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; color: var(--t3); text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>ALL WORK · CASE STUDY 06</a>
+<a href="https://adams-green.ie/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--t4); border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--t2)">adams-green.ie
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 60px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0">
+<div class="in" style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: var(--t5); font-size: 13px; font-weight: 600; color: var(--t6)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path></svg>
+International client · Ireland</div>
+<h1 class="in" style="margin: 28px 0 0; font-weight: 700; font-size: clamp(56px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.045em; animation-delay: .1s">Adams<br><span style="color: var(--t7)">Green</span></h1>
+<p class="in" style="margin: 28px 0 0; font-size: 19px; line-height: 1.6; color: var(--t8); max-width: 580px; animation-delay: .2s">A professional digital presence for an Irish renewable-energy software company, built as a fast, lightweight custom static website.</p>
+<div class="in" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 44px; max-width: 580px; animation-delay: .3s">
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t9)">ROLE</div><div style="margin-top: 6px; font-size: 15px; font-weight: 600">Designer &amp; developer</div></div>
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t9)">TYPE</div><div style="margin-top: 6px; font-size: 15px; font-weight: 600">Custom static site</div></div>
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t9)">DELIVERY</div><div style="margin-top: 6px; font-size: 15px; font-weight: 600">Independent, remote</div></div>
+</div>
+</div>
+<!-- animated dashboard -->
+<div class="in" style="flex: 1 1 380px; animation-delay: .25s">
+<div style="padding: 24px; border-radius: 24px; background: var(--t5); border: 1px solid var(--t10)">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="font-size: 13px; font-weight: 700; color: var(--t6)">Asset operations</div><div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--t3)"><span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: #3DDC97"></span>Live</div></div>
+<svg viewBox="0 0 340 120" width="100%" height="120" fill="none" aria-hidden="true" style="margin-top: 18px; display: block">
+<path class="line" d="M0 95 C30 90 45 60 75 62 S120 88 150 70 S200 25 235 34 S290 60 340 18" stroke-width="3" stroke-linecap="round" style="stroke: var(--t7)"></path>
+<path d="M0 110H340" stroke="#22394F"></path>
+</svg>
+<div style="margin-top: 18px; display: flex; align-items: flex-end; gap: 10px; height: 90px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="7">
+<div class="bar" style="flex: 1; height: {{ b.h }}; border-radius: 6px 6px 2px 2px; background: {{ b.c }}; animation-delay: {{ b.d }}"></div>
+</sc-for>
+</div>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 12px; border-radius: 12px; background: var(--t1); font-size: 12px; color: var(--t8)">Solar</div>
+<div style="padding: 12px; border-radius: 12px; background: var(--t1); font-size: 12px; color: var(--t8)">Wind</div>
+<div style="padding: 12px; border-radius: 12px; background: var(--t1); font-size: 12px; color: var(--t8)">Storage</div>
+</div>
+</div>
+<div style="margin-top: 10px; font-size: 12px; color: var(--t9); text-align: center">Illustration inspired by the site’s hero dashboard</div>
+</div>
+</div>
+</div>
+
+
+<!-- ROUTE -->
+<div style="background: var(--t1)">
+<div class="rv" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 999 1 520px; min-width: 0; border-radius: 26px; background: var(--t5); border: 1px solid var(--t10); overflow: hidden; background-image: radial-gradient(var(--t10) 1.2px, transparent 1.2px); background-size: 18px 18px">
+<svg viewBox="0 0 640 260" width="100%" role="img" aria-label="Delivered remotely from India to a client in Ireland" style="display: block">
+<path d="M500 190 Q 330 -20 150 90" fill="none" stroke="#2B4A5E" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"></path>
+<path class="rarc" d="M500 190 Q 330 -20 150 90" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke: var(--t7)"></path>
+<circle class="ping" cx="150" cy="90" r="8" fill="#3DDC97"></circle><circle cx="150" cy="90" r="7" fill="#3DDC97"></circle>
+<circle class="ping" cx="500" cy="190" r="8" fill="#EEF3F1" style="animation-delay: 1s"></circle><circle cx="500" cy="190" r="7" fill="#EEF3F1"></circle>
+<g class="plane" style="offset-path: path('M500 190 Q 330 -20 150 90')"><circle r="9" stroke-width="2" style="fill: var(--t5); stroke: var(--t7)"></circle><path d="M-4 -3 L5 0 L-4 3 Z" fill="#3DDC97"></path></g>
+<text x="150" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" style="fill: var(--t2)">Ireland · Client</text>
+<text x="500" y="228" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" style="fill: var(--t2)">India · Built here</text>
+</svg>
+</div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px">
+<div style="flex: 1; padding: 26px; border-radius: 26px; background: #3DDC97; color: #0B1B2B"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em">CLIENT TIME · IRELAND</div><div style="margin-top: 8px; font-family: 'Instrument Serif', serif; font-size: 64px; line-height: 1">{{ ieTime }}</div></div>
+<div style="flex: 1; padding: 26px; border-radius: 26px; background: var(--t5); border: 1px solid var(--t10); color: var(--t2)"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--t11)">BUILT FROM · INDIA</div><div style="margin-top: 8px; font-family: 'Instrument Serif', serif; font-size: 64px; line-height: 1">{{ inTime }}</div><div style="margin-top: 10px; font-size: 14px; color: var(--t11)">{{ diff }} apart, delivered remotely</div></div>
+</div>
+</div>
+</div>
+<!-- OVERVIEW -->
+<div class="rv" style="max-width: 1200px; margin: 0 auto; padding: 60px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 260px; font-size: 13px; letter-spacing: 0.1em; color: #0B7A55; font-weight: 700">01 — OVERVIEW</div>
+<div style="flex: 999 1 560px; min-width: 0">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.03em">A modern business site, built to international client standards.</h2>
+<p style="margin: 28px 0 0; font-size: 18px; line-height: 1.7; color: #46586A; max-width: 720px">Adams Green builds software intelligence for clean-energy assets. I independently developed their website to establish a professional digital presence: clean, brand-aligned, quick to load and easy to use on any device.</p>
+</div>
+</div>
+
+<!-- SITE MAP (interactive) -->
+<div style="background: #F2F6F4; border-top: 1px solid #E1E9E5; border-bottom: 1px solid #E1E9E5">
+<div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+<div class="rv"><div style="font-size: 13px; letter-spacing: 0.1em; color: #0B7A55; font-weight: 700">02 — STRUCTURE</div>
+<h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em">Explore the site map I built</h2></div>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ pages }}" as="p" hint-placeholder-count="4">
+<button onClick="{{ p.pick }}" aria-pressed="{{ p.active }}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid {{ p.bd }}; background: {{ p.bg }}; color: {{ p.fg }}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: all .25s ease">{{ p.name }}</button>
+</sc-for>
+</div>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 300px; padding: 36px; border-radius: 24px; background: var(--t1); color: var(--t2); box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 700; color: var(--t3)">/{{ cur.slug }}</div>
+<div style="margin-top: 14px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">{{ cur.name }}</div>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: var(--t8)">{{ cur.desc }}</p>
+</div>
+<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ cur.sections }}" as="s" hint-placeholder-count="4">
+<div class="card" style="display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E1E9E5">
+<div style="width: 34px; height: 34px; border-radius: 10px; background: #E1F5EC; color: #0B7A55; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0">{{ s.n }}</div>
+<div style="font-size: 16px; font-weight: 600">{{ s.t }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CONTRIBUTIONS -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+<div class="rv"><div style="font-size: 13px; letter-spacing: 0.1em; color: #0B7A55; font-weight: 700">03 — MY CONTRIBUTIONS</div>
+<h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em">End to end, from first file to live domain</h2></div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{ contribs }}" as="c" hint-placeholder-count="7">
+<div class="card rv" style="padding: 28px; border-radius: 20px; border: 1px solid #E1E9E5; background: #FFFFFF">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.icon }}"></path></svg>
+<div style="margin-top: 22px; font-size: 18px; font-weight: 700; line-height: 1.35">{{ c.t }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- WHY STATIC -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px">
+<div class="rv" style="padding: clamp(32px, 5vw, 64px); border-radius: 32px; background: var(--t1); color: var(--t2); display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 340px">
+<div style="font-size: 13px; letter-spacing: 0.1em; color: var(--t3); font-weight: 700">04 — ARCHITECTURE</div>
+<h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -0.03em; line-height: 1.12">Why a lightweight static build</h2>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.65; color: var(--t8)">No heavy CMS or server to slow pages down. Pre-built pages are simple to deploy, quick to load for visitors anywhere and easy to keep secure.</p>
+</div>
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<div style="flex: 1 1 120px; padding: 20px; border-radius: 16px; background: var(--t5); text-align: center; font-weight: 700">Static files</div>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="stroke: var(--t7)"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+<div style="flex: 1 1 120px; padding: 20px; border-radius: 16px; background: var(--t5); text-align: center; font-weight: 700">Deployment &amp; config</div>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="stroke: var(--t7)"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+<div style="flex: 1 1 120px; padding: 20px; border-radius: 16px; background: #3DDC97; color: #0B1B2B; text-align: center; font-weight: 700">Any device</div>
+</div>
+</div>
+</div>
+
+<!-- HIGHLIGHTS -->
+<div style="border-top: 1px solid #E1E9E5">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 60px">
+<div class="rv" style="font-size: 13px; letter-spacing: 0.1em; color: #0B7A55; font-weight: 700">05 — HIGHLIGHTS</div>
+<div style="margin-top: 28px; display: flex; flex-direction: column">
+<sc-for list="{{ highlights }}" as="h" hint-placeholder-count="5">
+<div class="rv" style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-bottom: 1px solid #E1E9E5">
+<div style="font-size: 14px; font-weight: 700; color: #0B7A55; width: 40px">{{ h.n }}</div>
+<div style="font-size: clamp(24px, 3vw, 38px); font-weight: 700; letter-spacing: -0.02em">{{ h.t }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+
+<!-- REAL SCREENSHOT SHOWCASE -->
+<section class="cs-gallery" aria-labelledby="cs-gallery-heading">
+  <div class="cs-gallery-head rv">
+    <div>
+      <div class="cs-gallery-kicker">VISUAL PREVIEW</div>
+      <h2 class="cs-gallery-title" id="cs-gallery-heading">Product snapshots</h2>
+    </div>
+    <p class="cs-gallery-note">Tap any preview to inspect it full-screen.</p>
+  </div>
+  <div class="cs-shots">
+    <figure class="cs-shot rv" style="margin:0">
+      <div class="cs-shot-bar"><span class="cs-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>adams-green.ie</span></div>
+      <button type="button" class="cs-shot-btn" data-full-src="assets/portfolio/adams-1.jpg" data-full-alt="Adams Green website homepage" aria-label="Enlarge Adams Green website homepage">
+        <img src="assets/portfolio/adams-1.jpg" alt="Adams Green website homepage" loading="lazy" decoding="async">
+        <span class="cs-shot-badge" aria-hidden="true">+ Enlarge</span>
+      </button>
+      <figcaption class="cs-shot-caption">Lightweight, fast-loading static homepage built for an Irish clean-energy client remotely from India.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- NEXT PROJECT -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 12px">
+<a href="techera.html" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(32px, 5vw, 56px); border-radius: 32px; background: #FF5A1F; color: #0C0C0E; text-decoration: none">
+<span><span style="display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; opacity: .8">NEXT PROJECT</span><span style="display: block; margin-top: 12px; font-size: clamp(40px, 6vw, 80px); font-weight: 700; letter-spacing: -0.04em; line-height: 1">TechEra</span><span style="display: block; margin-top: 12px; font-size: 15px; opacity: .8">Business website · Ireland</span></span>
+<span style="width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid #0C0C0E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+<a href="index.html" style="align-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 14px; font-weight: 600; text-decoration: none">Back to all work</a>
+</div>
+<footer class="cs-footer">
+  <span>© 2026 Rahul Sharma</span>
+  <span style="display:inline-flex;flex-wrap:wrap;gap:18px;align-items:center">
+    <a href="mailto:errahul690@gmail.com">errahul690@gmail.com</a>
+    <a href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="index.html#work">All projects</a>
+  </span>
+</footer>
+<button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--tbd, rgba(127,127,127,.35)); background: var(--tbtn, #FFFFFF); color: var(--tbtx, #111114); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.18)">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path></svg></sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg></sc-if>
+</button>
+</div>
+</template>
+<script>
+(function(DCLogic){
+class Component extends DCLogic {
+  constructor(props) { super(props); var dk = true; try { dk = window.localStorage.getItem('rs-theme') !== 'light'; } catch (e) {}
+    this.state = { dark: dk,  page: 0, now: Date.now() }; }
+  componentDidMount() { var self = this; this.clock = setInterval(function () { self.setState({ now: Date.now() }); }, 15000); }
+  componentWillUnmount() { if (this.clock) clearInterval(this.clock); }
+  clockVals() {
+    var d = new Date(this.state.now || Date.now());
+    var fmt = function (tz) { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz }).format(d); } catch (e) { return '--:--'; } };
+    var off = function (tz) { try { var p = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(d); var o = {}; p.forEach(function (x) { o[x.type] = x.value; }); return Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute) / 60000; } catch (e) { return 0; } };
+    var m = Math.round(off('Asia/Kolkata') - off('Europe/Dublin')); var h = Math.floor(m / 60), mm = m % 60;
+    return { ie: fmt('Europe/Dublin'), inn: fmt('Asia/Kolkata'), diff: h + 'h' + (mm ? ' ' + mm + 'm' : '') };
+  }
+
+  renderVals() {
+    var self = this, s = this.state;
+    var P = [
+      { name: 'Home', slug: '', desc: 'The first impression: what Adams Green does and why it matters, told in a few clear sections.', sections: ['Hero with an asset-operations dashboard', 'The intelligence behind energy assets', 'From energy data to action', 'One platform, multiple energy assets'] },
+      { name: 'Platform', slug: 'platform', desc: 'How the software works, laid out so a business visitor can follow it quickly.', sections: ['Platform capabilities', 'Solutions by asset type', 'Worked example of a real scenario'] },
+      { name: 'About Us', slug: 'about', desc: 'The company story and the people behind it, building trust with international clients.', sections: ['Mission and vision', 'Leadership', 'Building a smarter energy future'] },
+      { name: 'Contact', slug: 'about#contact', desc: 'A simple route for prospects to get in touch.', sections: ['Contact details', 'Business enquiries'] }
+    ];
+    var pages = P.map(function (p, i) {
+      var on = i === s.page;
+      return { name: p.name, active: on ? 'true' : 'false', bg: on ? 'var(--t1)' : '#FFFFFF', fg: on ? 'var(--t12)' : '#0B1B2B', bd: on ? 'var(--t1)' : '#D3DDD8', pick: function () { self.setState({ page: i }); } };
+    });
+    var c = P[s.page];
+    var ck = this.clockVals();
+    return {
+      themeCls: this.state.dark ? 'dark' : '', isDark: !!this.state.dark, isLight: !this.state.dark, themeLabel: this.state.dark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: (function (self) { return function () { var nd = !self.state.dark; try { window.localStorage.setItem('rs-theme', nd ? 'dark' : 'light'); } catch (e) {} self.setState({ dark: nd }); }; })(this),
+      ieTime: ck.ie, inTime: ck.inn, diff: ck.diff,
+      pages: pages,
+      cur: { name: c.name, slug: c.slug, desc: c.desc, sections: c.sections.map(function (t, i) { return { n: i + 1, t: t }; }) },
+      bars: [40, 62, 48, 80, 66, 92, 74].map(function (h, i) { return { h: h + '%', c: i === 5 ? '#3DDC97' : 'var(--t13)', d: (i * 0.08) + 's' }; }),
+      contribs: [
+        { t: 'End-to-end development from scratch', icon: 'M8 6l-6 6 6 6M16 6l6 6-6 6' },
+        { t: 'Website structure and layout', icon: 'M3 4h18v16H3zM3 9h18M9 9v11' },
+        { t: 'Responsive, user-friendly interface', icon: 'M3 5h12v10H3zM6 19h6M17 8h4v11h-4z' },
+        { t: 'Brand-aligned visual presentation', icon: 'M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1-.8-1.4-.8-2.3 0-.9.7-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5ZM7.5 11h.01M10 7h.01M15 7h.01' },
+        { t: 'Performance and loading speed', icon: 'M13 3 5 13h6l-1 8 8-10h-6l1-8Z' },
+        { t: 'Cross-device and browser compatibility', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z' },
+        { t: 'Deployment and technical configuration', icon: 'M12 3v12M7 10l5 5 5-5M4 21h16' }
+      ],
+      highlights: ['International client project delivery', 'Independent website development', 'Clean, modern business interface', 'Lightweight static architecture', 'Business-focused digital experience'].map(function (t, i) { return { n: '0' + (i + 1), t: t }; })
+    };
+  }
+}
+window.CaseComponent = Component;
+})(window.DCLogic);
+</script>
+</body>
+</html>

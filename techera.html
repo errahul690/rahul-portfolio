@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechEra Case Study | Rahul Sharma</title>
+<meta name="description" content="Responsive business website designed and built for TechEra, an Irish client, delivered remotely from India.">
+<meta name="theme-color" content="#0d0e16">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23172554'/%3E%3Ctext x='29' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='25' fill='%23ffffff'%3ERS%3C/text%3E%3Ccircle cx='50' cy='40' r='5' fill='%23f97316'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TechEra Case Study | Rahul Sharma">
+<meta property="og:description" content="Responsive business website designed and built for TechEra, an Irish client, delivered remotely from India.">
+<meta property="og:image" content="assets/portfolio/techera-case.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TechEra Case Study | Rahul Sharma">
+<meta name="twitter:description" content="Responsive business website designed and built for TechEra, an Irish client, delivered remotely from India.">
+<meta name="twitter:image" content="assets/portfolio/techera-case.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:var(--t1)}
+a{color:var(--t2)}a:hover{color:#FFFFFF}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes grid{to{background-position:0 64px}}
+@keyframes fade{from{opacity:0;transform:translateX(16px)}}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+.mq{animation:marquee 26s linear infinite}
+.gridbg{background-image:linear-gradient(var(--t3) 1px,transparent 1px),linear-gradient(90deg,var(--t3) 1px,transparent 1px);background-size:64px 64px;animation:grid 6s linear infinite}
+.fade{animation:fade .45s ease backwards}
+.card{transition:transform .35s ease,border-color .35s ease}
+.card:hover{transform:translateY(-6px);border-color:var(--t4) !important}
+@supports (animation-timeline: view()){.rv{animation:up linear backwards;animation-timeline:view();animation-range:entry 0% cover 22%}}
+@keyframes rdraw{from{stroke-dashoffset:520}}
+@keyframes travel{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+.rarc{stroke-dasharray:520;animation:rdraw 2.4s cubic-bezier(.4,0,.2,1) infinite alternate}.plane{offset-rotate:auto;animation:travel 3.6s cubic-bezier(.45,0,.25,1) infinite}.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+h1,h2,h3{font-family:'Inter Tight',system-ui,sans-serif;text-wrap:balance;letter-spacing:-0.045em}
+[style*="letter-spacing: 0.1em"],[style*="letter-spacing: 0.12em"],[style*="letter-spacing: 0.08em"]{font-family:'JetBrains Mono',ui-monospace,monospace}
+p{text-wrap:pretty}
+.th{--t1:#F7F5F2;--t2:#C2410C;--t3:#ECE9E3;--t4:#C2410C;--t5:#0C0C0E;--t6:#E7E4DE;--t7:#55555F;--t8:#E2DED6;--t9:#0C0C0E;--t10:#66666F;--t11:#FFFFFF;--t12:#E2DED6;--t13:#FFFFFF;--t14:#1F1F25;--tbtn:#FFFFFF;--tbtx:#0C0C0E;--tbd:rgba(0,0,0,.12)}
+.th.dark{--t1:#0C0C0E;--t2:#FF7A45;--t3:#1A1A20;--t4:#FF5A1F;--t5:#F4F4F5;--t6:#1F1F26;--t7:#A1A1AA;--t8:#2A2A33;--t9:#D4D4D8;--t10:#71717A;--t11:#16161B;--t12:#26262E;--t13:#121216;--t14:#E4E4E7;--tbtn:#1C1C22;--tbtx:#FFFFFF;--tbd:rgba(255,255,255,.2)}
+.th,.th *{transition:background-color .45s ease,border-color .45s ease,color .45s ease}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: portfolio-exit .46s cubic-bezier(.22,1,.36,1) both; }
+::view-transition-new(root) { animation: portfolio-enter .62s cubic-bezier(.22,1,.36,1) both; }
+@keyframes portfolio-exit { to { opacity: .55; transform: scale(.98) translateY(-20px); } }
+@keyframes portfolio-enter { from { opacity: 0; transform: translateY(45px) scale(1.015); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; } }
+</style>
+
+<script>(function(){
+var H=/\{\{\s*([^}]+?)\s*\}\}/g, ONE=/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+function look(p,sc){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(p==='null')return null;if(/^-?\d+(\.\d+)?$/.test(p))return +p;if(/^(['"]).*\1$/.test(p))return p.slice(1,-1);var k=p.split('.'),v;for(var i=sc.length-1;i>=0;i--){if(sc[i]&&k[0] in sc[i]){v=sc[i][k[0]];break;}}for(var j=1;j<k.length&&v!=null;j++)v=v[k[j]];return v;}
+function str(s,sc){return s.replace(H,function(_,p){var v=look(p,sc);return v==null||v===false?'':String(v);});}
+function build(src,sc,out){
+  for(var n=src.firstChild;n;n=n.nextSibling){
+    if(n.nodeType===3){out.push(document.createTextNode(str(n.nodeValue,sc)));continue;}
+    if(n.nodeType!==1)continue;
+    var tag=n.localName;
+    if(tag==='sc-for'){var lst=look(ONE.exec(n.getAttribute('list'))[1],sc)||[],as=n.getAttribute('as')||'item';for(var i=0;i<lst.length;i++){var o={};o[as]=lst[i];build(n,sc.concat([o]),out);}continue;}
+    if(tag==='sc-if'){if(look(ONE.exec(n.getAttribute('value'))[1],sc))build(n,sc,out);continue;}
+    var el=n.cloneNode(false),ev={},ref=null;
+    for(var a=n.attributes.length-1;a>=0;a--){var at=n.attributes[a],nm=at.name,val=at.value;
+      if(nm.indexOf('hint-')===0){el.removeAttribute(nm);continue;}
+      if(val.indexOf('{{')<0)continue;
+      var m=ONE.exec(val),v=m?look(m[1],sc):null;
+      if(/^on[a-z]/i.test(nm)&&m){el.removeAttribute(nm);if(typeof v==='function')ev[nm.slice(2).toLowerCase()]=v;continue;}
+      if(nm==='ref'&&m){el.removeAttribute(nm);ref=v;continue;}
+      if(m&&(v==null||v===false)){el.removeAttribute(nm);continue;}
+      el.setAttribute(nm,m?String(v):str(val,sc));}
+    el.__ev=ev;el.__ref=ref;var kids=[];build(n,sc,kids);for(var k=0;k<kids.length;k++)el.appendChild(kids[k]);out.push(el);
+  }
+}
+function bind(el){var ev=el.__ev||{};el.__cur=ev;for(var t in ev){if(!el.__on)el.__on={};if(!el.__on[t]){el.__on[t]=1;(function(t){el.addEventListener(t,function(e){var f=el.__cur&&el.__cur[t];if(f)f(e);});})(t);}}}
+var refs=[];
+function patch(par,nodes){
+  var old=Array.prototype.slice.call(par.childNodes);
+  for(var i=0;i<nodes.length;i++){var a=old[i],b=nodes[i];
+    if(a&&a.nodeType===b.nodeType&&(a.nodeType===3||a.nodeName===b.nodeName)){
+      if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;continue;}
+      for(var x=a.attributes.length-1;x>=0;x--){var nm=a.attributes[x].name;if(!b.hasAttribute(nm))a.removeAttribute(nm);}
+      for(var y=0;y<b.attributes.length;y++){var at=b.attributes[y];if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);}
+      a.__ev=b.__ev;bind(a);if(b.__ref)refs.push([b.__ref,a]);patch(a,Array.prototype.slice.call(b.childNodes));
+    } else {
+      if(b.nodeType===1)walk(b);
+      if(a)par.replaceChild(b,a);else par.appendChild(b);
+    }}
+  for(var j=old.length-1;j>=nodes.length;j--)if(old[j])par.removeChild(old[j]);
+}
+function walk(el){bind(el);if(el.__ref)refs.push([el.__ref,el]);for(var c=el.firstElementChild;c;c=c.nextElementSibling)walk(c);}
+window.DCLogic=function(props){this.props=props||{};this.state={};};
+DCLogic.prototype.setState=function(p){var s=typeof p==='function'?p(this.state):p;for(var k in s)this.state[k]=s[k];var self=this;if(!this.__q){this.__q=1;requestAnimationFrame(function(){self.__q=0;self.__render();});}};
+DCLogic.prototype.forceUpdate=function(){this.__render();};
+window.addEventListener('DOMContentLoaded',function(){
+  var tpl=document.getElementById('dc-tpl').content,root=document.getElementById('dc-root');
+  var C=window.CaseComponent;
+  if(!C)return;
+  var inst=new C({});
+  inst.__render=function(){var vals=inst.renderVals?inst.renderVals():{},out=[];refs=[];build(tpl,[vals],out);patch(root,out);refs.forEach(function(r){try{r[0](r[1]);}catch(e){}});};
+  inst.__render();
+  if(inst.componentDidMount)inst.componentDidMount();
+});
+})();
+</script>
+<link rel="stylesheet" href="assets/portfolio/case-study.css">
+<style>:root{--cs-accent:#FF7A45;}</style>
+<script defer src="assets/portfolio/case-study.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="th {{ themeCls }}" style="background: var(--t1); color: var(--t5); font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow: hidden">
+
+<!-- HERO -->
+<div class="gridbg" style="border-bottom: 1px solid var(--t6)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; color: var(--t2); text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>ALL WORK · CASE STUDY 07</a>
+<div style="font-size: 13px; color: var(--t7)">International Web Development</div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 36px 24px 60px">
+<div class="in" style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--t8); background: var(--t1); font-size: 13px; font-weight: 500; color: var(--t9)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path></svg>
+Ireland-based client · Independent build</div>
+<h1 class="in" style="margin: 30px 0 0; font-weight: 700; font-size: clamp(64px, 12vw, 168px); line-height: 0.88; letter-spacing: -0.055em; animation-delay: .1s">Tech<span style="color: var(--t4)">Era</span></h1>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-end; justify-content: space-between">
+<p class="in" style="margin: 0; font-size: 20px; line-height: 1.6; color: var(--t7); max-width: 600px; animation-delay: .2s">A professional business website that gives an Irish company a strong digital presence: modern, accessible and easy to use on any screen.</p>
+<div class="in" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; animation-delay: .3s">
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t10)">ROLE</div><div style="margin-top: 6px; font-size: 15px; font-weight: 600">Designer &amp; developer</div></div>
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t10)">OWNERSHIP</div><div style="margin-top: 6px; font-size: 15px; font-weight: 600">Independent</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MARQUEE -->
+<div aria-hidden="true" style="border-bottom: 1px solid var(--t6); overflow: hidden; padding: 20px 0; background: #FF5A1F; color: #0C0C0E">
+<div class="mq" style="display: flex; width: max-content; gap: 48px; font-size: 22px; font-weight: 700; white-space: nowrap">
+<span>Modern interface</span><span>·</span><span>Responsive</span><span>·</span><span>Accessible</span><span>·</span><span>Brand-aligned</span><span>·</span><span>Fast</span><span>·</span><span>Business-focused</span><span>·</span>
+<span>Modern interface</span><span>·</span><span>Responsive</span><span>·</span><span>Accessible</span><span>·</span><span>Brand-aligned</span><span>·</span><span>Fast</span><span>·</span><span>Business-focused</span><span>·</span>
+</div>
+</div>
+
+<!-- ROUTE -->
+<div style="background: var(--t1)">
+<div class="rv" style="max-width: 1200px; margin: 0 auto; padding: 60px 24px; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 999 1 520px; min-width: 0; border-radius: 26px; background: var(--t11); border: 1px solid var(--t12); overflow: hidden; background-image: radial-gradient(var(--t12) 1.2px, transparent 1.2px); background-size: 18px 18px">
+<svg viewBox="0 0 640 260" width="100%" role="img" aria-label="Delivered remotely from India to a client in Ireland" style="display: block">
+<path d="M500 190 Q 330 -20 150 90" fill="none" stroke="#3A3A44" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"></path>
+<path class="rarc" d="M500 190 Q 330 -20 150 90" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke: var(--t4)"></path>
+<circle class="ping" cx="150" cy="90" r="8" fill="#FF5A1F"></circle><circle cx="150" cy="90" r="7" fill="#FF5A1F"></circle>
+<circle class="ping" cx="500" cy="190" r="8" fill="#F4F4F5" style="animation-delay: 1s"></circle><circle cx="500" cy="190" r="7" fill="#F4F4F5"></circle>
+<g class="plane" style="offset-path: path('M500 190 Q 330 -20 150 90')"><circle r="9" stroke-width="2" style="fill: var(--t11); stroke: var(--t4)"></circle><path d="M-4 -3 L5 0 L-4 3 Z" fill="#FF5A1F"></path></g>
+<text x="150" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" style="fill: var(--t5)">Ireland · Client</text>
+<text x="500" y="228" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" style="fill: var(--t5)">India · Built here</text>
+</svg>
+</div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px">
+<div style="flex: 1; padding: 26px; border-radius: 26px; background: #FF5A1F; color: #0C0C0E"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em">CLIENT TIME · IRELAND</div><div style="margin-top: 8px; font-family: 'Instrument Serif', serif; font-size: 64px; line-height: 1">{{ ieTime }}</div></div>
+<div style="flex: 1; padding: 26px; border-radius: 26px; background: var(--t11); border: 1px solid var(--t12); color: var(--t5)"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--t7)">BUILT FROM · INDIA</div><div style="margin-top: 8px; font-family: 'Instrument Serif', serif; font-size: 64px; line-height: 1">{{ inTime }}</div><div style="margin-top: 10px; font-size: 14px; color: var(--t7)">{{ diff }} apart, delivered remotely</div></div>
+</div>
+</div>
+</div>
+
+<!-- REQUIREMENT TRANSLATOR -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+<div class="rv"><div style="font-size: 13px; letter-spacing: 0.1em; color: var(--t2); font-weight: 700">01 — FROM BRIEF TO BUILD</div>
+<h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em; max-width: 760px">Pick a client need and see how I solved it</h2></div>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ needs }}" as="n" hint-placeholder-count="5">
+<button onClick="{{ n.pick }}" aria-pressed="{{ n.active }}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 64px; padding: 0 22px; border-radius: 16px; border: 1px solid {{ n.bd }}; background: {{ n.bg }}; color: {{ n.fg }}; font-family: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; transition: all .25s ease">
+<span>“{{ n.q }}”</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</sc-for>
+</div>
+<div class="fade" style="flex: 999 1 480px; min-width: 0; padding: 40px; border-radius: 26px; background: var(--t11); border: 1px solid var(--t12); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--t2)">THE SOLUTION</div>
+<div style="margin-top: 14px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">{{ cur.a }}</div>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.65; color: var(--t7)">{{ cur.d }}</p>
+</div>
+</div>
+</div>
+
+<!-- CONTRIBUTIONS -->
+<div style="border-top: 1px solid var(--t6)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+<div class="rv"><div style="font-size: 13px; letter-spacing: 0.1em; color: var(--t2); font-weight: 700">02 — MY CONTRIBUTIONS</div>
+<h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em">Designed, built and tested by me</h2></div>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px">
+<sc-for list="{{ contribs }}" as="c" hint-placeholder-count="7">
+<div class="card rv" style="padding: 26px; border-radius: 20px; border: 1px solid var(--t12); background: var(--t13)">
+<div style="font-size: 13px; font-weight: 700; color: var(--t2)">{{ c.n }}</div>
+<div style="margin-top: 26px; font-size: 17px; font-weight: 600; line-height: 1.45">{{ c.t }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<!-- HIGHLIGHTS -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px">
+<div class="rv" style="padding: clamp(32px, 5vw, 56px); border-radius: 32px; background: #F4F4F5; color: #0C0C0E">
+<div style="font-size: 13px; letter-spacing: 0.1em; font-weight: 700; color: #C2410C">PROJECT HIGHLIGHTS</div>
+<div style="margin-top: 24px; display: flex; flex-direction: column">
+<sc-for list="{{ highlights }}" as="h" hint-placeholder-count="5">
+<div style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #D4D4D8"><span style="font-size: 13px; font-weight: 700; color: #C2410C; width: 30px">{{ h.n }}</span><span style="font-size: clamp(22px, 2.8vw, 34px); font-weight: 700; letter-spacing: -0.02em">{{ h.t }}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<!-- REAL SCREENSHOT SHOWCASE -->
+<section class="cs-gallery" aria-labelledby="cs-gallery-heading">
+  <div class="cs-gallery-head rv">
+    <div>
+      <div class="cs-gallery-kicker">VISUAL PREVIEW</div>
+      <h2 class="cs-gallery-title" id="cs-gallery-heading">Product snapshots</h2>
+    </div>
+    <p class="cs-gallery-note">Tap any preview to inspect it full-screen.</p>
+  </div>
+  <div class="cs-shots">
+    <figure class="cs-shot rv" style="margin:0">
+      <div class="cs-shot-bar"><span class="cs-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Case study visual</span></div>
+      <button type="button" class="cs-shot-btn" data-full-src="assets/portfolio/techera-case.jpg" data-full-alt="TechEra case study cover with orange typography on a dark grid" aria-label="Enlarge TechEra case study cover with orange typography on a dark grid">
+        <img src="assets/portfolio/techera-case.jpg" alt="TechEra case study cover with orange typography on a dark grid" loading="lazy" decoding="async">
+        <span class="cs-shot-badge" aria-hidden="true">+ Enlarge</span>
+      </button>
+      <figcaption class="cs-shot-caption">Bold dark-grid visual identity giving an Irish business client a sharp, accessible digital presence.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- NEXT PROJECT -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 12px">
+<a href="defence-county.html" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(32px, 5vw, 56px); border-radius: 32px; background: #172554; color: #FFF8F3; text-decoration: none">
+<span><span style="display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; opacity: .8">NEXT PROJECT</span><span style="display: block; margin-top: 12px; font-size: clamp(40px, 6vw, 80px); font-weight: 700; letter-spacing: -0.04em; line-height: 1">Defence County</span><span style="display: block; margin-top: 12px; font-size: 15px; opacity: .8">Real Estate ERP · 92 Modules · AI OCR</span></span>
+<span style="width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid #FFF8F3; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+<a href="index.html" style="align-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 14px; font-weight: 600; text-decoration: none">Back to all work</a>
+</div>
+<footer class="cs-footer">
+  <span>© 2026 Rahul Sharma</span>
+  <span style="display:inline-flex;flex-wrap:wrap;gap:18px;align-items:center">
+    <a href="mailto:errahul690@gmail.com">errahul690@gmail.com</a>
+    <a href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="index.html#work">All projects</a>
+  </span>
+</footer>
+<button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--tbd, rgba(127,127,127,.35)); background: var(--tbtn, #FFFFFF); color: var(--tbtx, #111114); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.18)">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path></svg></sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg></sc-if>
+</button>
+</div>
+</template>
+<script>
+(function(DCLogic){
+class Component extends DCLogic {
+  constructor(props) { super(props); var dk = false; try { dk = window.localStorage.getItem('rs-theme-v2') === 'dark'; } catch (e) {}
+    this.state = { dark: dk, need: 0, now: Date.now() }; }
+  componentDidMount() { var self = this; this.clock = setInterval(function () { self.setState({ now: Date.now() }); }, 15000); }
+  componentWillUnmount() { if (this.clock) clearInterval(this.clock); }
+  clockVals() {
+    var d = new Date(this.state.now || Date.now());
+    var fmt = function (tz) { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz }).format(d); } catch (e) { return '--:--'; } };
+    var off = function (tz) { try { var p = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(d); var o = {}; p.forEach(function (x) { o[x.type] = x.value; }); return Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute) / 60000; } catch (e) { return 0; } };
+    var m = Math.round(off('Asia/Kolkata') - off('Europe/Dublin')); var h = Math.floor(m / 60), mm = m % 60;
+    return { ie: fmt('Europe/Dublin'), inn: fmt('Asia/Kolkata'), diff: h + 'h' + (mm ? ' ' + mm + 'm' : '') };
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var N = [
+      { q: 'We need to look professional', a: 'Brand-aligned design', d: 'A modern, professional interface with content presented in line with the brand, so the business looks credible to international visitors.' },
+      { q: 'People should find things fast', a: 'Clear architecture & navigation', d: 'Planned the site architecture and navigation so every visitor reaches what they need in a few clicks.' },
+      { q: 'It has to work on phones', a: 'Responsive on every device', d: 'Interfaces built to adapt across desktop, tablet and mobile without losing clarity.' },
+      { q: 'It must load quickly', a: 'Performance optimization', d: 'Optimized the website so pages load fast and feel smooth.' },
+      { q: 'It needs to just work', a: 'Testing & technical implementation', d: 'Tested the site and handled the technical implementation, turning requirements into a working product.' }
+    ];
+    var needs = N.map(function (n, i) { var on = i === s.need; return { q: n.q, active: on ? 'true' : 'false', bg: on ? '#FF5A1F' : 'var(--t13)', fg: on ? '#0C0C0E' : 'var(--t14)', bd: on ? '#FF5A1F' : 'var(--t12)', pick: function () { self.setState({ need: i }); } }; });
+    var ck = this.clockVals();
+    return {
+      themeCls: this.state.dark ? 'dark' : '', isDark: !!this.state.dark, isLight: !this.state.dark, themeLabel: this.state.dark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: (function (self) { return function () { var nd = !self.state.dark; try { window.localStorage.setItem('rs-theme-v2', nd ? 'dark' : 'light'); } catch (e) {} self.setState({ dark: nd }); }; })(this),
+      ieTime: ck.ie, inTime: ck.inn, diff: ck.diff,
+      needs: needs, cur: N[s.need],
+      contribs: ['End-to-end website design and development', 'Client requirements turned into functional solutions', 'Website architecture and navigation planning', 'Responsive interfaces for desktop, tablet and mobile', 'Brand-aligned design and content presentation', 'Website performance optimization', 'Testing and technical implementation'].map(function (t, i) { return { n: '0' + (i + 1), t: t }; }),
+      highlights: ['International client project delivery', 'Independent website development', 'Modern, professional business interface', 'Responsive, user-centric design', 'Business-focused digital presence'].map(function (t, i) { return { n: '0' + (i + 1), t: t }; })
+    };
+  }
+}
+window.CaseComponent = Component;
+})(window.DCLogic);
+</script>
+</body>
+</html>

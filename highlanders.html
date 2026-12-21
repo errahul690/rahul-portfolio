@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Highlanders Case Study | Rahul Sharma</title>
+  <meta name="description"
+    content="Product management and development for the NorthEast United FC (NEUFC) ecosystem: club website, Highlanders fan mobile app, and centralized admin panel.">
+  <meta name="theme-color" content="#0d0e16">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23172554'/%3E%3Ctext x='29' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='25' fill='%23ffffff'%3ERS%3C/text%3E%3Ccircle cx='50' cy='40' r='5' fill='%23f97316'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Highlanders Case Study | Rahul Sharma">
+  <meta property="og:description"
+    content="Product management and development for the NorthEast United FC (NEUFC) ecosystem: club website, Highlanders fan mobile app, and centralized admin panel.">
+  <meta property="og:image" content="assets/portfolio/highlanders-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Highlanders Case Study | Rahul Sharma">
+  <meta name="twitter:description"
+    content="Product management and development for the NorthEast United FC (NEUFC) ecosystem: club website, Highlanders fan mobile app, and centralized admin panel.">
+  <meta name="twitter:image" content="assets/portfolio/highlanders-1.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      background: #F7F8FA
+    }
+
+    a {
+      color: #E01F1B
+    }
+
+    a:hover {
+      color: #B91C1C
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(28px)
+      }
+    }
+
+    @keyframes flow {
+      from {
+        stroke-dashoffset: 24
+      }
+    }
+
+    @keyframes wave {
+      50% {
+        transform: translateX(-30px)
+      }
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+    }
+
+    .in {
+      animation: up .9s cubic-bezier(.2, .7, .2, 1) backwards
+    }
+
+    .flow {
+      stroke-dasharray: 6 6;
+      animation: flow .8s linear infinite
+    }
+
+    .wave {
+      animation: wave 8s ease-in-out infinite
+    }
+
+    .fade {
+      animation: fade .45s ease backwards
+    }
+
+    .card {
+      transition: transform .35s ease, box-shadow .35s ease
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(224, 31, 27, .14)
+    }
+
+    @supports (animation-timeline: view()) {
+      .rv {
+        animation: up linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% cover 22%
+      }
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      text-wrap: balance;
+      letter-spacing: -0.045em
+    }
+
+    .th.dark h1,
+    .th.dark h2 {
+      font-family: 'Instrument Serif', Georgia, serif !important;
+      font-weight: 400 !important;
+      letter-spacing: -0.01em !important
+    }
+
+    [style*="letter-spacing: 0.1em"],
+    [style*="letter-spacing: 0.12em"],
+    [style*="letter-spacing: 0.08em"] {
+      font-family: 'JetBrains Mono', ui-monospace, monospace
+    }
+
+    p {
+      text-wrap: pretty
+    }
+
+    .th {
+      --t1: #0D0F14;
+      --t2: #FFFFFF;
+      --t3: #F7F8FA;
+      --t4: #FF453F;
+      --t5: #CBD5E1;
+      --t6: rgba(224, 31, 27, .22);
+      --t7: #E2E8F0;
+      --t8: #181C26;
+      --t9: #FF453F;
+      --t10: #141821;
+      --t11: #2A303E;
+      --t12: #CBD5E1;
+      --t13: #112B20;
+      --t14: #94A3B8;
+      --tbtn: #FFFFFF;
+      --tbtx: #0D0F14;
+      --tbd: rgba(0, 0, 0, .12)
+    }
+
+    .th.dark {
+      --t1: #090B0F;
+      --t2: #FFFFFF;
+      --t3: #11141C;
+      --t4: #FF453F;
+      --t5: #CBD5E1;
+      --t6: rgba(224, 31, 27, .28);
+      --t7: #E2E8F0;
+      --t8: #141821;
+      --t9: #FF453F;
+      --t10: #191E2A;
+      --t11: #2C3344;
+      --t12: #CBD5E1;
+      --t13: #112B20;
+      --t14: #94A3B8;
+      --tbtn: #1C1F28;
+      --tbtx: #FFFFFF;
+      --tbd: rgba(255, 255, 255, .2)
+    }
+
+    .th,
+    .th * {
+      transition: background-color .45s ease, border-color .45s ease, color .45s ease
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+
+    /* Keep navigation between the portfolio and its case studies visually continuous. */
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root) {
+      animation: portfolio-exit .46s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    ::view-transition-new(root) {
+      animation: portfolio-enter .62s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    @keyframes portfolio-exit {
+      to {
+        opacity: .55;
+        transform: scale(.98) translateY(-20px);
+      }
+    }
+
+    @keyframes portfolio-enter {
+      from {
+        opacity: 0;
+        transform: translateY(45px) scale(1.015);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <script>(function () {
+      var H = /\{\{\s*([^}]+?)\s*\}\}/g, ONE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+      function look(p, sc) { p = p.trim(); if (p === 'true') return true; if (p === 'false') return false; if (p === 'null') return null; if (/^-?\d+(\.\d+)?$/.test(p)) return +p; if (/^(['"]).*\1$/.test(p)) return p.slice(1, -1); var k = p.split('.'), v; for (var i = sc.length - 1; i >= 0; i--) { if (sc[i] && k[0] in sc[i]) { v = sc[i][k[0]]; break; } } for (var j = 1; j < k.length && v != null; j++)v = v[k[j]]; return v; }
+      function str(s, sc) { return s.replace(H, function (_, p) { var v = look(p, sc); return v == null || v === false ? '' : String(v); }); }
+      function build(src, sc, out) {
+        for (var n = src.firstChild; n; n = n.nextSibling) {
+          if (n.nodeType === 3) { out.push(document.createTextNode(str(n.nodeValue, sc))); continue; }
+          if (n.nodeType !== 1) continue;
+          var tag = n.localName;
+          if (tag === 'sc-for') { var lst = look(ONE.exec(n.getAttribute('list'))[1], sc) || [], as = n.getAttribute('as') || 'item'; for (var i = 0; i < lst.length; i++) { var o = {}; o[as] = lst[i]; build(n, sc.concat([o]), out); } continue; }
+          if (tag === 'sc-if') { if (look(ONE.exec(n.getAttribute('value'))[1], sc)) build(n, sc, out); continue; }
+          var el = n.cloneNode(false), ev = {}, ref = null;
+          for (var a = n.attributes.length - 1; a >= 0; a--) {
+            var at = n.attributes[a], nm = at.name, val = at.value;
+            if (nm.indexOf('hint-') === 0) { el.removeAttribute(nm); continue; }
+            if (val.indexOf('{{') < 0) continue;
+            var m = ONE.exec(val), v = m ? look(m[1], sc) : null;
+            if (/^on[a-z]/i.test(nm) && m) { el.removeAttribute(nm); if (typeof v === 'function') ev[nm.slice(2).toLowerCase()] = v; continue; }
+            if (nm === 'ref' && m) { el.removeAttribute(nm); ref = v; continue; }
+            if (m && (v == null || v === false)) { el.removeAttribute(nm); continue; }
+            el.setAttribute(nm, m ? String(v) : str(val, sc));
+          }
+          el.__ev = ev; el.__ref = ref; var kids = []; build(n, sc, kids); for (var k = 0; k < kids.length; k++)el.appendChild(kids[k]); out.push(el);
+        }
+      }
+      function bind(el) { var ev = el.__ev || {}; el.__cur = ev; for (var t in ev) { if (!el.__on) el.__on = {}; if (!el.__on[t]) { el.__on[t] = 1; (function (t) { el.addEventListener(t, function (e) { var f = el.__cur && el.__cur[t]; if (f) f(e); }); })(t); } } }
+      var refs = [];
+      function patch(par, nodes) {
+        var old = Array.prototype.slice.call(par.childNodes);
+        for (var i = 0; i < nodes.length; i++) {
+          var a = old[i], b = nodes[i];
+          if (a && a.nodeType === b.nodeType && (a.nodeType === 3 || a.nodeName === b.nodeName)) {
+            if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; continue; }
+            for (var x = a.attributes.length - 1; x >= 0; x--) { var nm = a.attributes[x].name; if (!b.hasAttribute(nm)) a.removeAttribute(nm); }
+            for (var y = 0; y < b.attributes.length; y++) { var at = b.attributes[y]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
+            a.__ev = b.__ev; bind(a); if (b.__ref) refs.push([b.__ref, a]); patch(a, Array.prototype.slice.call(b.childNodes));
+          } else {
+            if (b.nodeType === 1) walk(b);
+            if (a) par.replaceChild(b, a); else par.appendChild(b);
+          }
+        }
+        for (var j = old.length - 1; j >= nodes.length; j--)if (old[j]) par.removeChild(old[j]);
+      }
+      function walk(el) { bind(el); if (el.__ref) refs.push([el.__ref, el]); for (var c = el.firstElementChild; c; c = c.nextElementSibling)walk(c); }
+      window.DCLogic = function (props) { this.props = props || {}; this.state = {}; };
+      DCLogic.prototype.setState = function (p) { var s = typeof p === 'function' ? p(this.state) : p; for (var k in s) this.state[k] = s[k]; var self = this; if (!this.__q) { this.__q = 1; requestAnimationFrame(function () { self.__q = 0; self.__render(); }); } };
+      DCLogic.prototype.forceUpdate = function () { this.__render(); };
+      window.addEventListener('DOMContentLoaded', function () {
+        var tpl = document.getElementById('dc-tpl').content, root = document.getElementById('dc-root');
+        var C = window.CaseComponent;
+        if (!C) return;
+        var inst = new C({});
+        inst.__render = function () { var vals = inst.renderVals ? inst.renderVals() : {}, out = []; refs = []; build(tpl, [vals], out); patch(root, out); refs.forEach(function (r) { try { r[0](r[1]); } catch (e) { } }); };
+        inst.__render();
+        if (inst.componentDidMount) inst.componentDidMount();
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/portfolio/case-study.css">
+  <style>
+    :root {
+      --cs-accent: #E01F1B;
+    }
+  </style>
+  <script defer src="assets/portfolio/case-study.js"></script>
+</head>
+
+<body>
+  <div id="dc-root"></div>
+  <template id="dc-tpl">
+    <div class="th {{ themeCls }}"
+      style="background: #F7F8FA; color: #0D0F14; font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow: hidden">
+
+      <!-- HERO -->
+      <div style="background: var(--t1); color: var(--t2); position: relative; overflow: hidden">
+        <svg class="wave" width="1800" height="160" viewBox="0 0 1800 160" fill="none" aria-hidden="true"
+          style="position: absolute; left: -60px; bottom: -2px">
+          <path d="M0 80 C200 20 400 140 600 80 S1000 20 1200 80 S1600 140 1800 80 V160 H0Z" style="fill: var(--t3)">
+          </path>
+        </svg>
+        <div
+          style="position: relative; max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+          <a href="index.html"
+            style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; color: var(--t4); text-decoration: none"><svg
+              width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6"></path>
+            </svg>ALL WORK · CASE STUDY 03</a>
+          <div style="font-size: 13px; color: var(--t5)">NorthEast United FC</div>
+        </div>
+        <div
+          style="position: relative; max-width: 1200px; margin: 0 auto; padding: 24px 24px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+          <div style="flex: 999 1 520px; min-width: 0">
+            <div class="in" style="display: inline-flex; gap: 8px; flex-wrap: wrap">
+              <span
+                style="padding: 7px 13px; border-radius: 999px; background: var(--t6); font-size: 12px; font-weight: 600">Sports</span>
+              <span
+                style="padding: 7px 13px; border-radius: 999px; background: var(--t6); font-size: 12px; font-weight: 600">Fan
+                Engagement</span>
+              <span
+                style="padding: 7px 13px; border-radius: 999px; background: var(--t6); font-size: 12px; font-weight: 600">Mobile
+                App + Admin Platform</span>
+            </div>
+            <h1 class="in"
+              style="margin: 26px 0 0; font-weight: 700; font-size: clamp(50px, 8vw, 108px); line-height: 0.94; letter-spacing: -0.045em; animation-delay: .1s">
+              NEUFC<br><span style="color:#E01F1B">Highlanders</span></h1>
+            <p class="in"
+              style="margin: 26px 0 0; font-size: 18px; line-height: 1.62; color: var(--t7); max-width: 590px; animation-delay: .2s">
+              A complete multi-platform digital ecosystem for <strong>NorthEast United FC</strong>: public club website,
+              native <strong>Flutter</strong> fan mobile app (Android &amp; iOS), and a centralized <strong>75-module
+                admin panel</strong> powered by Node.js, MongoDB, Redis, Socket.IO &amp; AWS S3.</p>
+            <div class="in"
+              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 18px; margin-top: 34px; max-width: 560px; animation-delay: .3s">
+              <div>
+                <div style="font-size: 28px; font-weight: 800; color: #E01F1B; line-height: 1">75</div>
+                <div style="margin-top: 6px; font-size: 12px; color: var(--t5); line-height: 1.35">Admin panel modules
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 28px; font-weight: 800; color: #E01F1B; line-height: 1">248</div>
+                <div style="margin-top: 6px; font-size: 12px; color: var(--t5); line-height: 1.35">Flutter Dart files
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 28px; font-weight: 800; color: #E01F1B; line-height: 1">342</div>
+                <div style="margin-top: 6px; font-size: 12px; color: var(--t5); line-height: 1.35">Backend JS files
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 28px; font-weight: 800; color: #E01F1B; line-height: 1">3-in-1</div>
+                <div style="margin-top: 6px; font-size: 12px; color: var(--t5); line-height: 1.35">Web · App · Admin
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- phone -->
+          <div class="in"
+            style="flex: 1 1 300px; display: flex; flex-direction: column; align-items: center; gap: 12px; animation-delay: .2s">
+            <div
+              style="width: 280px; padding: 9px; border-radius: 40px; background: var(--t8); box-shadow: 0 36px 76px rgba(13,15,20,.48); border: 1px solid rgba(255,255,255,.16)">
+              <div
+                style="border-radius: 31px; background: #0D0F14; overflow: hidden; height: 530px; display: flex; flex-direction: column">
+                <div class="fade" style="flex: 1 1 auto; min-height: 0; overflow: hidden; background: #FFFFFF">
+                  <img src="{{ screen.src }}" alt="{{ screen.alt }}"
+                    style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
+                </div>
+                <div role="tablist" aria-label="Real app screens"
+                  style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #E5E7EB; background: #FFFFFF; flex: none">
+                  <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+                    <button role="tab" aria-selected="{{ t.active }}" onClick="{{ t.pick }}"
+                      style="min-height: 52px; padding: 4px 2px; border: none; background: transparent; color: {{ t.fg }}; font-family: inherit; font-size: 9.5px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="{{ t.icon }}"></path>
+                      </svg>{{ t.name }}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+            <div style="font-size: 13px; color: var(--t5)">Live Flutter app · tap tabs to switch screens</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <div class="rv"
+        style="max-width: 1200px; margin: 0 auto; padding: 60px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+        <div style="flex: 1 1 260px; font-size: 13px; letter-spacing: 0.1em; color: #E01F1B; font-weight: 700">01 —
+          OVERVIEW</div>
+        <div style="flex: 999 1 560px; min-width: 0">
+          <h2
+            style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.03em">
+            Bringing the club and its supporters closer, every day, not only on matchday.</h2>
+          <p style="margin: 28px 0 0; font-size: 18px; line-height: 1.7; color: #475569; max-width: 720px">Highlanders
+            pairs a dedicated fan community app with a centralized admin platform, so club management can update the
+            website and the app from one place while fans connect, chat and share.</p>
+        </div>
+      </div>
+
+      <!-- ONE ADMIN, TWO SURFACES -->
+      <div style="background: var(--t8); color: var(--t2)">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+          <div class="rv">
+            <div style="font-size: 13px; letter-spacing: 0.1em; color: var(--t4); font-weight: 700">02 — CENTRALIZED
+              CONTENT</div>
+            <h2
+              style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em; max-width: 720px">
+              Publish once from the admin panel, live on the website and the app</h2>
+          </div>
+          <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px">
+            <sc-for list="{{ types }}" as="t" hint-placeholder-count="5">
+              <button onClick="{{ t.pick }}" aria-pressed="{{ t.active }}"
+                style="min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: {{ t.fg }}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .25s ease">{{
+                t.name }}</button>
+            </sc-for>
+          </div>
+          <div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+            <div
+              style="flex: 1 1 280px; padding: 28px; border-radius: 22px; background: var(--t10); border: 1px solid var(--t11)">
+              <div style="font-size: 12px; font-weight: 700; color: var(--t4)">ADMIN PANEL</div>
+              <div style="margin-top: 14px; font-size: 24px; font-weight: 700">{{ curType.name }}</div>
+              <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--t12)">{{ curType.desc }}</p>
+              <button onClick="{{ publish }}"
+                style="margin-top: 20px; min-height: 46px; padding: 0 22px; border-radius: 12px; border: none; background: #E01F1B; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{
+                pubLabel }}</button>
+            </div>
+            <svg width="70" height="60" viewBox="0 0 70 60" fill="none" aria-hidden="true">
+              <path class="flow" d="M2 30 H68" stroke-width="2.5" style="stroke: var(--t4)"></path>
+              <path d="M60 22 68 30 60 38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                style="stroke: var(--t4)"></path>
+            </svg>
+            <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
+              <div
+                style="padding: 20px 22px; border-radius: 18px; background: {{ liveBg }}; border: 1px solid var(--t11); display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: background .4s ease">
+                <div style="font-size: 16px; font-weight: 700">Club website</div>
+                <div style="font-size: 13px; font-weight: 700; color: {{ liveFg }}">{{ liveText }}</div>
+              </div>
+              <div
+                style="padding: 20px 22px; border-radius: 18px; background: {{ liveBg }}; border: 1px solid var(--t11); display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: background .4s ease .15s">
+                <div style="font-size: 16px; font-weight: 700">Highlanders app</div>
+                <div style="font-size: 13px; font-weight: 700; color: {{ liveFg }}">{{ liveText }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTRIBUTIONS -->
+      <div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+        <div class="rv">
+          <div style="font-size: 13px; letter-spacing: 0.1em; color: #E01F1B; font-weight: 700">03 — MY CONTRIBUTIONS
+          </div>
+          <h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em">
+            Product, platform and release</h2>
+        </div>
+        <div
+          style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+          <sc-for list="{{ contribs }}" as="c" hint-placeholder-count="8">
+            <div class="card rv"
+              style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E5E7EB">
+              <div style="font-size: 14px; font-weight: 700; color: #E01F1B">{{ c.n }}</div>
+              <div style="margin-top: 30px; font-size: 17px; font-weight: 700; line-height: 1.4">{{ c.t }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- HIGHLIGHTS + OBJECTIVE -->
+      <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px; display: flex; flex-wrap: wrap; gap: 24px">
+        <div class="rv"
+          style="flex: 999 1 520px; min-width: 0; padding: 40px; border-radius: 30px; background: #FFFFFF; border: 1px solid #E5E7EB; box-sizing: border-box">
+          <div style="font-size: 13px; letter-spacing: 0.1em; color: #E01F1B; font-weight: 700">KEY HIGHLIGHTS</div>
+          <div
+            style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+            <sc-for list="{{ highlights }}" as="h" hint-placeholder-count="6">
+              <div
+                style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 600; line-height: 1.45">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E01F1B" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                  style="flex-shrink: 0; margin-top: 2px">
+                  <path d="M5 12.5 10 17l9-10"></path>
+                </svg>{{ h }}
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div class="rv"
+          style="flex: 1 1 360px; padding: 40px; border-radius: 30px; background: #E01F1B; color: #FFFFFF; box-sizing: border-box">
+          <div style="font-size: 13px; letter-spacing: 0.1em; font-weight: 700; opacity: .9">BUSINESS OBJECTIVE</div>
+          <div
+            style="margin-top: 20px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em">
+            One unified ecosystem: deeper fan engagement, simpler content management, a stronger digital bond with
+            supporters.</div>
+        </div>
+      </div>
+
+
+      <!-- ENGINEERING ARCHITECTURE -->
+      <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px">
+        <div class="rv">
+          <div style="font-size: 13px; letter-spacing: 0.1em; color: #E01F1B; font-weight: 700">04 — ENGINEERING STACK
+          </div>
+          <h2 style="margin: 16px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em">
+            Built for scale, media &amp; live fans</h2>
+        </div>
+        <div
+          style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+          <div class="card rv"
+            style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E5E7EB">
+            <div style="font-size: 12px; font-weight: 700; color: #E01F1B; letter-spacing: 0.08em">CLUB WEBSITE &amp;
+              ADMIN</div>
+            <div style="margin-top: 12px; font-size: 18px; font-weight: 700">React 18 + Vite + Tailwind</div>
+            <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #475569">Public club frontend
+              (fixtures, Match Stories timeline, squad profiles, WebP/AAC intro fallback) plus 75 admin routes managing
+              teams, banners, marquees &amp; remote feed buttons.</p>
+          </div>
+          <div class="card rv"
+            style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E5E7EB">
+            <div style="font-size: 12px; font-weight: 700; color: #E01F1B; letter-spacing: 0.08em">MOBILE APP</div>
+            <div style="margin-top: 12px; font-size: 18px; font-weight: 700">Flutter (Android &amp; iOS)</div>
+            <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #475569">248 Dart files powering fan
+              feed, community circles, live chat, fixtures, squad, grounds, remote-configured buttons, OTP login &amp;
+              Firebase push notifications.</p>
+          </div>
+          <div class="card rv"
+            style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E5E7EB">
+            <div style="font-size: 12px; font-weight: 700; color: #E01F1B; letter-spacing: 0.08em">REAL-TIME BACKEND
+            </div>
+            <div style="margin-top: 12px; font-size: 18px; font-weight: 700">Express · MongoDB · Redis · BullMQ</div>
+            <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #475569">342 server JS files with
+              Socket.IO Redis adapter for horizontal scaling, BullMQ queues, JWT &amp; signed OTP verification proofs,
+              Helmet &amp; rate limiting.</p>
+          </div>
+          <div class="card rv"
+            style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E5E7EB">
+            <div style="font-size: 12px; font-weight: 700; color: #E01F1B; letter-spacing: 0.08em">MEDIA &amp; CLOUD
+            </div>
+            <div style="margin-top: 12px; font-size: 18px; font-weight: 700">AWS S3 · FFmpeg · Sharp</div>
+            <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #475569">Presigned S3 uploads,
+              automated video transcoding via FFmpeg, Sharp image optimization, Nodemailer &amp; MSG91 SMS integration.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- REAL SCREENSHOT SHOWCASE -->
+      <section class="cs-gallery" aria-labelledby="cs-gallery-heading">
+        <div class="cs-gallery-head rv">
+          <div>
+            <div class="cs-gallery-kicker">VISUAL PREVIEW</div>
+            <h2 class="cs-gallery-title" id="cs-gallery-heading">Live Flutter app screens</h2>
+          </div>
+          <p class="cs-gallery-note">Five real screens from the NorthEast United FC fan app. Tap any preview to inspect
+            full-screen.</p>
+        </div>
+        <div class="cs-shots is-pair" style="grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr))">
+          <figure class="cs-shot rv" style="margin:0">
+            <div class="cs-shot-bar"><span class="cs-shot-dots"
+                aria-hidden="true"><i></i><i></i><i></i></span><span>Home &amp; Fan Poll</span></div>
+            <button type="button" class="cs-shot-btn" data-full-src="assets/portfolio/neufc-home.webp"
+              data-full-alt="NEUFC app home screen with quick buttons, next match, and fan poll"
+              aria-label="Enlarge NEUFC home screen">
+              <img src="assets/portfolio/neufc-home.webp" alt="NEUFC app home screen" loading="lazy" decoding="async">
+              <span class="cs-shot-badge" aria-hidden="true">+ Enlarge</span>
+            </button>
+            <figcaption class="cs-shot-caption">Remote-configured feed buttons, next match card &amp; interactive
+              matchday poll.</figcaption>
+          </figure>
+          <figure class="cs-shot rv" style="margin:0">
+            <div class="cs-shot-bar"><span class="cs-shot-dots"
+                aria-hidden="true"><i></i><i></i><i></i></span><span>Fixtures &amp; Results</span></div>
+            <button type="button" class="cs-shot-btn" data-full-src="assets/portfolio/neufc-matches.webp"
+              data-full-alt="NEUFC matches screen with fixtures, recent form, and results"
+              aria-label="Enlarge NEUFC matches screen">
+              <img src="assets/portfolio/neufc-matches.webp" alt="NEUFC matches screen" loading="lazy" decoding="async">
+              <span class="cs-shot-badge" aria-hidden="true">+ Enlarge</span>
+            </button>
+            <figcaption class="cs-shot-caption">Upcoming ISL fixtures, recent W/D/L form tracker &amp; live match cards.
+            </figcaption>
+          </figure>
+          <figure class="cs-shot rv" style="margin:0">
+            <div class="cs-shot-bar"><span class="cs-shot-dots"
+                aria-hidden="true"><i></i><i></i><i></i></span><span>Club Squad</span></div>
+            <button type="button" class="cs-shot-btn" data-full-src="assets/portfolio/neufc-squad.webp"
+              data-full-alt="NEUFC squad roster screen" aria-label="Enlarge NEUFC squad screen">
+              <img src="assets/portfolio/neufc-squad.webp" alt="NEUFC squad screen" loading="lazy" decoding="async">
+              <span class="cs-shot-badge" aria-hidden="true">+ Enlarge</span>
+            </button>
+            <figcaption class="cs-shot-caption">Live API-linked squad profiles synced directly with the admin panel.
+            </figcaption>
+          </figure>
+          <figure class="cs-shot rv" style="margin:0">
+            <div class="cs-shot-bar"><span class="cs-shot-dots"
+                aria-hidden="true"><i></i><i></i><i></i></span><span>Explore</span></div>
+            <button type="button" class="cs-shot-btn" data-full-src="assets/portfolio/neufc-explore.webp"
+              data-full-alt="NEUFC explore and community screen" aria-label="Enlarge NEUFC explore screen">
+              <img src="assets/portfolio/neufc-explore.webp" alt="NEUFC explore screen" loading="lazy" decoding="async">
+              <span class="cs-shot-badge" aria-hidden="true">+ Enlarge</span>
+            </button>
+            <figcaption class="cs-shot-caption">Community discovery, club content &amp; fan engagement hub.</figcaption>
+          </figure>
+          <figure class="cs-shot rv" style="margin:0">
+            <div class="cs-shot-bar"><span class="cs-shot-dots"
+                aria-hidden="true"><i></i><i></i><i></i></span><span>Grounds</span></div>
+            <button type="button" class="cs-shot-btn" data-full-src="assets/portfolio/neufc-grounds.webp"
+              data-full-alt="NEUFC grounds and venues screen" aria-label="Enlarge NEUFC grounds screen">
+              <img src="assets/portfolio/neufc-grounds.webp" alt="NEUFC grounds screen" loading="lazy" decoding="async">
+              <span class="cs-shot-badge" aria-hidden="true">+ Enlarge</span>
+            </button>
+            <figcaption class="cs-shot-caption">Stadiums &amp; grounds directory connected to fixture venues.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- NEXT PROJECT -->
+      <div
+        style="max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 12px">
+        <a href="swoofi-ludo.html"
+          style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(32px, 5vw, 56px); border-radius: 32px; background: #6C4FD9; color: #FFFFFF; text-decoration: none">
+          <span><span style="display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; opacity: .8">NEXT
+              PROJECT</span><span
+              style="display: block; margin-top: 12px; font-size: clamp(40px, 6vw, 80px); font-weight: 700; letter-spacing: -0.04em; line-height: 1">Swoofi
+              Ludo</span><span style="display: block; margin-top: 12px; font-size: 15px; opacity: .8">Mobile gaming ·
+              Gamification</span></span>
+          <span
+            style="width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg
+              width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg></span>
+        </a>
+        <a href="index.html"
+          style="align-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 14px; font-weight: 600; text-decoration: none">Back
+          to all work</a>
+      </div>
+      <footer class="cs-footer">
+        <span>© 2026 Rahul Sharma</span>
+        <span style="display:inline-flex;flex-wrap:wrap;gap:18px;align-items:center">
+          <a href="mailto:errahul690@gmail.com">errahul690@gmail.com</a>
+          <a href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer">LinkedIn
+            ↗</a>
+          <a href="index.html#work">All projects</a>
+        </span>
+      </footer>
+      <button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}"
+        style="position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--tbd, rgba(127,127,127,.35)); background: var(--tbtn, #FFFFFF); color: var(--tbtx, #111114); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.18)">
+        <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path
+              d="M12 4V2M12 22v-2M4 12H2M22 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z">
+            </path>
+          </svg></sc-if>
+        <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
+          </svg></sc-if>
+      </button>
+    </div>
+  </template>
+  <script>
+    (function (DCLogic) {
+      class Component extends DCLogic {
+        constructor(props) {
+          super(props); var dk = false; try { dk = window.localStorage.getItem('rs-theme-v2') === 'dark'; } catch (e) { }
+          this.state = { dark: dk, tab: 0, type: 0, live: false };
+        }
+        componentWillUnmount() { if (this.t) clearTimeout(this.t); }
+        renderVals() {
+          var self = this, s = this.state, M = '#E01F1B', G = '#E01F1B', S = '#E5E7EB';
+          var T = [
+            { name: 'Home', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z', src: 'assets/portfolio/neufc-home.webp', alt: 'NEUFC app home screen with quick buttons, next match, and fan poll' },
+            { name: 'Matches', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', src: 'assets/portfolio/neufc-matches.webp', alt: 'NEUFC matches screen with ISL fixtures and recent form' },
+            { name: 'Squad', icon: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M21 20c0-2.6-1.6-4.8-4-5.6', src: 'assets/portfolio/neufc-squad.webp', alt: 'NEUFC club squad roster screen' },
+            { name: 'Explore', icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.5 7.5-2.8 5.2-5.2 2.8 2.8-5.2 5.2-2.8Z', src: 'assets/portfolio/neufc-explore.webp', alt: 'NEUFC explore and fan community screen' },
+            { name: 'Grounds', icon: 'M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z', src: 'assets/portfolio/neufc-grounds.webp', alt: 'NEUFC grounds and stadium venues screen' }
+          ];
+          var tabs = T.map(function (t, i) { var on = i === s.tab; return { name: t.name, icon: t.icon, active: on ? 'true' : 'false', fg: on ? M : '#64748B', pick: function () { self.setState({ tab: i }); } }; });
+          var ct = T[s.tab];
+          var C = [
+            { name: 'Club news', desc: 'Write a news story once and it reaches both the website and app readers.' },
+            { name: 'Fixtures', desc: 'Upcoming matches, kept in sync across every fan touchpoint.' },
+            { name: 'Results', desc: 'Final scores update everywhere the moment they are published.' },
+            { name: 'Players', desc: 'Squad and player information managed from one profile.' },
+            { name: 'Media', desc: 'Photos and videos uploaded once and shown in both places.' }
+          ];
+          var types = C.map(function (c, i) { var on = i === s.type; return { name: c.name, active: on ? 'true' : 'false', bg: on ? '#E01F1B' : 'transparent', fg: on ? '#FFFFFF' : 'var(--t5)', bd: on ? '#E01F1B' : 'var(--t11)', pick: function () { self.setState({ type: i, live: false }); } }; });
+          return {
+            themeCls: this.state.dark ? 'dark' : '', isDark: !!this.state.dark, isLight: !this.state.dark, themeLabel: this.state.dark ? 'Switch to light theme' : 'Switch to dark theme',
+            toggleTheme: (function (self) { return function () { var nd = !self.state.dark; try { window.localStorage.setItem('rs-theme-v2', nd ? 'dark' : 'light'); } catch (e) { } self.setState({ dark: nd }); }; })(this),
+            tabs: tabs, screen: { src: ct.src, alt: ct.alt },
+            types: types, curType: C[s.type],
+            pubLabel: s.live ? 'Published' : 'Publish ' + C[s.type].name.toLowerCase(),
+            liveBg: s.live ? 'var(--t13)' : 'var(--t10)', liveFg: s.live ? G : 'var(--t14)', liveText: s.live ? 'Live now' : 'Waiting',
+            publish: function () { self.setState({ live: true }); },
+            contribs: [
+              'Club website (React) with Match Stories timeline & resilient WebP/AAC intro',
+              'Native Flutter mobile app (248 Dart files) for Android & iOS',
+              '75-module centralized admin panel for teams, fixtures, banners & marquees',
+              'Remote-configured Feed buttons, banners & rotating announcements',
+              'High-scale Node.js/Express API with MongoDB, Redis Socket.IO adapter & BullMQ',
+              'AWS S3 presigned uploads, FFmpeg video pipeline & Sharp image optimization',
+              'SMS/Email OTP login (MSG91/SMTP) with signed verification proofs',
+              'Firebase push notifications, moderation tools & release coordination'
+            ].map(function (t, i) { return { n: '0' + (i + 1), t: t }; }),
+            highlights: ['Club website + Flutter app + 75-module Admin', 'Redis + Socket.IO real-time scaling', 'Remote app config without store rebuild', 'BullMQ queues & Firebase push alerts', 'AWS S3, FFmpeg & Sharp media pipeline', 'Match Stories (Preview & Report timeline)']
+          };
+        }
+      }
+      window.CaseComponent = Component;
+    })(window.DCLogic);
+  </script>
+</body>
+
+</html>

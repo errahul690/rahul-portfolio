@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harit Umang Case Study | Rahul Sharma</title>
+<meta name="description" content="Design and development of Harit Umang, a responsive portal for Panasonic's environmental awareness programme.">
+<meta name="theme-color" content="#0d0e16">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23172554'/%3E%3Ctext x='29' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='25' fill='%23ffffff'%3ERS%3C/text%3E%3Ccircle cx='50' cy='40' r='5' fill='%23f97316'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Harit Umang Case Study | Rahul Sharma">
+<meta property="og:description" content="Design and development of Harit Umang, a responsive portal for Panasonic's environmental awareness programme.">
+<meta property="og:image" content="assets/portfolio/harit-case.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Harit Umang Case Study | Rahul Sharma">
+<meta name="twitter:description" content="Design and development of Harit Umang, a responsive portal for Panasonic's environmental awareness programme.">
+<meta name="twitter:image" content="assets/portfolio/harit-case.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:#F3F6F0}
+a{color:#1F6B3F}a:hover{color:#0E3B22}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+@keyframes draw{from{stroke-dashoffset:900}}
+@keyframes sway{50%{transform:rotate(6deg) translateY(-8px)}}
+@keyframes grow{from{transform:scaleY(0)}}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+.line{stroke-dasharray:900;animation:draw 2.8s ease-out backwards}
+.sway{transform-origin:bottom center;animation:sway 6s ease-in-out infinite}
+.card{transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(14,59,34,.12)}
+@supports (animation-timeline: view()){.rv{animation:up linear backwards;animation-timeline:view();animation-range:entry 0% cover 22%}}
+h1,h2,h3{font-family:'Inter Tight',system-ui,sans-serif;text-wrap:balance;letter-spacing:-0.045em}
+[style*="letter-spacing: 0.1em"],[style*="letter-spacing: 0.12em"],[style*="letter-spacing: 0.08em"]{font-family:'JetBrains Mono',ui-monospace,monospace}
+p{text-wrap:pretty}
+.th{--t1:#E7F2EA;--t2:#10261A;--t3:#2F6B45;--t4:#D5E8DA;--t5:#1F4A2E;--t6:#1F7A43;--t7:#3E5747;--t8:#3E6B4E;--t9:#CFE6D6;--t10:#BFDDC8;--t11:#FFFFFF;--tbtn:#FFFFFF;--tbtx:#10261A;--tbd:rgba(0,0,0,.12)}
+.th.dark{--t1:#0E3B22;--t2:#F3F6F0;--t3:#A8D5B5;--t4:#174D2E;--t5:#CDEBD5;--t6:#7FD39A;--t7:#C9DDCF;--t8:#8FBF9E;--t9:#1D5C37;--t10:#2A7447;--t11:#F3F6F0;--tbtn:#1C1C22;--tbtx:#FFFFFF;--tbd:rgba(255,255,255,.2)}
+.th,.th *{transition:background-color .45s ease,border-color .45s ease,color .45s ease}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: portfolio-exit .46s cubic-bezier(.22,1,.36,1) both; }
+::view-transition-new(root) { animation: portfolio-enter .62s cubic-bezier(.22,1,.36,1) both; }
+@keyframes portfolio-exit { to { opacity: .55; transform: scale(.98) translateY(-20px); } }
+@keyframes portfolio-enter { from { opacity: 0; transform: translateY(45px) scale(1.015); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; } }
+</style>
+
+<script>(function(){
+var H=/\{\{\s*([^}]+?)\s*\}\}/g, ONE=/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+function look(p,sc){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(p==='null')return null;if(/^-?\d+(\.\d+)?$/.test(p))return +p;if(/^(['"]).*\1$/.test(p))return p.slice(1,-1);var k=p.split('.'),v;for(var i=sc.length-1;i>=0;i--){if(sc[i]&&k[0] in sc[i]){v=sc[i][k[0]];break;}}for(var j=1;j<k.length&&v!=null;j++)v=v[k[j]];return v;}
+function str(s,sc){return s.replace(H,function(_,p){var v=look(p,sc);return v==null||v===false?'':String(v);});}
+function build(src,sc,out){
+  for(var n=src.firstChild;n;n=n.nextSibling){
+    if(n.nodeType===3){out.push(document.createTextNode(str(n.nodeValue,sc)));continue;}
+    if(n.nodeType!==1)continue;
+    var tag=n.localName;
+    if(tag==='sc-for'){var lst=look(ONE.exec(n.getAttribute('list'))[1],sc)||[],as=n.getAttribute('as')||'item';for(var i=0;i<lst.length;i++){var o={};o[as]=lst[i];build(n,sc.concat([o]),out);}continue;}
+    if(tag==='sc-if'){if(look(ONE.exec(n.getAttribute('value'))[1],sc))build(n,sc,out);continue;}
+    var el=n.cloneNode(false),ev={},ref=null;
+    for(var a=n.attributes.length-1;a>=0;a--){var at=n.attributes[a],nm=at.name,val=at.value;
+      if(nm.indexOf('hint-')===0){el.removeAttribute(nm);continue;}
+      if(val.indexOf('{{')<0)continue;
+      var m=ONE.exec(val),v=m?look(m[1],sc):null;
+      if(/^on[a-z]/i.test(nm)&&m){el.removeAttribute(nm);if(typeof v==='function')ev[nm.slice(2).toLowerCase()]=v;continue;}
+      if(nm==='ref'&&m){el.removeAttribute(nm);ref=v;continue;}
+      if(m&&(v==null||v===false)){el.removeAttribute(nm);continue;}
+      el.setAttribute(nm,m?String(v):str(val,sc));}
+    el.__ev=ev;el.__ref=ref;var kids=[];build(n,sc,kids);for(var k=0;k<kids.length;k++)el.appendChild(kids[k]);out.push(el);
+  }
+}
+function bind(el){var ev=el.__ev||{};el.__cur=ev;for(var t in ev){if(!el.__on)el.__on={};if(!el.__on[t]){el.__on[t]=1;(function(t){el.addEventListener(t,function(e){var f=el.__cur&&el.__cur[t];if(f)f(e);});})(t);}}}
+var refs=[];
+function patch(par,nodes){
+  var old=Array.prototype.slice.call(par.childNodes);
+  for(var i=0;i<nodes.length;i++){var a=old[i],b=nodes[i];
+    if(a&&a.nodeType===b.nodeType&&(a.nodeType===3||a.nodeName===b.nodeName)){
+      if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;continue;}
+      for(var x=a.attributes.length-1;x>=0;x--){var nm=a.attributes[x].name;if(!b.hasAttribute(nm))a.removeAttribute(nm);}
+      for(var y=0;y<b.attributes.length;y++){var at=b.attributes[y];if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);}
+      a.__ev=b.__ev;bind(a);if(b.__ref)refs.push([b.__ref,a]);patch(a,Array.prototype.slice.call(b.childNodes));
+    } else {
+      if(b.nodeType===1)walk(b);
+      if(a)par.replaceChild(b,a);else par.appendChild(b);
+    }}
+  for(var j=old.length-1;j>=nodes.length;j--)if(old[j])par.removeChild(old[j]);
+}
+function walk(el){bind(el);if(el.__ref)refs.push([el.__ref,el]);for(var c=el.firstElementChild;c;c=c.nextElementSibling)walk(c);}
+window.DCLogic=function(props){this.props=props||{};this.state={};};
+DCLogic.prototype.setState=function(p){var s=typeof p==='function'?p(this.state):p;for(var k in s)this.state[k]=s[k];var self=this;if(!this.__q){this.__q=1;requestAnimationFrame(function(){self.__q=0;self.__render();});}};
+DCLogic.prototype.forceUpdate=function(){this.__render();};
+window.addEventListener('DOMContentLoaded',function(){
+  var tpl=document.getElementById('dc-tpl').content,root=document.getElementById('dc-root');
+  var C=window.CaseComponent;
+  if(!C)return;
+  var inst=new C({});
+  inst.__render=function(){var vals=inst.renderVals?inst.renderVals():{},out=[];refs=[];build(tpl,[vals],out);patch(root,out);refs.forEach(function(r){try{r[0](r[1]);}catch(e){}});};
+  inst.__render();
+  if(inst.componentDidMount)inst.componentDidMount();
+});
+})();
+</script>
+<link rel="stylesheet" href="assets/portfolio/case-study.css">
+<style>:root{--cs-accent:#9be870;}</style>
+<script defer src="assets/portfolio/case-study.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="th {{ themeCls }}" style="background: #F3F6F0; color: #10261A; font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow: hidden">
+
+<!-- HERO -->
+<div style="background: var(--t1); color: var(--t2); position: relative">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 13px; letter-spacing: 0.1em; color: var(--t3); text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>ALL WORK · CASE STUDY 05</a>
+<div style="font-size: 13px; color: var(--t3)">CSR &amp; Environmental Sustainability</div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 0; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+<div style="flex: 999 1 560px; min-width: 0; padding-bottom: 56px">
+<div class="in" style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: var(--t4); font-size: 13px; font-weight: 500; color: var(--t5)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Zm0 0 7-7"></path></svg>
+A Panasonic sustainability initiative</div>
+<h1 class="in" style="margin: 28px 0 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: clamp(60px, 9.5vw, 128px); line-height: 0.92; letter-spacing: -0.035em; animation-delay: .1s">Harit Umang</h1>
+<div class="in" style="margin-top: 14px; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: clamp(30px, 3.8vw, 48px); color: var(--t6); animation-delay: .18s">Joy of Green</div>
+<p class="in" style="margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: var(--t7); max-width: 600px; animation-delay: .26s">A digital home for environmental awareness, sustainability education and responsible everyday practices, designed and built end to end.</p>
+<div class="in" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; max-width: 600px; animation-delay: .34s">
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t8)">ROLE</div><div style="margin-top: 6px; font-size: 15px; font-weight: 500">Designer &amp; developer</div></div>
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t8)">OWNERSHIP</div><div style="margin-top: 6px; font-size: 15px; font-weight: 500">End to end, solo</div></div>
+<div><div style="font-size: 12px; letter-spacing: 0.08em; color: var(--t8)">CLIENT</div><div style="margin-top: 6px; font-size: 15px; font-weight: 500">Panasonic CSR</div></div>
+</div>
+</div>
+<!-- growing plant -->
+<div class="in" style="flex: 1 1 320px; display: flex; justify-content: center; animation-delay: .2s">
+<svg width="340" height="420" viewBox="0 0 340 420" fill="none" aria-hidden="true" style="max-width: 100%; height: auto">
+<path class="line" d="M170 420 C170 330 168 260 172 120" stroke-width="3" stroke-linecap="round" style="stroke: var(--t6)"></path>
+<g class="sway"><path class="line" d="M171 300 C120 290 80 250 70 190 C130 195 165 240 171 300Z" stroke-width="2.5" style="stroke: var(--t6); fill: var(--t4); animation-delay: .4s"></path></g>
+<g class="sway" style="animation-delay: -2s"><path class="line" d="M171 240 C220 230 265 190 275 125 C210 130 175 180 171 240Z" stroke-width="2.5" style="stroke: var(--t6); fill: var(--t9); animation-delay: .7s"></path></g>
+<g class="sway" style="animation-delay: -4s"><path class="line" d="M172 140 C150 110 150 70 172 30 C194 70 194 110 172 140Z" stroke-width="2.5" style="stroke: var(--t6); fill: var(--t10); animation-delay: 1s"></path></g>
+<circle cx="70" cy="80" r="4" fill="#7FD39A"></circle><circle cx="280" cy="300" r="3" fill="#7FD39A"></circle><circle cx="250" cy="60" r="2.5" fill="#A8D5B5"></circle>
+</svg>
+</div>
+</div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="rv" style="max-width: 1200px; margin: 0 auto; padding: 60px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 260px; font-size: 13px; letter-spacing: 0.1em; color: #1F6B3F; font-weight: 600">01 — OVERVIEW</div>
+<div style="flex: 999 1 560px; min-width: 0">
+<h2 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.02em">Turning a CSR brief into a website people actually want to explore.</h2>
+<p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: #3E5747; max-width: 720px">I independently designed and developed the Harit Umang website for Panasonic’s environmental sustainability initiative. The goal: an accessible, engaging experience that teaches environmental awareness and encourages responsible practices, working smoothly on every screen.</p>
+</div>
+</div>
+
+<!-- FOCUS AREAS (interactive) -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px">
+<div class="rv"><div style="font-size: 13px; letter-spacing: 0.1em; color: #1F6B3F; font-weight: 600">02 — FOUR FOCUS AREAS</div>
+<h2 style="margin: 16px 0 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.02em">The objective, in four themes</h2></div>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<sc-for list="{{ areas }}" as="a" hint-placeholder-count="4">
+<button onClick="{{ a.pick }}" aria-pressed="{{ a.active }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-height: 150px; padding: 24px; border-radius: 22px; border: 1px solid {{ a.bd }}; background: {{ a.bg }}; color: {{ a.fg }}; font-family: inherit; text-align: left; cursor: pointer; transition: all .3s ease">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ a.icon }}"></path></svg>
+<div><div style="font-size: 12px; font-weight: 600; opacity: .75">{{ a.num }}</div><div style="margin-top: 4px; font-family: Inter, system-ui, sans-serif; font-size: 22px; font-weight: 700">{{ a.name }}</div></div>
+</button>
+</sc-for>
+</div>
+<div style="margin-top: 16px; padding: 40px; border-radius: 28px; background: #FFFFFF; border: 1px solid #DCE5D8; display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
+<div style="width: 112px; height: 112px; border-radius: 30px; background: #E3F1E5; color: #1F6B3F; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ cur.icon }}"></path></svg></div>
+<div style="flex: 999 1 420px; min-width: 0">
+<h3 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 32px">{{ cur.name }}</h3>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #3E5747">{{ cur.desc }}</p>
+</div>
+</div>
+</div>
+
+<!-- RESPONSIVE (interactive) -->
+<div style="background: var(--t1); color: var(--t2)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div><div style="font-size: 13px; letter-spacing: 0.1em; color: var(--t6); font-weight: 600">03 — RESPONSIVE BY DESIGN</div>
+<h2 style="margin: 16px 0 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.02em; max-width: 620px">One layout system for desktop, tablet and mobile</h2></div>
+<div role="group" aria-label="Choose a device" style="display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: var(--t4)">
+<sc-for list="{{ devices }}" as="d" hint-placeholder-count="3">
+<button onClick="{{ d.pick }}" aria-pressed="{{ d.active }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: {{ d.bg }}; color: {{ d.fg }}">{{ d.name }}</button>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: 40px; display: flex; justify-content: center">
+<div style="width: {{ frameW }}; max-width: 100%; transition: width .6s cubic-bezier(.2,.7,.2,1); padding: 14px; border-radius: 26px; background: var(--t4); box-sizing: border-box">
+<div style="border-radius: 14px; background: #F3F6F0; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: #FFFFFF; border-bottom: 1px solid #DCE5D8">
+<div style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 16px; color: #0E3B22">Harit Umang</div>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 16px; font-size: 12px; color: #3E5747"><span>About</span><span>Focus areas</span><span>Get involved</span></div></sc-if>
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E3B22" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+</div>
+<div style="padding: 28px 22px; background: #1F6B3F; color: var(--t11)"><div style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.05">Joy of Green</div><div style="margin-top: 8px; width: 70%; height: 8px; border-radius: 4px; background: #4E9A6B"></div><div style="margin-top: 6px; width: 50%; height: 8px; border-radius: 4px; background: #4E9A6B"></div></div>
+<div style="padding: 18px; display: grid; grid-template-columns: repeat({{ cols }}, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ areas }}" as="a" hint-placeholder-count="4">
+<div style="padding: 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DCE5D8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B3F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ a.icon }}"></path></svg><div style="margin-top: 8px; font-size: 12px; font-weight: 600; color: #10261A">{{ a.name }}</div></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+<p style="margin: 24px 0 0; text-align: center; font-size: 15px; color: var(--t3)">{{ devNote }}</p>
+</div>
+</div>
+
+<!-- PROCESS -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px">
+<div class="rv"><div style="font-size: 13px; letter-spacing: 0.1em; color: #1F6B3F; font-weight: 600">04 — WHAT I DID</div>
+<h2 style="margin: 16px 0 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.02em">From requirements to a live, maintained site</h2></div>
+<div style="margin-top: 36px; position: relative; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ process }}" as="p" hint-placeholder-count="6">
+<div class="card rv" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding: 24px 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DCE5D8">
+<div style="width: 50px; height: 50px; border-radius: 50%; background: #E3F1E5; color: #1F6B3F; display: flex; align-items: center; justify-content: center; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 18px; flex-shrink: 0">{{ p.n }}</div>
+<div style="flex: 1 1 220px; font-family: Inter, system-ui, sans-serif; font-size: 22px; font-weight: 700">{{ p.t }}</div>
+<div style="flex: 2 1 340px; font-size: 16px; line-height: 1.6; color: #3E5747">{{ p.d }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- HIGHLIGHT -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px">
+<div class="rv" style="padding: clamp(36px, 5vw, 64px); border-radius: 36px; background: #7FD39A; color: #0E3B22">
+<div style="font-size: 13px; letter-spacing: 0.1em; font-weight: 700">KEY HIGHLIGHT</div>
+<div style="margin-top: 22px; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.08; letter-spacing: -0.02em; max-width: 960px">Independently transformed the project requirements into a fully functional, responsive and user-friendly website.</div>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px">
+<span style="padding: 10px 16px; border-radius: 999px; background: var(--t1); color: var(--t2); font-size: 14px; font-weight: 500">Solo delivery</span>
+<span style="padding: 10px 16px; border-radius: 999px; background: var(--t1); color: var(--t2); font-size: 14px; font-weight: 500">Responsive UI/UX</span>
+<span style="padding: 10px 16px; border-radius: 999px; background: var(--t1); color: var(--t2); font-size: 14px; font-weight: 500">Performance optimized</span>
+<span style="padding: 10px 16px; border-radius: 999px; background: var(--t1); color: var(--t2); font-size: 14px; font-weight: 500">Deployed &amp; maintained</span>
+</div>
+</div>
+</div>
+
+<!-- REAL SCREENSHOT SHOWCASE -->
+<section class="cs-gallery" aria-labelledby="cs-gallery-heading">
+  <div class="cs-gallery-head rv">
+    <div>
+      <div class="cs-gallery-kicker">VISUAL PREVIEW</div>
+      <h2 class="cs-gallery-title" id="cs-gallery-heading">Product snapshots</h2>
+    </div>
+    <p class="cs-gallery-note">Tap any preview to inspect it full-screen.</p>
+  </div>
+  <div class="cs-shots">
+    <figure class="cs-shot rv" style="margin:0">
+      <div class="cs-shot-bar"><span class="cs-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Case study visual</span></div>
+      <button type="button" class="cs-shot-btn" data-full-src="assets/portfolio/harit-case.jpg" data-full-alt="Harit Umang case study cover with botanical illustration" aria-label="Enlarge Harit Umang case study cover with botanical illustration">
+        <img src="assets/portfolio/harit-case.jpg" alt="Harit Umang case study cover with botanical illustration" loading="lazy" decoding="async">
+        <span class="cs-shot-badge" aria-hidden="true">+ Enlarge</span>
+      </button>
+      <figcaption class="cs-shot-caption">Visual direction unifying Panasonic's four environmental awareness focus areas.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- NEXT PROJECT -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 12px">
+<a href="adams-green.html" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(32px, 5vw, 56px); border-radius: 32px; background: #3DDC97; color: #0B1B2B; text-decoration: none">
+<span><span style="display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; opacity: .8">NEXT PROJECT</span><span style="display: block; margin-top: 12px; font-size: clamp(40px, 6vw, 80px); font-weight: 700; letter-spacing: -0.04em; line-height: 1">Adams Green</span><span style="display: block; margin-top: 12px; font-size: 15px; opacity: .8">Renewable-energy software · Ireland</span></span>
+<span style="width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid #0B1B2B; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+<a href="index.html" style="align-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 14px; font-weight: 600; text-decoration: none">Back to all work</a>
+</div>
+<footer class="cs-footer">
+  <span>© 2026 Rahul Sharma</span>
+  <span style="display:inline-flex;flex-wrap:wrap;gap:18px;align-items:center">
+    <a href="mailto:errahul690@gmail.com">errahul690@gmail.com</a>
+    <a href="https://in.linkedin.com/in/rahul-sharma-029684142" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="index.html#work">All projects</a>
+  </span>
+</footer>
+<button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--tbd, rgba(127,127,127,.35)); background: var(--tbtn, #FFFFFF); color: var(--tbtx, #111114); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.18)">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path></svg></sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg></sc-if>
+</button>
+</div>
+</template>
+<script>
+(function(DCLogic){
+class Component extends DCLogic {
+  constructor(props) { super(props); var dk = false; try { dk = window.localStorage.getItem('rs-theme-v2') === 'dark'; } catch (e) {}
+    this.state = { dark: dk, area: 0, dev: 0 }; }
+  renderVals() {
+    var self = this, s = this.state;
+    var A = [
+      { name: 'Plastic Waste', icon: 'M9 3h6M10 3v3l-3 4v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9l-3-4V3M7 13h10', desc: 'Awareness content on reducing, segregating and responsibly managing plastic waste in daily life.' },
+      { name: 'E-Waste', icon: 'M5 4h14v11H5zM9 19h6M12 15v4M9 9l2 2 4-4', desc: 'Education on how discarded electronics affect the environment and why responsible disposal and recycling matter.' },
+      { name: 'Biodiversity', icon: 'M5 19c0-8 5-14 15-15-1 10-7 15-15 15Zm0 0 7-7', desc: 'Sections that celebrate living ecosystems and encourage people to protect plants, wildlife and natural habitats.' },
+      { name: 'Energy', icon: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z', desc: 'Practical guidance on conserving energy at home and at work, and why small habits add up.' }
+    ];
+    var areas = A.map(function (a, i) {
+      var on = i === s.area;
+      return Object.assign({}, a, { num: '0' + (i + 1), active: on ? 'true' : 'false',
+        bg: on ? 'var(--t1)' : '#FFFFFF', fg: on ? 'var(--t2)' : '#10261A', bd: on ? 'var(--t1)' : '#DCE5D8',
+        pick: function () { self.setState({ area: i }); } });
+    });
+    var D = [
+      { name: 'Desktop', w: '960px', cols: 4, note: 'Desktop: full navigation and a four-column grid of focus areas.' },
+      { name: 'Tablet', w: '620px', cols: 2, note: 'Tablet: the grid reflows to two columns, navigation stays visible.' },
+      { name: 'Mobile', w: '340px', cols: 1, note: 'Mobile: a single column with a compact menu, sized for thumbs.' }
+    ];
+    var devices = D.map(function (d, i) {
+      var on = i === s.dev;
+      return { name: d.name, active: on ? 'true' : 'false', bg: on ? '#7FD39A' : 'transparent', fg: on ? '#0E3B22' : 'var(--t5)', pick: function () { self.setState({ dev: i }); } };
+    });
+    var cd = D[s.dev];
+    return {
+      themeCls: this.state.dark ? 'dark' : '', isDark: !!this.state.dark, isLight: !this.state.dark, themeLabel: this.state.dark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: (function (self) { return function () { var nd = !self.state.dark; try { window.localStorage.setItem('rs-theme-v2', nd ? 'dark' : 'light'); } catch (e) {} self.setState({ dark: nd }); }; })(this),
+      areas: areas, cur: areas[s.area], devices: devices,
+      frameW: cd.w, cols: cd.cols, devNote: cd.note, wide: s.dev === 0, narrow: s.dev !== 0,
+      process: [
+        { n: '01', t: 'Architecture', d: 'Planned the website architecture and page layouts around the four focus areas.' },
+        { n: '02', t: 'UI/UX design', d: 'Designed a responsive interface for desktop, tablet and mobile.' },
+        { n: '03', t: 'Content sections', d: 'Developed sustainability-focused content sections for each theme.' },
+        { n: '04', t: 'Frontend build', d: 'Built the frontend and interactive user interfaces from scratch.' },
+        { n: '05', t: 'Performance', d: 'Optimized the site so it loads quickly and runs smoothly.' },
+        { n: '06', t: 'Test & deploy', d: 'Tested across devices, deployed to production and kept it maintained.' }
+      ]
+    };
+  }
+}
+window.CaseComponent = Component;
+})(window.DCLogic);
+</script>
+</body>
+</html>
